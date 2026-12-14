@@ -430,8 +430,7 @@
   .pf-card.off{opacity:.62}
   .pf-card.off .pf-go{color:var(--ink-3)}
   .pf-empty{grid-column:1/-1;text-align:center;color:var(--ink-2);font-size:14px;padding:36px 10px;line-height:1.7}
-  .pf-foot{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:12px;color:var(--ink-3);line-height:1.7;text-align:center}
-  .pf-foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+  .pf-foot{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:12px;color:var(--ink-3);line-height:1.7;text-align:center}  .pf-foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
   .pf-note{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.7}
 
   /* ---------- masthead extras ---------- */
@@ -616,6 +615,45 @@
   .calpad button.eq{grid-column:span 2;background:var(--accent);border-color:var(--accent);color:#fff}
   .skrow{display:flex;align-items:center;gap:9px;padding:12px}
   .skrow + .skrow{border-top:1px dashed var(--line)}
+
+  /* ---------- 합격각 로고(홈으로) 버튼: 모든 화면 상단 공통 ---------- */
+  .brandhome{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:3px 10px 3px 4px;color:var(--ink);font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 0 rgba(12,32,26,.05)}
+  .brandhome img{width:20px;height:20px;border-radius:5px;display:block;flex:0 0 auto}
+  .brandhome:active{background:var(--sel);transform:translateY(1px)}
+  .brandhome:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .brandhome.sm{font-size:11px;padding:2px 8px 2px 3px;gap:5px}
+  .brandhome.sm img{width:17px;height:17px;border-radius:4px}
+  .mast-top .brandhome{margin-right:auto}
+  .qhead .r1 .brandhome{order:-1}
+  .qhead .sname{flex:1 1 auto;min-width:0}
+  .rhead .brandhome{margin-bottom:9px}
+  .rbar .top{gap:8px}
+  .rbar .top h1{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hgg-top{flex-wrap:nowrap}
+  .hgg-top h1{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
+  .hgg-top .bk{margin-left:auto}
+  .panel-head{flex-wrap:wrap;gap:7px}
+  .panel-head .ph-t{flex:1 1 auto;min-width:0}
+  .pf-brand{cursor:pointer;display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+  .pf-brand:active{opacity:.75}
+
+  /* ---------- 푸터 필수 안내 링크 ---------- */
+  .pf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 7px;margin:11px 0 9px}
+  .pf-links button{font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:7px 11px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pf-links button:active{background:var(--sel)}
+  .pf-foot-line{font-size:12px;color:var(--ink-3)}
+  .pf-copy{font-size:11px;color:var(--ink-3);letter-spacing:.01em;margin-top:2px}
+  .modal .mcard.lg{max-width:480px;max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .modal .mhome{margin-bottom:11px}
+  .modal .infobody{font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:2px}
+  .modal .infobody b{color:var(--ink);font-weight:700}
+  .modal .infobody p{margin:0 0 8px}
+  .modal .infobody ul{margin:4px 0 9px;padding-left:17px}
+  .modal .infobody li{margin:2px 0}
+  .modal .infobody a{color:var(--accent);font-weight:700;word-break:break-all}
+  .modal .infobody .k{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin:13px 0 4px}
+  .modal .infobody hr{border:0;border-top:1px dashed var(--line);margin:13px 0}
+  .modal .infobody .tiny2{font-size:11.5px;color:var(--ink-3);line-height:1.65}
   .sk{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--paper-2) 25%,var(--line) 37%,var(--paper-2) 63%);background-size:400% 100%;animation:skp 1.1s ease infinite}
   @keyframes skp{0%{background-position:100% 0}100%{background-position:0 0}}
 </style>
@@ -627,7 +665,8 @@
   <div class="panel">
     <div class="grab"></div>
     <div class="panel-head">
-      <div><b>OMR 답안지</b><span class="muted" id="omrStat"></span></div>
+      <button type="button" class="brandhome sm" data-brandhome title="합격각 홈으로" aria-label="합격각 홈으로"><img src="logo.png" alt="" width="17" height="17"><span>합격각 🎯</span></button>
+      <div class="ph-t"><b>OMR 답안지</b><span class="muted" id="omrStat"></span></div>
       <button class="x" data-act="closeSheets">닫기</button>
     </div>
     <div class="panel-body" id="omrBody"></div>
@@ -641,7 +680,8 @@
   <div class="panel">
     <div class="grab"></div>
     <div class="panel-head">
-      <div><b>시험 규정 안내</b></div>
+      <button type="button" class="brandhome sm" data-brandhome title="합격각 홈으로" aria-label="합격각 홈으로"><img src="logo.png" alt="" width="17" height="17"><span>합격각 🎯</span></button>
+      <div class="ph-t"><b>시험 규정 안내</b></div>
       <button class="x" data-act="closeSheets">닫기</button>
     </div>
     <div class="panel-body info" id="infoBody"></div>
@@ -657,16 +697,18 @@
 
 <div class="hgg" id="hgg" aria-hidden="true">
   <div class="hgg-top">
-    <button class="bk" data-hgg="close">← 뒤로</button>
+    <button type="button" class="brandhome" data-brandhome title="합격각 홈으로" aria-label="합격각 홈으로"><img src="logo.png" alt="" width="20" height="20"><span>합격각 🎯</span></button>
     <h1 id="hggTitle">📊 내 성적표</h1>
+    <button class="bk" data-hgg="close">← 뒤로</button>
   </div>
   <div class="hgg-body" id="hggBody"></div>
 </div>
 
 <div class="hgg" id="tool" aria-hidden="true">
   <div class="hgg-top">
-    <button class="bk" id="toolBack">← 뒤로</button>
+    <button type="button" class="brandhome" data-brandhome title="합격각 홈으로" aria-label="합격각 홈으로"><img src="logo.png" alt="" width="20" height="20"><span>합격각 🎯</span></button>
     <h1 id="toolTitle">학습 도구</h1>
+    <button class="bk" id="toolBack">← 뒤로</button>
   </div>
   <div class="hgg-body" id="toolBody"></div>
 </div>
@@ -675,7 +717,8 @@
   <div class="panel">
     <div class="grab"></div>
     <div class="panel-head">
-      <div><b>🎲 랜덤 모의고사</b><span class="muted">전 회차 기출에서 무작위 출제</span></div>
+      <button type="button" class="brandhome sm" data-brandhome title="합격각 홈으로" aria-label="합격각 홈으로"><img src="logo.png" alt="" width="17" height="17"><span>합격각 🎯</span></button>
+      <div class="ph-t"><b>🎲 랜덤 모의고사</b><span class="muted">전 회차 기출에서 무작위 출제</span></div>
       <button class="x" data-act="closeSheets">닫기</button>
     </div>
     <div class="panel-body" id="rndBody"></div>
@@ -720,13 +763,13 @@
 <div class="portal" id="portal" hidden>
   <header class="pf-head">
     <div class="inner">
-      <div class="pf-brand">
+      <a class="pf-brand" href="./" data-brandhome aria-label="합격각 홈으로">
         <div class="pf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
         <div>
           <div class="pf-kick">합격각 🎯 · 자격증 기출 실전 모의고사</div>
           <h1>기출문제로 실전처럼</h1>
         </div>
-      </div>
+      </a>
       <div class="pf-sub">실제 기출문제를 문항·정답·그림까지 그대로 옮기고, 해설은 읽기 좋게 직접 다듬었습니다. 회차를 고르면 바로 실전 모의고사가 열립니다.</div>
       <div class="pf-actions">
         <button class="pf-act pri" data-tool="random">🎲 랜덤 모의고사</button>
@@ -749,7 +792,16 @@
     </div>
     <div class="pf-count" id="pfCount"></div>
     <div class="pf-grid" id="pfGrid"></div>
-    <div class="pf-foot">합격각 🎯 · 무료 자격증 기출 실전 모의고사</div>
+    <footer class="pf-foot">
+      <div class="pf-foot-line">합격각 🎯 · 무료 자격증 기출 실전 모의고사</div>
+      <nav class="pf-links" aria-label="사이트 안내">
+        <button type="button" data-info="about">사이트 소개</button>
+        <button type="button" data-info="rights">저작권 및 삭제 요청</button>
+        <button type="button" data-info="privacy">개인정보처리방침</button>
+        <button type="button" data-info="contact">문의 · 오류 신고</button>
+      </nav>
+      <div class="pf-copy">© 2026 합격각 · 학습 목적으로 무료 제공되는 비영리 서비스입니다.</div>
+    </footer>
     <div class="pf-note">해설은 오타·잡담을 덜어내고 핵심만 정리했습니다. 법령이 바뀐 문항은 문제의 ‘개정 안내’를 함께 보세요.</div>
   </div>
 </div>
@@ -870,11 +922,18 @@
   }
 
   /* ---------- views ---------- */
+  function brandHome(cls){
+    return '<button type="button" class="brandhome' + (cls ? ' ' + cls : '') + '" data-brandhome'
+      + ' title="합격각 홈으로" aria-label="합격각 홈으로">'
+      + '<img src="logo.png" alt="" width="20" height="20"><span>합격각 🎯</span></button>';
+  }
+
   function masthead(){
     var kick = META.kick || ("합격각 · " + esc(META.dateNice || "") + " 필기 기출");
     return '<div class="mast">'
-      + '<div class="mast-top"><a class="backlink" href="./">↩ 전체 회차 목록</a>'
-      + '<span class="mast-src">합격각 · CBT</span></div>'
+      + '<div class="mast-top">' + brandHome()
+      + '<a class="backlink" href="./">↩ 전체 회차 목록</a>'
+      + '</div>'
       + '<div class="kick">' + kick + '</div>'
       + '<h1>' + esc(META.headTitle || "산업안전산업기사") + '</h1>'
       + '<div class="sub">' + NSUBJ + '과목 ' + NQ + '문항 · ' + Math.round(TOTAL/60) + '분 · ' + esc(META.modeLabel || "실전 모의고사")
@@ -992,7 +1051,8 @@
     var done = answeredCount();
     var pct = Math.round((S.idx+1) / Q.length * 100);
     var h = '<header class="qhead">'
-      + '<div class="r1"><div class="sname"><b>' + q.s + '과목</b>' + esc(sname(q.s)) + '</div>'
+      + '<div class="r1">' + brandHome()
+      + '<div class="sname"><b>' + q.s + '과목</b>' + esc(sname(q.s)) + '</div>'
       + clockHTML() + '</div>'
       + '<div class="r2"><div class="pos"><b class="num">' + q.n + '</b> / ' + NQ + '</div>'
       + (S.res
@@ -1042,7 +1102,7 @@
     var correct = (typeof r.correct === "number") ? r.correct : r.total;
     var sc = (typeof r.score === "number") ? r.score : r.total;
     var perQ = NSUBJ ? NQ / NSUBJ : 20;
-    var h = '<header class="rhead"><div class="kick">' + (META.resultKick || (esc(META.dateNice || "") + ' 필기 · 채점 결과')) + '</div><h1>성적표</h1></header>';
+    var h = '<header class="rhead">' + brandHome() + '<div class="kick">' + (META.resultKick || (esc(META.dateNice || "") + ' 필기 · 채점 결과')) + '</div><h1>성적표</h1></header>';
     h += '<div class="wrap" style="padding-top:0">';
     h += '<div class="stampwrap"><div class="stamp' + (r.pass ? " pass" : "") + '"><i></i>' + (r.pass ? "\ud569\uaca9" : "\ubd88\ud569\uaca9") + '</div></div>';
     h += '<div class="scoreline"><b class="num">' + sc + '</b><span>점</span></div>';
@@ -1117,7 +1177,7 @@
   function viewReview(){
     var list = reviewList();
     var wrongN = Q.filter(function(q){ return S.ans[q.n] !== q.a; }).length;
-    var h = '<header class="rbar"><div class="top"><h1>\ud574\uc124 \ubcf5\uc2b5</h1>'
+    var h = '<header class="rbar"><div class="top">' + brandHome() + '<h1>\ud574\uc124 \ubcf5\uc2b5</h1>'
       + (S.res ? '<button class="link" data-act="goResult">\uc131\uc801\ud45c</button>'
                : '<button class="link" data-act="goHome">\ucc98\uc74c\uc73c\ub85c</button>') + '</div>'
       + '<div class="chips">'
