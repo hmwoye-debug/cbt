@@ -637,6 +637,7 @@
     } else {
       h += '<button class="btn primary wide" data-act="startNew">\uc2e4\uc804 \ud480\uc774 \uc2dc\uc791</button>';
     }
+    if (!S.res) h += '<button class="btn ghost wide" data-act="goReview">\uc815\ub2f5 \u00b7 \ud574\uc124 \ubcf4\uae30</button>';
     h += '<button class="btn ghost wide" data-act="openInfo">\uc2dc\ud5d8 \uaddc\uc815 \uc548\ub0b4</button>';
     h += '</div>';
 
@@ -793,7 +794,8 @@
     var list = reviewList();
     var wrongN = Q.filter(function(q){ return S.ans[q.n] !== q.a; }).length;
     var h = '<header class="rbar"><div class="top"><h1>\ud574\uc124 \ubcf5\uc2b5</h1>'
-      + '<button class="link" data-act="goResult">\uc131\uc801\ud45c</button></div>'
+      + (S.res ? '<button class="link" data-act="goResult">\uc131\uc801\ud45c</button>'
+               : '<button class="link" data-act="goHome">\ucc98\uc74c\uc73c\ub85c</button>') + '</div>'
       + '<div class="chips">'
       + chip("all", "\uc804\uccb4 " + Q.length)
       + chip("wrong", "\uc624\ub2f5 " + wrongN)
