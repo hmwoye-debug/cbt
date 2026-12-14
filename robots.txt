@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hmwoye-debug.github.io/cbt/sitemap.xml

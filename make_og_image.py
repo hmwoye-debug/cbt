@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# 합격각 🎯 대표 공유 이미지(og-image.png, 1200x630) 생성
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1200, 630
+EMERALD_DARK = (12, 42, 32)
+EMERALD = (31, 77, 56)
+IVORY = (246, 241, 228)
+GOLD = (214, 183, 120)
+SEAL = (176, 52, 42)
+INK = (24, 33, 28)
+
+SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
+SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
+
+
+def f(path, size):
+    return ImageFont.truetype(path, size)
+
+
+def bold_text(draw, xy, text, font, fill, weight=2):
+    """가짜 볼드: 같은 글자를 살짝 겹쳐 그린다."""
+    x, y = xy
+    for dx in range(-weight, weight + 1):
+        for dy in range(-weight, weight + 1):
+            if dx * dx + dy * dy <= weight * weight + 1:
+                draw.text((x + dx, y + dy), text, font=font, fill=fill)
+
+
+img = Image.new("RGB", (W, H), EMERALD_DARK)
+d = ImageDraw.Draw(img)
+
+# 배경: 대각선 그라데이션
+for i in range(W + H):
+    t = i / (W + H)
+    r = int(EMERALD_DARK[0] + (EMERALD[0] - EMERALD_DARK[0]) * t)
+    g = int(EMERALD_DARK[1] + (EMERALD[1] - EMERALD_DARK[1]) * t)
+    b = int(EMERALD_DARK[2] + (EMERALD[2] - EMERALD_DARK[2]) * t)
+    d.line([(i, 0), (0, i)], fill=(r, g, b), width=2)
+
+# 오른쪽 위 은은한 동심원 (과녁 모티프)
+overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+od = ImageDraw.Draw(overlay)
+cx, cy = 1030, 120
+for radius, alpha in ((300, 22), (238, 26), (176, 30), (114, 36)):
+    od.ellipse([cx - radius, cy - radius, cx + radius, cy + radius],
+               outline=(246, 241, 228, alpha), width=2)
+img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+d = ImageDraw.Draw(img)
+
+# 아이보리 라운드 카드
+d.rounded_rectangle((64, 80, 1136, 556), radius=34, fill=IVORY)
+d.rounded_rectangle((78, 94, 1122, 542), radius=26, outline=(226, 216, 192), width=2)
+
+# 과녁 로고
+lx, ly, lr = 168, 158, 44
+d.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], fill=EMERALD)
+d.ellipse([lx - lr + 10, ly - lr + 10, lx + lr - 10, ly + lr - 10], outline=IVORY, width=4)
+d.ellipse([lx - 15, ly - 15, lx + 15, ly + 15], fill=SEAL)
+d.ellipse([lx - 6, ly - 6, lx + 6, ly + 6], fill=IVORY)
+
+# 브랜드명
+bold_text(d, (238, 96), "합격각", f(SERIF, 82), EMERALD, weight=2)
+
+# 메인 카피
+bold_text(d, (110, 218), "무료 자격증 기출 실전 모의고사", f(SANS, 52), INK, weight=1)
+d.text((112, 300), "회원가입·결제 없이 바로 푸는 산업안전산업기사 필기 CBT",
+       font=f(SANS, 27), fill=(74, 90, 81))
+
+# 구분선
+d.line([(110, 362), (1090, 362)], fill=(214, 205, 182), width=2)
+
+# 특징 칩
+chips = ["150분 타이머", "OMR 답안지", "과락 자동 판정", "해설 복습"]
+x = 110
+for chip in chips:
+    font = f(SANS, 26)
+    tw = d.textlength(chip, font=font)
+    box = (x, 386, x + tw + 40, 442)
+    d.rounded_rectangle(box, radius=28, fill=(233, 242, 236), outline=(196, 216, 203), width=2)
+    d.text((x + 20, 400), chip, font=font, fill=EMERALD)
+    x = box[2] + 14
+
+# 하단 정보
+d.text((110, 476), "2002~2020년 45회차 · 100문항 · 과목 40점 미만 과락",
+       font=f(SANS, 24), fill=(108, 122, 113))
+d.text((1090, 476), "hmwoye-debug.github.io/cbt", font=f(SANS, 24),
+       fill=(122, 138, 128), anchor="ra")
+
+# 하단 골드 라인
+d.rectangle([0, H - 10, W, H], fill=GOLD)
+
+img.save("og-image.png", "PNG", optimize=True)
+print("saved og-image.png", img.size)
