@@ -372,7 +372,7 @@
   <header class="pf-head">
     <div class="inner">
       <div class="pf-brand">
-        <div class="pf-mark">🎯</div>
+        <div class="pf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
         <div>
           <div class="pf-kick">합격각 🎯 · 자격증 기출 실전 모의고사</div>
           <h1>기출문제로 실전처럼</h1>
@@ -614,7 +614,7 @@
       + (S.res
           ? '<div class="muted tiny">\ub2f5\uc548 ' + done + ' \u00b7 <button class="link" style="font-size:12px;color:var(--accent);font-weight:700" data-act="goResult">\uc131\uc801\ud45c</button></div>'
           : ((done===NQ)
-              ? '<button class="link tiny" style="color:var(--pass);font-weight:800;font-size:12.5px" data-act="askSubmit">' + NQ + '\ubb38\ud56d \ub2f5 \uc644\ub8cc \u00b7 \ucc44\uc810\ud558\uae30</button>'
+              ? '<button class="link tiny" style="color:var(--pass);font-weight:800;font-size:12.5px" data-act="askSubmit">100\ubb38\ud56d \ub2f5 \uc644\ub8cc \u00b7 \ucc44\uc810\ud558\uae30</button>'
               : '<div class="muted tiny">\ub2f5\uc548 ' + done + ' \u00b7 \ubcc4\ud45c ' + starCount() + '</div>'))
       + '</div>'
       + '<div class="prog"><i style="width:' + pct + '%"></i></div>'
@@ -646,7 +646,7 @@
       + '<button class="navbtn" data-act="prev"' + (S.idx===0 ? " disabled" : "") + '>\uc774\uc804</button>'
       + '<button class="starbtn' + (S.star[q.n] ? " on" : "") + '" data-act="star" data-n="' + q.n + '" aria-label="별표">'
       + (S.star[q.n] ? "\u2605" : "\u2606") + '</button>'
-      + '<button class="omrbtn' + (done===NQ ? " ready" : "") + '" data-act="openOmr">OMR <b>' + done + '</b>/' + NQ + '</button>'
+      + '<button class="omrbtn' + (done===NQ ? " ready" : "") + '" data-act="openOmr">OMR <b>' + done + '</b>/100</button>'
       + '<button class="navbtn" data-act="next"' + (S.idx===Q.length-1 ? " disabled" : "") + '>\ub2e4\uc74c</button>'
       + '</div></nav>';
     return h;
@@ -993,6 +993,8 @@
     META = meta || {};
     NQ = Q.length;
     PKEY = "cbt:" + (META.date || "") + ":";
+    META.dateShort = META.date ? (META.date.slice(0,4) + "." + META.date.slice(4,6) + "." + META.date.slice(6,8)) : "";
+    META.dateNice = META.date ? (META.date.slice(0,4) + ". " + META.date.slice(4,6) + ". " + META.date.slice(6,8) + "." + (META.round ? " " + META.round : "")) : "";
     S = freshState();
     loadState();
     document.title = "합격각 · 산업안전산업기사 " + (META.dateNice || "") + " 기출";
@@ -1058,7 +1060,7 @@
     }
     grid.innerHTML = list.map(function(e){
       var avail = e.available !== false;
-      var badges = '<span class="pf-chip">' + (e.count || 100) + '문항</span>'
+      var badges = (avail ? '<span class="pf-chip">' + (e.count || 100) + '문항</span>' : '')
         + (e.explain ? '<span class="pf-chip exp">해설집</span>'
                      : (avail ? '<span class="pf-chip noexp">해설 없음</span>' : ''))
         + (e.restored ? '<span class="pf-chip res">복원중</span>' : '');
