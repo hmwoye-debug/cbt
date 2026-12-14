@@ -391,6 +391,16 @@
   .portal.home .pf-brand{display:none}
   .portal.home .pf-top{background:transparent;border-bottom:0}
   .portal.home .pf-top-in{justify-content:flex-end;padding-top:14px}
+  /* 첫 화면에서는 상단 바·푸터를 흐름에서 빼고, 남은 화면 정중앙에 로고+검색창을 둡니다 */
+  .portal.home{position:relative}
+  .portal.home .pf-top{position:absolute;top:0;left:0;right:0;z-index:30}
+  .portal.home .pf-foot{position:absolute;bottom:0;left:0;right:0;margin-top:0}
+  .portal.home .pf-main{padding:clamp(8px,8vh,76px) 16px}
+  @media (max-height:640px){
+    .portal.home .pf-top{position:static}
+    .portal.home .pf-foot{position:static;margin-top:auto}
+    .portal.home .pf-main{flex:1 1 auto;justify-content:flex-start;padding:10px 16px 26px}
+  }
   .pf-head{background:linear-gradient(180deg,var(--card),var(--paper-2));border-bottom:3px double var(--ink);padding:26px 18px 18px}
   .pf-head .inner{max-width:960px;margin:0 auto}
   .pf-brand{display:flex;align-items:center;gap:13px}
