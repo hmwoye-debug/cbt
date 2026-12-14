@@ -52,12 +52,12 @@ d = ImageDraw.Draw(img)
 d.rounded_rectangle((64, 80, 1136, 556), radius=34, fill=IVORY)
 d.rounded_rectangle((78, 94, 1122, 542), radius=26, outline=(226, 216, 192), width=2)
 
-# 과녁 로고
-lx, ly, lr = 168, 158, 44
-d.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], fill=EMERALD)
-d.ellipse([lx - lr + 10, ly - lr + 10, lx + lr - 10, ly + lr - 10], outline=IVORY, width=4)
-d.ellipse([lx - 15, ly - 15, lx + 15, ly + 15], fill=SEAL)
-d.ellipse([lx - 6, ly - 6, lx + 6, ly + 6], fill=IVORY)
+# 과녁 로고 (브랜드 로고 이미지 사용)
+logo = Image.open("logo.png").convert("RGBA")
+LOGO = 96
+logo = logo.resize((LOGO, LOGO), Image.LANCZOS)
+img.paste(logo, (120, 110), logo)
+d = ImageDraw.Draw(img)
 
 # 브랜드명
 bold_text(d, (238, 96), "합격각", f(SERIF, 82), EMERALD, weight=2)
