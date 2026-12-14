@@ -443,6 +443,100 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .pf-err{max-width:420px;margin:40px auto;text-align:center;color:var(--ink-2);font-size:14px;line-height:1.7}
   .pf-err a{color:var(--accent);font-weight:700}
+
+  /* ---------- 내 성적표 · 랭킹 ---------- */
+  .hgg{position:fixed;inset:0;z-index:70;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;-webkit-overflow-scrolling:touch}
+  .hgg.open{display:block}
+  .hgg-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--paper);border-bottom:1px solid var(--line);padding:calc(9px + env(safe-area-inset-top)) 16px 9px}
+  .hgg-top .bk{font-size:13px;font-weight:700;color:var(--accent);flex:0 0 auto}
+  .hgg-top h1{font-family:Hahmlet,serif;font-size:18px;font-weight:700}
+  .hgg-body{max-width:680px;margin:0 auto;padding:14px 16px calc(46px + env(safe-area-inset-bottom))}
+  .hgg-sec{margin-top:18px}
+  .hgg-sec>h3{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:9px}
+  .tiercard{border-radius:18px;padding:18px 18px 16px;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(30,25,10,.16)}
+  .tiercard:after{content:"";position:absolute;right:-46px;top:-52px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+  .tiercard .tk{font-size:10px;letter-spacing:.2em;font-weight:800;opacity:.7}
+  .tiercard .tn{font-family:Hahmlet,serif;font-size:25px;font-weight:700;line-height:1.22;margin:4px 0 11px;position:relative}
+  .tiercard .tv{display:flex;align-items:baseline;gap:5px;position:relative}
+  .tiercard .tv b{font-family:"Barlow Condensed",sans-serif;font-size:44px;line-height:.88;font-weight:600}
+  .tiercard .tv span{font-size:12px;opacity:.78}
+  .tiercard .tbar{height:8px;border-radius:6px;background:rgba(255,255,255,.3);margin:13px 0 7px;overflow:hidden;position:relative}
+  .tiercard .tbar i{display:block;height:100%;border-radius:6px;transition:width .5s}
+  .tiercard .tnext{font-size:11.5px;opacity:.84;line-height:1.5;position:relative}
+  .tiercard .tnext b{font-weight:800}
+  .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+  .statrow div{background:var(--card);padding:11px 8px;text-align:center}
+  .statrow span{display:block;font-size:10.5px;color:var(--ink-3);margin-bottom:1px}
+  .statrow b{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:600}
+  .certs{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:none}
+  .certs::-webkit-scrollbar{display:none}
+  .cert{flex:0 0 auto;width:186px;background:#fdf7e4;border:1px solid #cdbb8d;border-radius:7px;padding:11px 12px 10px;position:relative;color:#2b2318;box-shadow:0 3px 9px rgba(90,70,30,.14)}
+  .cert:before{content:"";position:absolute;inset:4px;border:1px solid #e2d5ae;border-radius:4px;pointer-events:none}
+  .cert .ck{font-size:8px;letter-spacing:.3em;color:#8d6f3c;text-align:center;font-weight:800;font-family:"Barlow Condensed",sans-serif}
+  .cert .ct{font-family:Hahmlet,serif;font-size:15px;text-align:center;margin:2px 0 5px;letter-spacing:.06em}
+  .cert .cc{font-size:9px;color:#7a6440;text-align:center;margin-bottom:5px;line-height:1.4}
+  .cert .cs{font-family:"Barlow Condensed",sans-serif;font-size:27px;line-height:1;text-align:center;font-weight:600}
+  .cert .cs small{font-size:11px;font-family:Pretendard,sans-serif;margin-left:2px;color:#7a6440}
+  .cert .cd{font-size:8.5px;color:#7a6440;text-align:center;margin-top:4px}
+  .cert .seal{position:absolute;right:7px;bottom:8px;width:33px;height:33px;border:1.6px solid #b0342a;border-radius:50%;display:grid;place-items:center;color:#b0342a;font-size:6.5px;font-weight:800;line-height:1.15;text-align:center;transform:rotate(-9deg);opacity:.9;font-family:Pretendard,sans-serif}
+  .certnew{flex:0 0 auto;width:186px;border:1px dashed var(--line-2);border-radius:7px;display:grid;place-items:center;text-align:center;font-size:11.5px;color:var(--ink-3);padding:14px 12px;line-height:1.65}
+  .subj{display:grid;gap:8px}
+  .subj .sr{display:flex;align-items:center;gap:9px;font-size:12.5px}
+  .subj .sr .nm{flex:0 0 92px;color:var(--ink-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .subj .sr .bb{flex:1;height:8px;border-radius:5px;background:var(--paper-2);overflow:hidden}
+  .subj .sr .bb i{display:block;height:100%;border-radius:5px;background:var(--accent)}
+  .subj .sr .pc{flex:0 0 44px;text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:600}
+  .rlist{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .rlist button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+  .rlist button:last-child{border-bottom:0}
+  .rlist button:active{background:var(--paper-2)}
+  .rlist .dt{font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:600}
+  .rlist .rd{font-size:10.5px;color:var(--ink-3);line-height:1.45;min-width:0}
+  .rlist .sc{margin-left:auto;font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:600;flex:0 0 auto}
+  .rlist .pc{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid;white-space:nowrap;flex:0 0 auto}
+  .rlist .pc.p{color:var(--pass);border-color:var(--pass)}
+  .rlist .pc.f{color:var(--seal);border-color:var(--seal)}
+  .rlist .pc.v{color:var(--ink-3);border-color:var(--line-2)}
+  .ack{width:100%;min-height:92px;font:inherit;font-size:11px;line-height:1.55;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;padding:9px 10px;resize:vertical;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .ack:focus{outline:2px solid var(--accent);outline-offset:0}
+  .ackmsg{font-size:11.5px;margin-top:6px;line-height:1.55}
+  .ackmsg.ok{color:var(--pass)}
+  .ackmsg.err{color:var(--seal)}
+  .rk-tabs{display:flex;gap:7px;margin-bottom:11px}
+  .rk-tab{flex:1;height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);font-weight:700;font-size:13px;color:var(--ink-2)}
+  .rk-tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .rk-note{font-size:11px;color:var(--ink-3);line-height:1.6;margin-bottom:10px}
+  .rk-my{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px;margin-bottom:11px;box-shadow:var(--shadow);flex-wrap:wrap}
+  .rk-my b{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:600}
+  .rk-my .sep{opacity:.35;margin:0 2px}
+  .rk-list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .rk-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .rk-row:last-child{border-bottom:0}
+  .rk-row .rk-rank{flex:0 0 26px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:16px;color:var(--ink-3)}
+  .rk-row.top1 .rk-rank{color:#c8912b;font-size:18px}
+  .rk-row .rk-nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .rk-row .rk-tier{font-size:9.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap;flex:0 0 auto}
+  .rk-row .rk-v{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600;flex:0 0 auto;text-align:right;min-width:52px}
+  .rk-row .rk-v small{font-size:10px;font-family:Pretendard,sans-serif;color:var(--ink-3);margin-left:2px}
+  .rk-row.me{background:var(--sel)}
+  .rk-row.me .rk-nm:after{content:" 나";font-size:10px;color:var(--accent);font-weight:800}
+  .rk-empty{font-size:12.5px;color:var(--ink-3);text-align:center;padding:24px 12px;line-height:1.7}
+  .nickrow{display:flex;gap:7px;margin-bottom:7px}
+  .nickrow input{flex:1;height:42px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 11px;font:inherit;font-size:14px;min-width:0}
+  .nickrow input:focus{outline:2px solid var(--accent);outline-offset:0}
+  .nickrow button{flex:0 0 auto;height:42px;padding:0 15px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:13px}
+  .nickrow button[disabled]{opacity:.5}
+  .banner{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;line-height:1.55;color:var(--ink-2);background:var(--card);border:1px dashed var(--line-2);border-radius:10px;padding:8px 11px;margin:0 0 12px}
+  .banner b{color:var(--ink);font-weight:700}
+  .pf-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .pf-act{height:42px;padding:0 15px;border-radius:11px;font-weight:700;font-size:13.5px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+  .pf-act.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pf-act:active{transform:scale(.985)}
+  .pf-chip.pass{color:#8a6b1f;border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.4);font-weight:800}
+  .hint1{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;line-height:1.55;color:var(--ink-2);background:var(--paper-2);border:1px dashed var(--line-2);border-radius:9px;padding:8px 10px;margin-top:13px}
+  .validchip{display:block;font-size:11.5px;line-height:1.5;margin:0 0 14px;padding:8px 11px;border-radius:9px;text-align:center}
+  .validchip.ok{color:var(--pass);background:rgba(27,106,74,.08);border:1px solid rgba(27,106,74,.3)}
+  .validchip.no{color:#8a6b1f;background:rgba(255,226,122,.22);border:1px solid rgba(200,145,43,.45)}
 </style>
 </head>
 <body>
@@ -480,6 +574,14 @@
   <div class="mcard" id="mcard"></div>
 </div>
 
+<div class="hgg" id="hgg" aria-hidden="true">
+  <div class="hgg-top">
+    <button class="bk" data-hgg="close">← 뒤로</button>
+    <h1 id="hggTitle">📊 내 성적표</h1>
+  </div>
+  <div class="hgg-body" id="hggBody"></div>
+</div>
+
 <div class="portal" id="portal" hidden>
   <header class="pf-head">
     <div class="inner">
@@ -491,9 +593,14 @@
         </div>
       </div>
       <div class="pf-sub">실제 기출문제를 문항·정답·그림까지 그대로 옮기고, 해설은 읽기 좋게 직접 다듬었습니다. 회차를 고르면 바로 실전 모의고사가 열립니다.</div>
+      <div class="pf-actions">
+        <button class="pf-act pri" data-hggact="openMe">📊 내 성적표</button>
+        <button class="pf-act" data-hggact="openRank">🏆 랭킹</button>
+      </div>
     </div>
   </header>
   <div class="pf-wrap">
+    <div class="banner"><span>🎯</span><span>풀면 <b>성적표·합격증·컬러 등급</b>이 현재 기기에 자동 저장됩니다 <span style="opacity:.45">·</span> 5분 이상·정답률 25% 초과 시 랭킹 반영</span></div>
     <div class="pf-tabs" id="pfTabs"></div>
     <div class="pf-tools">
       <div class="pf-years" id="pfYears"></div>
@@ -661,6 +768,7 @@
          + '</div></div>';
     }
 
+    h += '<div class="hint1"><span>💡</span><span>채점하면 내 성적표·합격증·랭킹에 자동 반영돼요 (개인정보 저장 없음, 5분·정답률 25% 초과 시 랭킹 인정)</span></div>';
     h += '<div class="stack" style="margin-top:14px">';
     if (done > 0 && !S.res){
       h += '<button class="btn primary wide" data-act="resume">\uc774\uc5b4\uc11c \ud480\uae30 \u00b7 ' + done + '\ubb38\ud56d \uc791\uc131\ub428</button>';
@@ -774,6 +882,15 @@
     h += '<div class="stampwrap"><div class="stamp' + (r.pass ? " pass" : "") + '"><i></i>' + (r.pass ? "\ud569\uaca9" : "\ubd88\ud569\uaca9") + '</div></div>';
     h += '<div class="scoreline"><b class="num">' + r.total + '</b><span>\uc810</span></div>';
     h += '<div class="scoreline2">' + NQ + '\ubb38\ud56d \uc911 ' + r.total + '\ubb38\ud56d \uc815\ub2f5 \u00b7 \uc18c\uc694 \uc2dc\uac04 ' + fmt(r.elapsed) + '</div>';
+    var rValid = (typeof r.valid === "boolean") ? r.valid
+      : ((r.elapsed >= VALID_MIN_SEC) && (NQ > 0) && ((r.total / NQ) > VALID_RATE));
+    h += rValid
+      ? '<div class="validchip ok">✅ 유효 기록 · 내 성적표·컬러 등급·랭킹에 반영되었습니다</div>'
+      : '<div class="validchip no">⏱️ 5분 미만 또는 정답률 25% 이하 기록은 랭킹·등급에 반영되지 않습니다</div>';
+    if (r.pass){
+      h += '<div class="validchip ok" style="border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.3);color:#8a6b1f">'
+         + '🏅 합격증이 발급됐습니다 · <b>내 성적표</b>에서 보관해 보세요</div>';
+    }
 
     h += '<div class="card"><h3>\uacfc\ubaa9\ubcc4 \uc131\uc801 <span style="font-weight:400;color:var(--ink-3)">(\uacfc\ubaa9\ub2f9 20\ubb38\ud56d)</span></h3>';
     for (var s=1;s<=5;s++){
@@ -810,6 +927,8 @@
     h += '<div class="stack" style="margin-top:14px">'
        + '<button class="btn primary wide" data-act="goReview">\ud574\uc124 \ubcf5\uc2b5\ud558\uae30</button>'
        + '<button class="btn quiet wide" data-act="replay">\ub0b4 \ub2f5\uacfc \ud574\uc124 \ubcf4\uba70 \ubb38\uc81c \ub2e4\uc2dc \ubcf4\uae30</button>'
+       + '<div class="row2"><button class="btn ghost" data-hggact="openMe">📊 내 성적표</button>'
+       + '<button class="btn ghost" data-hggact="openRank">🏆 랭킹</button></div>'
        + '<div class="row2"><button class="btn ghost" data-act="askReset">\ub2e4\uc2dc \ud480\uae30</button>'
        + '<button class="btn ghost" data-act="goHome">\ud648\uc73c\ub85c</button></div>'
        + '</div>';
@@ -1018,7 +1137,14 @@
     closeModal();
     pauseTimer();
     S.res = score();
+    var answered = answeredCount();
+    var valid = (S.res.elapsed >= VALID_MIN_SEC) && (NQ > 0) && ((S.res.total / NQ) > VALID_RATE);
+    S.res.answered = answered;
+    S.res.valid = valid;
+    S.res.nq = NQ;
     set("result", JSON.stringify(S.res));
+    profRecord(S.res, answered, valid);
+    rankAutoSync();
     closeSheets();
     S.view = "result";
     render();
@@ -1366,6 +1492,457 @@
     });
   }
 
+  /* ---------- 내 성적표 · 컬러 등급 · 합격증 · 백업 코드 · 랭킹 ---------- */
+  var PROF_KEY = "hgg:profile";
+  var TOKEN_KEY = "hgg:token";
+  var VALID_MIN_SEC = 300;      // 5분 이상
+  var VALID_RATE = 0.25;        // 정답률 25% 초과
+  var profC = null;             // profAgg() 캐시
+
+  var TIERS = [
+    { min:0,    name:"도전자",        en:"화이트", bg:"#f6f2e7", fg:"#3b3427", bar:"#8b8577" },
+    { min:100,  name:"첫 발걸음",     en:"옐로우", bg:"#f6d33f", fg:"#3a3004", bar:"#8a6f00" },
+    { min:300,  name:"감 잡은 수험생", en:"오렌지", bg:"#ef8a2b", fg:"#2d1a02", bar:"#7d3d03" },
+    { min:500,  name:"실전 강자",     en:"그린",   bg:"#2f9e5f", fg:"#ffffff", bar:"#d7f5e4" },
+    { min:1000, name:"기출 마스터",   en:"블루",   bg:"#2b6fd6", fg:"#ffffff", bar:"#d8e7ff" },
+    { min:2000, name:"합격 보증수표", en:"퍼플",   bg:"#7b4bd6", fg:"#ffffff", bar:"#e9ddff" },
+    { min:3000, name:"전설의 합격각", en:"블랙",   bg:"#141414", fg:"#f5f1e6", bar:"#f2c94c" }
+  ];
+
+  function profToken(){
+    var t = lsget(TOKEN_KEY, "");
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(t)){ t = cmtUuid(); lsset(TOKEN_KEY, t); }
+    return t;
+  }
+
+  function profLoad(){
+    var p = null;
+    try{ p = JSON.parse(lsget(PROF_KEY, "")); }catch(e){ p = null; }
+    if (!p || typeof p !== "object") p = {};
+    if (!Array.isArray(p.attempts)) p.attempts = [];
+    if (typeof p.nick !== "string") p.nick = "";
+    return p;
+  }
+
+  function profSave(p){
+    p.v = 1;
+    if (p.attempts && p.attempts.length > 400) p.attempts = p.attempts.slice(-400);
+    lsset(PROF_KEY, JSON.stringify(p));
+    profC = null;
+  }
+
+  function profAgg(){
+    if (profC) return profC;
+    var p = profLoad();
+    var recs = p.attempts.slice().sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+    var valid = 0, answered = 0, invalid = 0, perSum = [0,0,0,0,0,0], perN = 0, byDate = {};
+    recs.forEach(function(a){
+      var ans = Math.max(0, parseInt(a.answered, 10) || 0);
+      answered += ans;
+      if (a.valid) valid += ans; else invalid++;
+      var per = Array.isArray(a.per) ? a.per : [0,0,0,0,0];
+      for (var s = 1; s <= 5; s++) perSum[s] += Math.max(0, parseInt(per[s-1], 10) || 0);
+      perN++;
+      if (a.pass && a.date){
+        var cur = byDate[a.date];
+        if (!cur || (parseInt(a.total,10)||0) > (parseInt(cur.total,10)||0)) byDate[a.date] = a;
+      }
+    });
+    var certs = Object.keys(byDate).map(function(d){ return byDate[d]; })
+      .sort(function(x, y){ return String(x.date).localeCompare(String(y.date)); });
+    var ti = 0;
+    for (var i = 0; i < TIERS.length; i++){ if (valid >= TIERS[i].min) ti = i; }
+    var tier = TIERS[ti], nx = TIERS[ti+1] || null;
+    var pct = nx ? Math.max(3, Math.min(100, Math.round((valid - tier.min) / (nx.min - tier.min) * 100))) : 100;
+    var subj = [];
+    for (var s2 = 1; s2 <= 5; s2++) subj[s2] = perN ? Math.round(perSum[s2] / perN * 50) / 10 : 0;
+    profC = { p:p, recs:recs, valid:valid, answered:answered, invalid:invalid, certs:certs,
+              passDates:byDate, tier:tier, next:nx, pct:pct, subj:subj, tried:perN };
+    return profC;
+  }
+
+  function profPass(date){
+    var g = profAgg();
+    return !!(date && g.passDates[date]);
+  }
+
+  // 채점 직후 한 회차를 기록한다. (개인정보 없이 숫자·날짜만)
+  function profRecord(r, answered, valid){
+    var p = profLoad();
+    var ts = Date.now();
+    var day = META.date || "";
+    p.attempts.push({
+      id: day + "-" + ts.toString(36),
+      date: day,
+      round: META.round || "",
+      nq: NQ,
+      total: parseInt(r.total, 10) || 0,
+      per: (r.per || [0,0,0,0,0,0]).slice(1),
+      answered: answered,
+      elapsed: Math.round(r.elapsed || 0),
+      pass: !!r.pass,
+      valid: !!valid,
+      ts: ts
+    });
+    profSave(p);
+    return ts;
+  }
+
+  function profSetNick(nick){
+    var p = profLoad();
+    p.nick = String(nick || "").slice(0, 12);
+    profSave(p);
+    cmtNickSync();
+  }
+
+  function profNick(){ return profLoad().nick || ""; }
+
+  function cmtNickSync(){ try{ lsset("cmt:nick", profNick()); }catch(e){} }
+
+  /* --- 백업 코드 --- */
+  function b64enc(s){
+    var bytes = new TextEncoder().encode(s), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(b){
+    var bin = atob(b), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function backupCode(){
+    var dump = { app:"합격각", v:1, at:new Date().toISOString(), profile:profLoad(), store:{} };
+    try{
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k) continue;
+        if (k.indexOf("cbt:") === 0 || k.indexOf("cmt:") === 0 || k.indexOf("hgg:") === 0){
+          dump.store[k] = localStorage.getItem(k);
+        }
+      }
+    }catch(e){}
+    return b64enc(JSON.stringify(dump));
+  }
+
+  /* --- 성적표 렌더 --- */
+  function fmtNum(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+
+  function renderMe(){
+    var g = profAgg();
+    var h = "";
+    if (!g.recs.length){
+      h += '<div class="card" style="text-align:center;padding:24px 18px">'
+         + '<div style="font-size:34px;line-height:1">📊</div>'
+         + '<h3 style="margin-top:9px;color:var(--ink);font-size:16px">아직 채점 기록이 없어요</h3>'
+         + '<div class="muted" style="font-size:13px;line-height:1.7;margin-top:7px">회차를 골라 실전처럼 풀고 <b>채점하기</b>를 누르면<br>여기에 성적표·컬러 등급·합격증이 차곡차곡 쌓입니다.</div>'
+         + '<div class="stack" style="margin-top:15px"><button class="btn primary wide" data-hggact="goPortal">회차 목록에서 첫 모의고사 풀기</button></div>'
+         + '</div>';
+    } else {
+      var t = g.tier, nx = g.next;
+      h += '<div class="tiercard" style="background:' + t.bg + ';color:' + t.fg + '">'
+         + '<div class="tk">내 컬러 등급 · ' + esc(t.en) + '</div>'
+         + '<div class="tn">' + esc(t.name) + '</div>'
+         + '<div class="tv"><b>' + fmtNum(g.valid) + '</b><span>문항 누적</span></div>'
+         + '<div class="tbar"><i style="width:' + g.pct + '%;background:' + t.bar + '"></i></div>'
+         + '<div class="tnext">' + (nx
+              ? '다음 등급 <b>' + esc(nx.name) + '</b>까지 <b>' + fmtNum(nx.min - g.valid) + '</b>문항 남았어요'
+              : '최고 등급이에요. 이 기록 그대로 쭉 가요 🎉')
+         + '</div></div>';
+      h += '<div class="statrow">'
+         + '<div><span>합격증</span><b>' + g.certs.length + '</b></div>'
+         + '<div><span>채점한 횟수</span><b>' + g.recs.length + '</b></div>'
+         + '<div><span>총 풀이</span><b>' + fmtNum(g.answered) + '</b></div>'
+         + '</div>';
+      if (g.invalid){
+        h += '<div class="validchip no" style="margin:10px 0 0">⏱️ 5분 미만 또는 정답률 25% 이하 기록 ' + g.invalid + '회는 랭킹·등급에 반영되지 않았습니다</div>';
+      }
+
+      h += '<div class="hgg-sec"><h3>🏅 합격증 컬렉션 <span style="font-weight:400;color:var(--ink-3)">' + g.certs.length + '장</span></h3><div class="certs">';
+      if (!g.certs.length){
+        h += '<div class="certnew">아직 합격증이 없어요.<br>과목마다 40점·평균 60점을 넘기면<br>여기에 상장이 발급됩니다.</div>';
+      } else {
+        g.certs.forEach(function(a){
+          h += '<div class="cert">'
+             + '<div class="ck">CERTIFICATE</div>'
+             + '<div class="ct">합격증</div>'
+             + '<div class="cc">산업안전산업기사 필기<br>' + esc(fmtDate(a.date)) + (a.round ? ' ' + esc(a.round) : '') + '</div>'
+             + '<div class="cs">' + (parseInt(a.total,10)||0) + '<small>점</small></div>'
+             + '<div class="cd">과목 40 · 평균 60 이상</div>'
+             + '<div class="seal">합격각<br>인증</div>'
+             + '</div>';
+        });
+      }
+      h += '</div></div>';
+
+      h += '<div class="hgg-sec"><h3>과목별 평균 정답률 <span style="font-weight:400;color:var(--ink-3)">채점 ' + g.tried + '회 기준</span></h3><div class="card" style="padding:14px"><div class="subj">';
+      for (var s = 1; s <= 5; s++){
+        var pct = g.subj[s];
+        h += '<div class="sr"><span class="nm">' + s + '과목 ' + esc(SUBJ[s].s) + '</span>'
+           + '<span class="bb"><i style="width:' + Math.max(2, Math.min(100, pct)) + '%"></i></span>'
+           + '<span class="pc" style="color:' + (pct < 40 ? 'var(--seal)' : 'var(--ink)') + '">' + pct + '%</span></div>';
+      }
+      h += '</div></div></div>';
+
+      h += '<div class="hgg-sec"><h3>내 회차별 성적 기록 <span style="font-weight:400;color:var(--ink-3)">최근 ' + Math.min(30, g.recs.length) + '회</span></h3><div class="rlist">';
+      g.recs.slice(0, 30).forEach(function(a){
+        h += '<button data-hggact="openExam" data-date="' + esc(a.date) + '">'
+           + '<span class="dt">' + esc(fmtDate(a.date || '')) + '</span>'
+           + '<span class="rd">' + esc(a.round || '') + '<br>' + (parseInt(a.answered,10)||0) + '문항 · ' + esc(fmt(a.elapsed || 0)) + '</span>'
+           + (a.pass ? '<span class="pc p">합격</span>' : '<span class="pc f">불합격</span>')
+           + (a.valid ? '' : '<span class="pc v">미반영</span>')
+           + '<span class="sc">' + (parseInt(a.total,10)||0) + '</span></button>';
+      });
+      h += '</div></div>';
+    }
+
+    h += '<div class="hgg-sec"><h3>💾 기기 이동용 백업 코드</h3><div class="card" style="padding:14px">'
+       + '<div class="muted" style="font-size:11.5px;line-height:1.6;margin-bottom:9px">폰을 바꾸거나 브라우저 기록을 지우기 전에 아래 코드를 복사해 두면, 새 기기에서 그대로 되살릴 수 있어요. (닉네임·성적·합격증·풀이 기록 포함)</div>'
+       + '<div class="row2" style="margin-bottom:8px"><button class="btn ghost sm" data-hggact="export">내보내기</button><button class="btn ghost sm" data-hggact="importOpen">불러오기</button></div>'
+       + '<textarea class="ack" id="ackBox" readonly placeholder="‘내보내기’를 누르면 여기에 백업 코드가 나와요. ‘불러오기’를 누른 뒤 코드를 붙여넣어 주세요."></textarea>'
+       + '<div class="row2" style="margin-top:8px"><button class="btn quiet sm" data-hggact="copy">복사</button><button class="btn primary sm" data-hggact="doImport">이 코드로 불러오기</button></div>'
+       + '<div class="ackmsg" id="ackMsg"></div>'
+       + '</div></div>';
+
+    document.getElementById("hggBody").innerHTML = h;
+  }
+
+  function ackMsg(text, ok){
+    var el = document.getElementById("ackMsg");
+    if (!el) return;
+    el.className = "ackmsg " + (ok ? "ok" : "err");
+    el.textContent = text || "";
+  }
+
+  /* --- 랭킹 렌더 --- */
+  var RK = { tab:"solved", data:null, at:0, loading:false, again:false, busy:false, err:"", msg:"", msgErr:false };
+
+  function renderRank(){
+    var g = profAgg();
+    var nick = profNick();
+    var d = RK.data;
+    var h = "";
+
+    h += '<div class="nickrow"><input id="rkNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자, 개인정보 없음)" value="' + esc(nick) + '" aria-label="랭킹 닉네임">'
+       + '<button data-hggact="saveNick"' + (RK.busy ? ' disabled' : '') + '>' + (nick ? '변경' : '등록') + '</button></div>';
+    h += '<div class="rk-note">' + (nick
+          ? '‘' + esc(nick) + '’ 닉네임으로 내 유효 기록 <b>' + fmtNum(g.valid) + '문항</b> · <b>합격증 ' + g.certs.length + '장</b>이 서버에 동기화됩니다.'
+          : '닉네임을 정하면 내 유효 기록(' + fmtNum(g.valid) + '문항 · 합격증 ' + g.certs.length + '장)이 랭킹에 올라가요. 이메일·전화번호 같은 개인정보는 저장하지 않습니다.') + '</div>';
+    if (RK.msg) h += '<div class="ackmsg ' + (RK.msgErr ? 'err' : 'ok') + '" style="margin:-4px 0 10px">' + esc(RK.msg) + '</div>';
+
+    if (d && d.my){
+      h += '<div class="rk-my"><span class="muted">내 순위</span><b>' + (d.my.solved_rank || '-') + '</b><span class="muted">위 · 누적 풀이왕</span>'
+         + '<span class="sep">|</span><b>' + (d.my.pass_rank || '-') + '</b><span class="muted">위 · 합격증 왕</span>'
+         + '<span style="margin-left:auto;font-size:11px;color:var(--ink-3)">참가 ' + (d.total || 0) + '명</span></div>';
+    } else if (nick && RK.busy){
+      h += '<div class="rk-my"><span class="muted">내 순위</span><span style="font-size:11.5px;color:var(--ink-3)">내 기록을 서버에 올리는 중…</span></div>';
+    } else if (nick){
+      h += '<div class="rk-my"><span class="muted">내 순위</span><span style="font-size:11.5px;color:var(--ink-3)">아직 서버에 기록이 없어요. 닉네임을 다시 저장하면 동기화됩니다.</span></div>';
+    }
+
+    h += '<div class="rk-tabs">'
+       + '<button class="rk-tab' + (RK.tab === "solved" ? ' on' : '') + '" data-hggact="tab" data-tab="solved">🔥 누적 풀이왕 TOP 20</button>'
+       + '<button class="rk-tab' + (RK.tab === "pass" ? ' on' : '') + '" data-hggact="tab" data-tab="pass">🏅 합격증 왕 TOP 20</button>'
+       + '</div>';
+    h += '<div class="rk-note">※ 5분 이상 · 정답률 25% 초과 풀이만 랭킹에 반영됩니다.</div>';
+
+    if (RK.loading && !d){
+      h += '<div class="rk-empty">랭킹을 불러오는 중…</div>';
+    } else if (RK.err){
+      h += '<div class="rk-empty">' + esc(RK.err) + '<br><button class="btn ghost sm" style="margin-top:10px" data-hggact="retry">다시 불러오기</button></div>';
+    } else {
+      var list = d ? (RK.tab === "solved" ? d.solvedTop : d.passTop) : [];
+      if (!list || !list.length){
+        h += '<div class="rk-empty">아직 랭킹 기록이 없어요.<br>첫 번째 주인공이 되어 보세요! 🏆</div>';
+      } else {
+        h += '<div class="rk-list">';
+        list.forEach(function(r, i){
+          var medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : r.rank;
+          var v = RK.tab === "solved" ? (parseInt(r.valid_solved,10)||0) : (parseInt(r.pass_count,10)||0);
+          h += '<div class="rk-row' + (r.rank === 1 ? ' top1' : '') + (r.isMe ? ' me' : '') + '">'
+             + '<span class="rk-rank">' + medal + '</span>'
+             + '<span class="rk-nm">' + esc(r.nickname) + '</span>'
+             + (r.tier_name ? '<span class="rk-tier">' + esc(r.tier_name) + '</span>' : '')
+             + '<span class="rk-v">' + fmtNum(v) + '<small>' + (RK.tab === "solved" ? '문항' : '장') + '</small></span></div>';
+        });
+        h += '</div>';
+      }
+    }
+
+    document.getElementById("hggBody").innerHTML = h;
+  }
+
+  function rankLoad(force){
+    if (RK.loading){ RK.again = true; return; }
+    if (!force && RK.data && Date.now() - RK.at < 20000) return;
+    RK.loading = true; RK.err = "";
+    renderRank();
+    cmtPost({ action:"ranking", token: profToken() }, function(err, res){
+      RK.loading = false;
+      if (!err && res && res.ok === true){
+        RK.data = res; RK.at = Date.now(); RK.err = "";
+      } else if (!err && res && res.error){
+        RK.err = res.error;
+      } else if (err){
+        RK.err = "랭킹을 불러오지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.";
+      }
+      if (RK.again){ RK.again = false; rankLoad(true); return; }
+      if (hggKind === "rank") renderRank();
+    });
+  }
+
+  function rankSync(cb){
+    var g = profAgg(), nick = profNick();
+    if (!nick){ if (cb) cb({ ok:false, error:"닉네임을 먼저 등록해 주세요." }); return; }
+    cmtPost({ action:"syncRank", token: profToken(), nickname: nick,
+              validSolved: g.valid, passCount: g.certs.length, tierName: g.tier.name }, function(err, res){
+      if (err){ if (cb) cb({ ok:false, error:"네트워크를 확인하고 다시 시도해 주세요." }); return; }
+      if (cb) cb(res || { ok:false, error:"동기화하지 못했어요." });
+    });
+  }
+
+  function rankAutoSync(){ if (profNick()) rankSync(function(){}); }
+
+  function saveNick(){
+    var el = document.getElementById("rkNick");
+    var v = el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 12) : "";
+    if (/^[=+\-@]/.test(v)) v = v.replace(/^[=+\-@\s]+/, "").slice(0, 12);
+    if (!v){ RK.msgErr = true; RK.msg = "닉네임을 1~12자로 입력해 주세요."; renderRank(); return; }
+    profSetNick(v);
+    RK.busy = true; RK.msgErr = false; RK.msg = "동기화 중…";
+    renderRank();
+    rankSync(function(res){
+      RK.busy = false;
+      if (res && res.ok){
+        RK.msgErr = false;
+        RK.msg = "‘" + v + "’ 닉네임으로 랭킹에 반영했어요.";
+      } else {
+        RK.msgErr = true;
+        RK.msg = (res && res.error) || "동기화하지 못했어요. 잠시 후 다시 시도해 주세요.";
+      }
+      rankLoad(true);
+    });
+  }
+
+  /* --- 화면 열고 닫기 --- */
+  var hggKind = "";
+
+  function hggOpen(kind){
+    hggKind = (kind === "rank") ? "rank" : "me";
+    var el = document.getElementById("hgg");
+    if (!el) return;
+    document.getElementById("hggTitle").textContent = hggKind === "rank" ? "🏆 랭킹" : "📊 내 성적표";
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    el.scrollTop = 0;
+    if (hggKind === "rank"){
+      RK.msg = ""; RK.msgErr = false;
+      renderRank();
+      if (profNick()) rankSync(function(){ rankLoad(true); }); else rankLoad();
+    } else {
+      renderMe();
+    }
+  }
+
+  function hggClose(){
+    var el = document.getElementById("hgg");
+    if (!el) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    hggKind = "";
+    if (window.EXAMS && window.EXAMS.length) renderGrid();
+  }
+
+  function backupExport(){
+    var box = document.getElementById("ackBox");
+    if (!box) return;
+    box.value = backupCode();
+    box.readOnly = true;
+    try{ box.scrollTop = 0; }catch(e){}
+    ackMsg("백업 코드를 만들었어요. ‘복사’를 눌러 저장해 두세요.", true);
+  }
+
+  function backupCopy(){
+    var box = document.getElementById("ackBox");
+    if (!box || !box.value){ ackMsg("먼저 ‘내보내기’를 눌러 코드를 만들어 주세요.", false); return; }
+    box.readOnly = false;
+    box.select();
+    box.setSelectionRange(0, box.value.length);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    box.readOnly = true;
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(box.value).then(function(){ ackMsg("복사했어요. 메모나 메일에 붙여넣어 두세요.", true); })
+        .catch(function(){ ackMsg("복사하지 못했어요. 코드를 길게 눌러 직접 복사해 주세요.", false); });
+      return;
+    }
+    ackMsg(ok ? "복사했어요. 메모나 메일에 붙여넣어 두세요." : "복사하지 못했어요. 코드를 길게 눌러 직접 복사해 주세요.", ok);
+  }
+
+  function backupImportOpen(){
+    var box = document.getElementById("ackBox");
+    if (!box) return;
+    box.readOnly = false;
+    box.value = "";
+    try{ box.focus(); }catch(e){}
+    ackMsg("백업 코드를 붙여넣고 ‘이 코드로 불러오기’를 눌러 주세요.", true);
+  }
+
+  var PENDING_IMPORT = null;
+
+  function backupImportAsk(){
+    var box = document.getElementById("ackBox");
+    var raw = box ? String(box.value || "").replace(/\s+/g, "") : "";
+    if (!raw){ ackMsg("백업 코드를 붙여넣어 주세요.", false); return; }
+    var dump = null;
+    try{ dump = JSON.parse(b64dec(raw)); }catch(e){
+      try{ dump = JSON.parse(raw); }catch(e2){ dump = null; }
+    }
+    if (!dump || typeof dump !== "object" || (!dump.profile && !dump.store)){
+      ackMsg("백업 코드를 읽지 못했어요. 코드가 잘리지 않았는지 확인해 주세요.", false);
+      return;
+    }
+    PENDING_IMPORT = dump;
+    var n = (dump.profile && Array.isArray(dump.profile.attempts)) ? dump.profile.attempts.length : 0;
+    openModal('<h3>기록을 불러올까요?</h3><p>백업 코드의 성적 <b>' + n + '회</b>를 이 기기에 합칩니다. 지금 기기의 기록은 지워지지 않고 함께 남습니다.</p>'
+      + '<div class="mbtns"><button class="btn primary wide" data-hggact="doImportApply">불러오기</button>'
+      + '<button class="btn quiet wide" data-act="closeModal">취소</button></div>');
+  }
+
+  function backupImportApply(){
+    closeModal();
+    var dump = PENDING_IMPORT;
+    PENDING_IMPORT = null;
+    if (!dump){ ackMsg("불러올 코드가 없어요.", false); return; }
+    if (dump.store && typeof dump.store === "object"){
+      Object.keys(dump.store).forEach(function(k){
+        if (typeof k !== "string") return;
+        if (!(k.indexOf("cbt:") === 0 || k.indexOf("cmt:") === 0 || k.indexOf("hgg:") === 0)) return;
+        try{ localStorage.setItem(k, String(dump.store[k])); }catch(e){}
+      });
+    }
+    var local = profLoad();
+    var inc = (dump.profile && Array.isArray(dump.profile.attempts)) ? dump.profile : null;
+    if (inc){
+      var seen = {};
+      local.attempts.forEach(function(a){ if (a && a.id) seen[a.id] = 1; });
+      inc.attempts.forEach(function(a){ if (a && a.id && !seen[a.id]){ local.attempts.push(a); seen[a.id] = 1; } });
+      if (!local.nick && inc.nick) local.nick = inc.nick;
+      profSave(local);
+    } else { profC = null; }
+    hggKind = "me";
+    renderMe();
+    ackMsg("불러왔어요. 성적표와 합격증을 확인해 보세요.", true);
+  }
+
+  function openExamPage(date){
+    if (!date) return;
+    if (META && META.date === date){ hggClose(); if (S.res){ S.view = "result"; render(); } else { S.view = "home"; render(); } return; }
+    location.href = "?exam=" + encodeURIComponent(date);
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function(e){
     var t = e.target.closest("[data-act]");
@@ -1415,9 +1992,37 @@
     }
   });
 
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-hggact], [data-hgg]");
+    if (!t) return;
+    if (t.hasAttribute("data-hgg")){
+      if (t.getAttribute("data-hgg") === "close") hggClose();
+      return;
+    }
+    var act = t.getAttribute("data-hggact");
+    switch(act){
+      case "openMe": hggOpen("me"); break;
+      case "openRank": hggOpen("rank"); break;
+      case "goPortal": location.href = "./"; break;
+      case "openExam": openExamPage(t.getAttribute("data-date")); break;
+      case "export": backupExport(); break;
+      case "importOpen": backupImportOpen(); break;
+      case "copy": backupCopy(); break;
+      case "doImport": backupImportAsk(); break;
+      case "doImportApply": backupImportApply(); break;
+      case "saveNick": saveNick(); break;
+      case "tab": RK.tab = (t.getAttribute("data-tab") === "pass") ? "pass" : "solved"; renderRank(); break;
+      case "retry": rankLoad(true); break;
+    }
+  });
+
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape"){ closeSheets(); closeModal(); }
-    if (S.view !== "quiz" || document.querySelector(".modal.open")) return;
+    if (e.key === "Escape"){ closeSheets(); closeModal();
+      var hg = document.getElementById("hgg");
+      if (hg && hg.classList.contains("open")) hggClose();
+    }
+    if (e.key === "Enter" && e.target && e.target.id === "rkNick"){ e.preventDefault(); saveNick(); return; }
+    if (!S || S.view !== "quiz" || document.querySelector(".modal.open")) return;
     if (["1","2","3","4"].indexOf(e.key) >= 0){ pick(Q[S.idx].n, +e.key); }
     if (e.key === "ArrowRight" && S.idx < Q.length-1){ S.idx++; sset("idx", String(S.idx)); render(); }
     if (e.key === "ArrowLeft" && S.idx > 0){ S.idx--; sset("idx", String(S.idx)); render(); }
@@ -1505,7 +2110,8 @@
       var badges = (avail ? '<span class="pf-chip">' + (e.count || 100) + '문항</span>' : '')
         + (e.explain ? '<span class="pf-chip exp">해설집</span>'
                      : (avail ? '<span class="pf-chip noexp">해설 없음</span>' : ''))
-        + (e.restored ? '<span class="pf-chip res">복원중</span>' : '');
+        + (e.restored ? '<span class="pf-chip res">복원중</span>' : '')
+        + (profPass(e.date) ? '<span class="pf-chip pass">🏅 합격</span>' : '');
       var inner = '<div class="pf-card-h"><span class="pf-date">' + fmtDate(e.date) + '</span>'
         + '<span class="pf-round">' + esc(e.round || "") + '</span></div>'
         + '<div class="pf-card-m">' + badges + '</div>'
