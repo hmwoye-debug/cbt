@@ -939,7 +939,7 @@
     if (META.random) h += '<button class="btn quiet wide" data-tool="random">🎲 다른 문제로 다시 뽑기</button>';
     h += '</div>';
 
-    h += '<div class="credit">합격각 🎯 · 산업안전산업기사 기출문제·해설 (' + esc(META.dateShort || "") + ' 시행)<br>'
+    h += '<div class="credit">합격각 🎯 · 산업안전산업기사 기출문제·해설 (' + esc(META.random ? "전 회차 기출 무작위 출제" : (META.dateShort || "") + " 시행") + ')<br>'
        + '해설은 오타·잡담을 덜어내고 핵심만 정리했어요. 법령이 바뀐 문항은 각 문제의 ‘개정 안내’를 함께 보세요.</div>';
     h += '</div>';
     return h;
@@ -1886,7 +1886,7 @@
   }
 
   /* --- 랭킹 렌더 --- */
-  var RK = { tab:"solved", data:null, at:0, loading:false, again:false, busy:false, err:"", msg:"", msgErr:false, fromCache:false };
+  var RK = { tab:"solved", data:null, at:0, loading:false, inflight:false, again:false, busy:false, err:"", msg:"", msgErr:false, fromCache:false };
   var RKC = "hgg:rankcache";
 
   function rankCacheGet(){
@@ -1962,12 +1962,12 @@
   }
 
   function rankLoad(force){
-    if (RK.loading){ RK.again = true; return; }
+    if (RK.inflight){ RK.again = true; return; }
     if (!force && RK.data && Date.now() - RK.at < 20000) return;
-    RK.loading = true; RK.err = "";
+    RK.inflight = true; RK.loading = true; RK.err = "";
     if (hggKind === "rank") renderRank();
     cmtPost({ action:"ranking", token: profToken() }, function(err, res){
-      RK.loading = false;
+      RK.inflight = false; RK.loading = false;
       if (!err && res && res.ok === true){
         RK.data = res; RK.at = Date.now(); RK.err = ""; RK.fromCache = false;
         rankCacheSet(res);
@@ -2033,9 +2033,14 @@
       var c = rankCacheGet();
       RK.data = c ? c.data : null;
       RK.fromCache = !!c;
-      RK.loading = !c;
+      RK.loading = true;
       renderRank();
-      if (profNick()) rankSync(function(){ rankLoad(true); }); else rankLoad(true);
+      if (profNick()){
+        rankLoad(true);
+        rankSync(function(){ rankLoad(true); });
+      } else {
+        rankLoad(true);
+      }
     } else {
       renderMe();
     }
