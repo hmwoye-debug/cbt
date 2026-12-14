@@ -383,8 +383,14 @@
   .modal .mpin{width:100%;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:24px;letter-spacing:.42em;padding:10px 6px 10px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink);margin-top:12px}
 
   /* ---------- portal ---------- */
-  .portal{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
+  .portal{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper)}
   .portal[hidden]{display:none}
+  /* 첫 화면: 세로·가로 중앙에 로고+검색창, 목록이 열리면 위로 올라감 */
+  .pf-main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(6px,2.4vh,26px) 16px clamp(10px,3vh,34px);transition:padding .34s cubic-bezier(.2,.7,.2,1)}
+  .portal:not(.home) .pf-main{flex:0 0 auto;justify-content:flex-start;padding:14px 16px 4px}
+  .portal.home .pf-brand{display:none}
+  .portal.home .pf-top{background:transparent;border-bottom:0}
+  .portal.home .pf-top-in{justify-content:flex-end;padding-top:14px}
   .pf-head{background:linear-gradient(180deg,var(--card),var(--paper-2));border-bottom:3px double var(--ink);padding:26px 18px 18px}
   .pf-head .inner{max-width:960px;margin:0 auto}
   .pf-brand{display:flex;align-items:center;gap:13px}
@@ -392,7 +398,8 @@
   .pf-kick{font-size:11px;letter-spacing:.18em;color:var(--ink-2);font-weight:600}
   .pf-head h1{font-family:Hahmlet,"Pretendard",serif;font-size:29px;line-height:1.2;margin:3px 0 0;letter-spacing:-.01em}
   .pf-sub{font-size:13px;color:var(--ink-2);margin-top:11px;line-height:1.65;max-width:620px}
-  .pf-wrap{max-width:960px;margin:0 auto;padding:16px 16px 40px;width:100%;display:flex;flex-direction:column;flex:1}
+  .pf-wrap{max-width:960px;margin:0 auto;padding:0 16px;width:100%;flex:0 0 auto}
+  .pf-wrap:empty{display:none}
   .pf-tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;margin-bottom:14px}
   .pf-tabs::-webkit-scrollbar{display:none}
   .pf-tab{flex:0 0 auto;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
@@ -430,11 +437,13 @@
   .pf-card.off{opacity:.62}
   .pf-card.off .pf-go{color:var(--ink-3)}
   .pf-empty{grid-column:1/-1;text-align:center;color:var(--ink-2);font-size:14px;padding:36px 10px;line-height:1.7}
-  .pf-foot{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:12px;color:var(--ink-3);line-height:1.7;text-align:center}  .pf-foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+  .pf-foot{border-top:1px solid var(--line);margin-top:auto;padding:15px 16px calc(14px + env(safe-area-inset-bottom));font-size:12px;color:var(--ink-3);line-height:1.7;text-align:center;width:100%}
+  .pf-foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+  .portal.home .pf-foot{border-top:0;padding-top:8px}
   .pf-note{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.7}
-  /* 첫 화면: 종목·검색어가 없으면 연도 필터·회차 수·회차 카드는 감춥니다 */
+  /* 목록이 열렸을 때만 연도 필터·회차 수·회차 카드를 보입니다 */
   .pf-list[hidden]{display:none}
-  .pf-list[hidden] ~ .pf-foot{margin-top:auto}
+  .pf-list{padding:14px 0 34px}
 
   /* ---------- masthead extras ---------- */
   .mast-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
@@ -666,28 +675,54 @@
     .pf-mark{width:26px;height:26px;border-radius:8px}
     .pf-brandtx{font-size:14px}
   }
-  .pf-hero{background:linear-gradient(180deg,var(--card),var(--paper));border-bottom:1px solid var(--line);padding:22px 16px 20px}
-  .pf-hero-in{max-width:960px;margin:0 auto}
-  .pf-hero h1{font-family:Hahmlet,"Pretendard",serif;font-size:27px;line-height:1.25;margin:0;letter-spacing:-.01em}
-  .pf-lead{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.6}
-  .pf-searchbox{position:relative;margin-top:14px;max-width:640px}
-  .pf-searchbox input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 16px 0 44px;font-size:14px;font-family:inherit;box-shadow:var(--shadow)}
-  .pf-searchbox input:focus{outline:2px solid var(--accent);outline-offset:1px}
-  .pf-searchbox:before{content:"⌕";position:absolute;left:16px;top:14px;font-size:19px;color:var(--ink-3);pointer-events:none}
-  .pf-kwgo{display:inline-flex;align-items:center;gap:5px;margin-top:9px;max-width:100%;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:var(--sel);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left;word-break:break-all;line-height:1.4}
+  .pf-hero{width:100%;max-width:960px;margin:0 auto;padding:0;background:none;border:0}
+  .pf-hero-in{max-width:620px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .portal:not(.home) .pf-hero-in{max-width:960px;text-align:left;align-items:stretch}
+  /* 중앙 로고: 목록이 열리면 위로 접히며 사라짐 */
+  .pf-logo{display:flex;flex-direction:column;align-items:center;max-height:280px;overflow:hidden;transition:max-height .36s cubic-bezier(.2,.7,.2,1),opacity .2s,transform .36s cubic-bezier(.2,.7,.2,1)}
+  .pf-logoimg{width:92px;height:92px;border-radius:27px;box-shadow:0 8px 22px rgba(16,46,33,.18);margin-bottom:16px}
+  .pf-wordmark{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:44px;line-height:1.08;font-weight:900;letter-spacing:-.045em;color:var(--ink);display:flex;align-items:center;gap:5px}
+  .pf-wordmark .pf-tgt{font-size:28px;letter-spacing:0;transform:translateY(1px)}
+  .pf-tagline{font-size:14.5px;color:var(--ink-2);margin-top:9px;letter-spacing:-.01em}
+  .portal:not(.home) .pf-logo{max-height:0;opacity:0;transform:translateY(-12px);pointer-events:none}
+  .pf-searchform{width:100%;max-width:600px;margin:34px auto 0}
+  .portal:not(.home) .pf-searchform{max-width:100%;margin:0}
+  .pf-searchbox{position:relative;width:100%}
+  .pf-searchbox input{-webkit-appearance:none;appearance:none;width:100%;height:58px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 64px 0 52px;font-size:15.5px;font-family:inherit;box-shadow:0 1px 2px rgba(30,45,35,.05),0 10px 26px rgba(30,45,35,.07);transition:height .3s,box-shadow .15s,border-color .15s}
+  .pf-searchbox input::-webkit-search-cancel-button,.pf-searchbox input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .pf-searchbox input::placeholder{color:var(--ink-3)}
+  .pf-searchbox input:focus{outline:none;border-color:var(--accent);box-shadow:0 1px 2px rgba(30,45,35,.05),0 10px 26px rgba(30,45,35,.07),0 0 0 3px rgba(29,63,104,.14)}
+  .pf-sicon{position:absolute;left:21px;top:50%;transform:translateY(-50%);color:var(--ink-3);display:grid;place-items:center;pointer-events:none}
+  .pf-searchgo{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 2px 7px rgba(20,40,30,.22);transition:transform .1s,opacity .15s}
+  .pf-searchgo:active{transform:translateY(-50%) scale(.93)}
+  .pf-searchgo:hover{opacity:.92}
+  .portal:not(.home) .pf-searchbox input{height:50px;font-size:14px;padding:0 58px 0 46px;box-shadow:0 1px 2px rgba(30,45,35,.05),0 4px 14px rgba(30,45,35,.05)}
+  .portal:not(.home) .pf-sicon{left:17px}
+  .portal:not(.home) .pf-searchgo{width:38px;height:38px;right:7px}
+  .pf-kwgo{display:flex;width:max-content;max-width:100%;align-items:center;gap:5px;margin:11px auto 0;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:var(--sel);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left;word-break:break-all;line-height:1.4}
+  .portal:not(.home) .pf-kwgo{margin-left:0;margin-right:auto}
   .pf-kwgo[hidden]{display:none}
   .pf-kwgo:active{opacity:.8}
-  .pf-quick{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px}
-  .pf-qchips{display:inline-flex;flex-wrap:wrap;gap:7px}
-  .pf-qchip{font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+  .pf-quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:22px}
+  .portal:not(.home) .pf-quick{justify-content:flex-start;margin-top:11px}
+  .pf-qchips{display:inline-flex;flex-wrap:wrap;gap:8px}
+  .pf-qchip{font-family:inherit;font-size:13px;font-weight:800;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:9px 15px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;box-shadow:0 1px 1px rgba(30,45,35,.04);transition:border-color .12s,background .12s,transform .1s}
+  .pf-qchip:hover{border-color:var(--accent)}
+  .pf-qchip:active{transform:scale(.98)}
   .pf-qchip.rnd{background:var(--accent);border-color:var(--accent);color:#fff}
   .pf-qchip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   @media (max-width:430px){
-    .pf-hero{padding:18px 13px 17px}
-    .pf-hero h1{font-size:22px}
-    .pf-searchbox input{height:48px;font-size:13px;padding-left:38px}
-    .pf-searchbox:before{left:12px;top:12px}
-    .pf-qchip{font-size:12px;padding:7px 11px}
+    .pf-logoimg{width:76px;height:76px;border-radius:23px;margin-bottom:13px}
+    .pf-wordmark{font-size:35px}
+    .pf-wordmark .pf-tgt{font-size:23px}
+    .pf-tagline{font-size:13px;margin-top:7px}
+    .pf-searchform{margin-top:26px}
+    .pf-searchbox input{height:52px;font-size:14px;padding:0 58px 0 44px}
+    .pf-sicon{left:16px}
+    .pf-searchgo{width:40px;height:40px;right:6px}
+    .pf-quick{margin-top:17px}
+    .pf-qchip{font-size:12px;padding:8px 12px}
+    .portal:not(.home) .pf-searchbox input{height:48px;font-size:13.5px;padding:0 54px 0 42px}
   }
   .nickbox{margin-top:12px;border:1px dashed var(--line-2);background:var(--paper-2);border-radius:13px;padding:13px 14px}
   .nickbox .nbtext{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin:0}
@@ -823,7 +858,7 @@
   </div>
 </div>
 
-<div class="portal" id="portal" hidden>
+<div class="portal home" id="portal" hidden>
   <header class="pf-top">
     <div class="pf-top-in">
       <a class="pf-brand" href="./" data-brandhome aria-label="합격각 홈으로" title="합격각 홈으로">
@@ -838,20 +873,31 @@
       </nav>
     </div>
   </header>
-  <section class="pf-hero">
-    <div class="pf-hero-in">
-      <h1>기출문제로 실전처럼</h1>
-      <div class="pf-lead">어떤 자격증을 준비하시나요? 회차를 고르면 바로 실전 모의고사가 열립니다.</div>
-      <div class="pf-searchbox">
-        <input id="pfQ" type="search" placeholder="자격증, 회차(2020.08) 또는 문제 키워드(컨베이어) 검색" aria-label="자격증·회차·문제 키워드 검색" autocomplete="off">
-        <button type="button" class="pf-kwgo" id="pfKwGo" data-act="pfKwGo" hidden>🔎 문제 내용 검색하기 →</button>
+  <main class="pf-main" id="pfMain">
+    <section class="pf-hero" aria-label="합격각 기출 검색">
+      <div class="pf-hero-in">
+        <div class="pf-logo" id="pfLogo">
+          <img class="pf-logoimg" src="logo.png" alt="합격각" width="92" height="92">
+          <h1 class="pf-wordmark">합격각 <span class="pf-tgt" aria-hidden="true">🎯</span></h1>
+          <p class="pf-tagline">무료 자격증 기출 · 실전 모의고사</p>
+        </div>
+        <div class="pf-searchform" role="search">
+          <div class="pf-searchbox">
+            <span class="pf-sicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.1 16.1 20.5 20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <input id="pfQ" type="search" placeholder="자격증, 회차(2020.08), 문제 키워드 검색" aria-label="자격증·회차·문제 키워드 검색" autocomplete="off">
+            <button type="button" class="pf-searchgo" id="pfSearchGo" data-act="pfSearchGo" aria-label="검색">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <button type="button" class="pf-kwgo" id="pfKwGo" data-act="pfKwGo" hidden>🔎 문제 내용 검색하기 →</button>
+        </div>
+        <div class="pf-quick">
+          <button type="button" class="pf-qchip rnd" data-tool="random">🎲 랜덤 모의고사</button>
+          <span class="pf-qchips" id="pfExamChips"></span>
+        </div>
       </div>
-      <div class="pf-quick">
-        <button type="button" class="pf-qchip rnd" data-tool="random">🎲 랜덤 모의고사</button>
-        <span class="pf-qchips" id="pfExamChips"></span>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
   <div class="pf-wrap">
     <div class="pf-list" id="pfList" hidden>
       <div class="pf-tools">
@@ -860,18 +906,18 @@
       <div class="pf-count" id="pfCount"></div>
       <div class="pf-grid" id="pfGrid"></div>
     </div>
-    <footer class="pf-foot">
-      <div class="pf-foot-line">합격각 🎯 · 무료 자격증 기출 실전 모의고사</div>
-      <nav class="pf-links" aria-label="사이트 안내">
-        <button type="button" data-info="about">사이트 소개</button>
-        <button type="button" data-info="rights">저작권 및 삭제 요청</button>
-        <button type="button" data-info="privacy">개인정보처리방침</button>
-        <button type="button" data-info="contact">문의 · 오류 신고</button>
-      </nav>
-      <div class="pf-copy">© 2026 합격각 · 누구나 무료로 이용할 수 있는 자격증 학습 서비스입니다.</div>
-    </footer>
-    <div class="pf-note">해설은 오타·잡담을 덜어내고 핵심만 정리했습니다. 법령이 바뀐 문항은 문제의 ‘개정 안내’를 함께 보세요.</div>
   </div>
+  <footer class="pf-foot">
+    <div class="pf-foot-line">합격각 🎯 · 무료 자격증 기출 실전 모의고사</div>
+    <nav class="pf-links" aria-label="사이트 안내">
+      <button type="button" data-info="about">사이트 소개</button>
+      <button type="button" data-info="rights">저작권 및 삭제 요청</button>
+      <button type="button" data-info="privacy">개인정보처리방침</button>
+      <button type="button" data-info="contact">문의 · 오류 신고</button>
+    </nav>
+    <div class="pf-copy">© 2026 합격각 · 누구나 무료로 이용할 수 있는 자격증 학습 서비스입니다.</div>
+    <div class="pf-note">해설은 오타·잡담을 덜어내고 핵심만 정리했습니다. 법령이 바뀐 문항은 문제의 ‘개정 안내’를 함께 보세요.</div>
+  </footer>
 </div>
 
 <div class="loading" id="loading" hidden>
@@ -3096,6 +3142,7 @@
       case "nickSaveHome": saveNickInline("homeNick"); break;
       case "nickSaveResult": saveNickInline("resNick"); break;
       case "pfKwGo": pfKeywordGo(); break;
+      case "pfSearchGo": pfSearchGo(); break;
     }
   });
 
@@ -3325,8 +3372,17 @@
 
   function pfSyncList(force){
     var el = document.getElementById("pfList");
-    if (!el) return;
-    el.hidden = force ? false : !pfListOpen();
+    var p = document.getElementById("portal");
+    var open = force ? true : pfListOpen();
+    if (el) el.hidden = !open;
+    if (p){
+      var wasHome = p.classList.contains("home");
+      p.classList.toggle("home", !open);
+      /* 목록이 닫혀 초기(중앙) 화면으로 돌아올 때만 맨 위로 */
+      if (!open && !wasHome){
+        try{ window.scrollTo({ top:0, behavior:"smooth" }); }catch(e){ window.scrollTo(0, 0); }
+      }
+    }
   }
 
   /* 로고→홈: 검색어·종목·연도를 모두 지우고 깔끔한 첫 화면으로 */
@@ -3373,6 +3429,24 @@
     if (!t) return;
     openSearch();
     startSearch(t);
+  }
+
+  /* 검색창의 동그란 버튼: 회차·연도로 찾으면 목록으로, 아니고 맞는 회차가 없으면 문제 내용 검색으로 */
+  function pfSearchGo(){
+    var t = String(PF.q || "").replace(/\s+/g, " ").trim();
+    var q = document.getElementById("pfQ");
+    if (q) q.blur();
+    if (!t){
+      if (q) q.focus();
+      return;
+    }
+    renderGrid();
+    if (!pfTermIsRound(t) && !portalList().length){ pfKeywordGo(); return; }
+    var list = document.getElementById("pfList");
+    if (list && !list.hidden){
+      try{ list.scrollIntoView({ behavior:"smooth", block:"start" }); }
+      catch(e){ window.scrollTo(0, 0); }
+    }
   }
 
   function renderGrid(){
