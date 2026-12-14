@@ -657,9 +657,11 @@
   .pf-navbtn:active{background:var(--sel)}
   .pf-navbtn.pf-nick{color:var(--accent);border-color:var(--line-2);background:var(--card)}
   @media (max-width:430px){
-    .pf-top-in{padding:8px 11px;gap:6px}
-    .pf-navbtn{font-size:11px;padding:6px 8px}
-    .pf-brandtx{font-size:15px}
+    .pf-top-in{padding:8px 10px;gap:5px}
+    .pf-nav{gap:3px}
+    .pf-navbtn{font-size:10.5px;padding:5px 6px}
+    .pf-mark{width:26px;height:26px;border-radius:8px}
+    .pf-brandtx{font-size:14px}
   }
   .pf-hero{background:linear-gradient(180deg,var(--card),var(--paper));border-bottom:1px solid var(--line);padding:22px 16px 20px}
   .pf-hero-in{max-width:960px;margin:0 auto}
@@ -2344,6 +2346,7 @@
     el.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     hggKind = "";
+    renderPfNick();                      /* 백업 불러오기 등으로 닉네임이 바뀌었을 수 있어요 */
     if (window.EXAMS && window.EXAMS.length) renderGrid();
   }
 
@@ -3275,7 +3278,11 @@
       '<b>' + list.length + '</b>개 회차' + (PF.range !== "all" || PF.q ? ' / 전체 ' + all.length + '개' : '')
       + (all.length ? ' · 문항 ' + all.reduce(function(a, e){ return a + (e.count || 0); }, 0).toLocaleString() + '개' : '');
     if (!list.length){
-      grid.innerHTML = '<div class="pf-empty">조건에 맞는 회차가 없습니다.<br>연도를 바꾸거나 검색어를 지워 보세요.</div>';
+      var qq = String(PF.q || "").replace(/\s+/g, " ").trim();
+      grid.innerHTML = '<div class="pf-empty">조건에 맞는 회차가 없습니다.<br>'
+        + (qq ? '‘' + esc(qq) + '’은(는) 회차 목록에 없어요. 위의 <b>🔎 문제 내용 검색하기</b>로 기출 문제 속 키워드를 찾아보세요.'
+              : '연도를 바꾸거나 검색어를 지워 보세요.')
+        + '</div>';
       return;
     }
     grid.innerHTML = list.map(function(e){
