@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>합격각 🎯 · 자격증 기출 실전 모의고사</title>
-<meta name="description" content="회원가입·결제 없이 무료로 푸는 산업안전산업기사 필기 기출 실전 모의고사 웹앱. 2002~2020년 45회차 100문항, 자동 채점, 과목별 과락 판정, 정제된 기출 해설 복습.">
-<meta name="keywords" content="합격각, 산업안전산업기사, 산안산기, 기출문제, CBT, 실전 모의고사, 무료 모의고사, 과락 계산, 기출 해설, 국가기술자격증">
+<meta name="description" content="회원가입·결제 없이 무료로 푸는 산업안전산업기사 필기 기출 실전 모의고사 웹앱. 2002~2020년 45회차 100문항, 랜덤 모의고사(2027 개편 80문항), 전 회차 통합 오답노트, 기출 키워드 검색, 공학용 계산기, 자동 채점·과목별 과락 판정·기출 해설 복습.">
+<meta name="keywords" content="합격각, 산업안전산업기사, 산안산기, 기출문제, CBT, 실전 모의고사, 무료 모의고사, 랜덤 모의고사, 2027 개편 80문항, 오답노트, 기출 검색, 공학용 계산기, 과락 계산, 기출 해설, 국가기술자격증">
 <meta name="robots" content="index,follow">
 <meta name="author" content="합격각">
 <meta name="theme-color" content="#1f4d38">
@@ -73,7 +73,11 @@
         "150분 실전 타이머",
         "OMR 답안지 마킹",
         "자동 채점 및 과목별 과락 판정",
-        "기출 해설 복습"
+        "기출 해설 복습",
+        "전 회차 기출 랜덤 모의고사 (100문항·2027 개편 80문항)",
+        "전 회차 통합 오답노트·별표 모아풀기",
+        "기출 문제·해설 키워드 검색",
+        "풀이 화면 내 공학용 계산기"
       ],
       "publisher": {
         "@type": "Organization",
@@ -591,8 +595,10 @@
 
   /* ---------- 인앱 계산기 ---------- */
   .calfab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line-2);box-shadow:0 6px 18px rgba(20,18,10,.18);font-size:20px;display:grid;place-items:center}
+  @media (min-width:820px){ .calfab{right:calc(50% - 370px)} }
   .calfab[hidden]{display:none}
   .calpanel{position:fixed;right:12px;bottom:calc(128px + env(safe-area-inset-bottom));z-index:66;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 18px 44px rgba(10,12,16,.34);padding:10px 10px 11px;display:none}
+  @media (min-width:820px){ .calpanel{right:calc(50% - 368px)} }
   .calpanel.open{display:block}
   .calhead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
   .calhead b{font-size:12.5px}
@@ -922,7 +928,8 @@
          + '</div></div>';
     }
 
-    h += '<div class="hint1"><span>💡</span><span>채점하면 내 성적표·합격증·랭킹에 자동 반영돼요 (개인정보 저장 없음, 5분·정답률 25% 초과 시 랭킹 인정)</span></div>';
+    if (!META.random) h += '<div class="hint1"><span>💡</span><span>채점하면 내 성적표·합격증·랭킹에 자동 반영돼요 (개인정보 저장 없음, 5분·정답률 25% 초과 시 랭킹 인정)</span></div>';
+    else h += '<div class="hint1"><span>💾</span><span>랜덤 모의고사의 답안·점수는 이 기기에만 저장되고, 성적표·합격증·랭킹에는 반영되지 않아요</span></div>';
     h += '<div class="stack" style="margin-top:14px">';
     if (done > 0 && !S.res){
       h += '<button class="btn primary wide" data-act="resume">\uc774\uc5b4\uc11c \ud480\uae30 \u00b7 ' + done + '\ubb38\ud56d \uc791\uc131\ub428</button>';
