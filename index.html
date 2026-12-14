@@ -407,6 +407,7 @@
   var META = {};
   var PKEY = "";
   var NQ = 0;
+  var IMGBASE = "";
   var BUB = ["", "\u2460", "\u2461", "\u2462", "\u2463"];
   var SUBJ = [null,
     {n:"산업안전관리론", s:"산업안전관리론"},
@@ -595,7 +596,7 @@
       }
     }
     var inner = isImg
-      ? '<img src="' + q.oi[i-1] + '" alt="\ubcf4\uae30 ' + i + '">'
+      ? '<img src="' + IMGBASE + q.oi[i-1] + '" alt="\ubcf4\uae30 ' + i + '">'
       : esc(txt);
     return '<button class="' + cls + '" data-act="pick" data-n="' + q.n + '" data-i="' + i + '">'
          + '<span class="bub">' + BUB[i] + '</span>'
@@ -624,7 +625,7 @@
       + '<div class="qtop"><span class="crumb">\uae30\ucd9c ' + esc(META.dateShort || "") + '</span><span class="pts">5\uc810</span></div>'
       + '<h2 class="stem"><span class="qn">' + q.n + '.</span>' + esc(q.q) + '</h2>';
 
-    if (q.f) h += '<figure class="fig"><img src="' + q.f + '" alt="\ubb38\uc81c \uc790\ub8cc"></figure>';
+    if (q.f) h += '<figure class="fig"><img src="' + IMGBASE + q.f + '" alt="\ubb38\uc81c \uc790\ub8cc"></figure>';
 
     h += '<div class="opts">';
     for (var i=1;i<=4;i++) h += optionHTML(q, i, "quiz");
@@ -737,14 +738,14 @@
         + '<button class="rstar' + (S.star[q.n] ? " on" : "") + '" data-act="star" data-n="' + q.n + '">' + (S.star[q.n] ? "\u2605" : "\u2606") + '</button></div>'
         + '<h2 class="stem">' + esc(q.q) + '</h2>';
 
-      if (q.f) h += '<figure class="fig"><img src="' + q.f + '" alt="\ubb38\uc81c \uc790\ub8cc"></figure>';
+      if (q.f) h += '<figure class="fig"><img src="' + IMGBASE + q.f + '" alt="\ubb38\uc81c \uc790\ub8cc"></figure>';
 
       h += '<ul class="ropts">';
       for (var i=1;i<=4;i++){
         var cls = "ropt", mark = "";
         if (i === q.a){ cls += " correct"; mark = '<span class="mark">\uc815\ub2f5</span>'; }
         if (i === mine && mine !== q.a){ cls += " mine"; mark = '<span class="mark">\ub0b4 \ub2f5</span>'; }
-        var body = (q.oi && q.oi[i-1]) ? '<img src="' + q.oi[i-1] + '" alt="\ubcf4\uae30 ' + i + '">' : esc(q.o[i-1]);
+        var body = (q.oi && q.oi[i-1]) ? '<img src="' + IMGBASE + q.oi[i-1] + '" alt="\ubcf4\uae30 ' + i + '">' : esc(q.o[i-1]);
         h += '<li class="' + cls + '"><span class="bub">' + BUB[i] + '</span><span>' + body + '</span>' + mark + '</li>';
       }
       h += '</ul>';
@@ -993,6 +994,7 @@
     META = meta || {};
     NQ = Q.length;
     PKEY = "cbt:" + (META.date || "") + ":";
+    IMGBASE = "exams/" + (META.date || "") + "/";
     META.dateShort = META.date ? (META.date.slice(0,4) + "." + META.date.slice(4,6) + "." + META.date.slice(6,8)) : "";
     META.dateNice = META.date ? (META.date.slice(0,4) + ". " + META.date.slice(4,6) + ". " + META.date.slice(6,8) + "." + (META.round ? " " + META.round : "")) : "";
     S = freshState();
