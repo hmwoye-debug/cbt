@@ -3211,9 +3211,14 @@
       return y >= r.from && y <= r.to;
     });
     if (PF.q.trim()){
-      var q = PF.q.trim().replace(/\s+/g, "");
+      var q = PF.q.trim().toLowerCase().replace(/\s+/g, "");
       out = out.filter(function(e){
-        var hay = (e.date + e.label + (e.round || "") + (e.title || "")).replace(/\s+/g, "");
+        /* 회차(2020.08 / 2020-08 / 202008)·연도처럼 숫자만으로 이뤄진 검색어는 날짜 앞자리와 바로 비교해요 */
+        if (/^[0-9.\-\/]+$/.test(q)){
+          var dig = q.replace(/\D/g, "");
+          if (dig && e.date.indexOf(dig) === 0) return true;
+        }
+        var hay = (e.date + e.label + fmtDate(e.date) + (e.round || "") + (e.title || "")).replace(/\s+/g, "").toLowerCase();
         return hay.indexOf(q) >= 0;
       });
     }
@@ -3253,7 +3258,7 @@
     var btn = document.getElementById("pfKwGo");
     if (!btn) return;
     var t = String(PF.q || "").replace(/\s+/g, " ").trim();
-    if (!t){ btn.hidden = true; return; }
+    if (!t || pfTermIsRound(t)){ btn.hidden = true; return; }
     var short = t.length > 16 ? t.slice(0, 16) + "…" : t;
     btn.hidden = false;
     btn.innerHTML = '🔎 \'' + esc(short) + '\' 문제 내용 검색하기 →';
