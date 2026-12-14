@@ -343,6 +343,41 @@
   .info th,.info td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
   .info th{background:var(--paper-2);font-weight:700;font-size:12px;color:var(--ink-2)}
   .info .toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+
+  /* ---------- comments (문항별 질문·오류 제보) ---------- */
+  .cwrap{margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
+  .cbtn{display:flex;align-items:center;gap:6px;width:100%;text-align:left;font-size:12.5px;font-weight:700;color:var(--ink-2);padding:3px 2px}
+  .cbtn:active{opacity:.6}
+  .cbtn .caret{margin-left:auto;font-size:10px;color:var(--ink-3);transition:transform .15s}
+  .cwrap.open .cbtn .caret{transform:rotate(180deg)}
+  .cbtn .cnum{font-family:"Barlow Condensed",sans-serif;font-size:11.5px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:0 6px;line-height:1.6}
+  .cbody{padding:8px 0 2px}
+  .cbody[hidden]{display:none}
+  .cnotice{font-size:11.5px;line-height:1.55;color:var(--ink-3);background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:8px}
+  .cform{display:grid;gap:6px;margin-bottom:9px}
+  .crow{display:flex;gap:6px}
+  .cform input,.cform textarea{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line-2);border-radius:8px;padding:0 9px;width:100%}
+  .cform input{height:34px}
+  .cform textarea{resize:vertical;min-height:58px;padding:7px 9px;line-height:1.5}
+  .cform input:focus,.cform textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+  .cform input.pin{flex:0 0 92px;text-align:center;letter-spacing:.28em;font-family:"Barlow Condensed",sans-serif;font-size:15px;padding:0 4px}
+  .cform .foot{display:flex;align-items:center;gap:8px}
+  .cform .hint{font-size:11px;color:var(--ink-3)}
+  .cform .send{margin-left:auto;font-size:12.5px;font-weight:700;padding:7px 15px;border-radius:8px;background:var(--accent);color:#fff}
+  .cform .send[disabled]{opacity:.45}
+  .cmsg{font-size:11.5px;line-height:1.5;border-radius:7px;padding:6px 8px}
+  .cmsg.err{color:var(--seal);background:rgba(176,52,42,.09);border:1px solid rgba(176,52,42,.3)}
+  .cmsg.ok{color:var(--pass);background:rgba(27,106,74,.09);border:1px solid rgba(27,106,74,.3)}
+  .clist{display:grid;gap:6px}
+  .citem{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--paper-2)}
+  .citem .meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3);margin-bottom:3px}
+  .citem .who{font-weight:700;color:var(--ink-2)}
+  .citem .who.mine{color:var(--accent)}
+  .citem .del{margin-left:auto;font-size:11px;color:var(--ink-3);text-decoration:underline;flex:0 0 auto}
+  .citem .txt{font-size:13px;line-height:1.55;white-space:pre-line;color:var(--ink)}
+  .cempty,.cload{font-size:12px;color:var(--ink-3);padding:3px 2px;line-height:1.6}
+  .modal .mpin{width:100%;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:24px;letter-spacing:.42em;padding:10px 6px 10px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink);margin-top:12px}
+
   /* ---------- portal ---------- */
   .portal{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
   .portal[hidden]{display:none}
@@ -835,6 +870,7 @@
       if (q.m && q.m.length){
         h += q.m.map(function(t){ return '<div class="note"><b>\ucc38\uace0</b>\n' + esc(niceNote(t)) + '</div>'; }).join("");
       }
+      h += cmtBox(q.n);
       h += '</article>';
     });
     h += '</div>';
@@ -926,6 +962,7 @@
     else app.innerHTML = viewHome();
     window.scrollTo(0,0);
     if (S.timer.running){ startTick(); } else { stopTick(); }
+    cmtAfterRender();
   }
 
   function startTick(){
@@ -1009,6 +1046,326 @@
     render();
   }
 
+  /* ---------- comments (문제별 질문·오류 제보) ---------- */
+  var CMT_API = "https://script.google.com/macros/s/AKfycbyOvodJxG4VAmU6qZBYG1t-WK8ekH9ViLgGM_psVdnMcQCydISmKANF4cxMdh48kOmhwg/exec";
+  var CMT_MAX = 4;                   // 문항당 최대 작성 횟수
+  var CMT_COOL = 10 * 1000;          // 같은 기기 10초 쿨타임
+  var CM = {};                       // 문항별 댓글 상태 (메모리)
+  var CMT_NOTICE = "개인정보를 저장하지 않습니다. 문제·해설과 무관한 댓글 및 도배는 예고 없이 삭제될 수 있습니다. (문항당 최대 4회 작성 가능)";
+
+  function lsget(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }
+  function lsset(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+  function cmtExam(){ return (META && META.date) || ""; }
+  function cmtUuid(){
+    try{ if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID(); }catch(e){}
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
+      var r = Math.random() * 16 | 0, v = (c === "x") ? r : ((r & 0x3) | 0x8);
+      return v.toString(16);
+    });
+  }
+  function cmtToken(){
+    var t = lsget("cmt:token", "");
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(t)){ t = cmtUuid(); lsset("cmt:token", t); }
+    return t;
+  }
+  function cmtMine(){ try{ var a = JSON.parse(lsget("cmt:mine:" + cmtExam(), "[]")); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function cmtIsMine(id){ return !!id && cmtMine().indexOf(id) >= 0; }
+  function cmtAddMine(id){
+    if (!id) return;
+    var m = cmtMine();
+    if (m.indexOf(id) < 0){ m.push(id); if (m.length > 300) m = m.slice(-300); lsset("cmt:mine:" + cmtExam(), JSON.stringify(m)); }
+  }
+  function cmtDropMine(id){
+    var m = cmtMine().filter(function(x){ return x !== id; });
+    lsset("cmt:mine:" + cmtExam(), JSON.stringify(m));
+  }
+  function cmtCount(n){ return parseInt(lsget("cmt:cnt:" + cmtExam() + ":" + n, "0"), 10) || 0; }
+  function cmtSetCount(n, v){ lsset("cmt:cnt:" + cmtExam() + ":" + n, String(v)); }
+  function cmtLast(){ return parseInt(lsget("cmt:last", "0"), 10) || 0; }
+  function cmtNick(){ return lsget("cmt:nick", ""); }
+
+  function cmtWhen(iso){
+    var t = Date.parse(String(iso || ""));
+    if (isNaN(t)) return "";
+    var diff = Date.now() - t;
+    if (diff < 0) diff = 0;
+    if (diff < 60*1000) return "방금 전";
+    if (diff < 60*60*1000) return Math.floor(diff/60000) + "분 전";
+    if (diff < 24*60*60*1000) return Math.floor(diff/3600000) + "시간 전";
+    if (diff < 7*24*60*60*1000) return Math.floor(diff/86400000) + "일 전";
+    var d = new Date(t);
+    var mm = String(d.getMonth()+1), dd = String(d.getDate());
+    return d.getFullYear() + "." + (mm.length<2?"0"+mm:mm) + "." + (dd.length<2?"0"+dd:dd) + ".";
+  }
+
+  function cmtState(n){
+    if (!CM[n]) CM[n] = { open:false, loaded:false, state:"idle", items:null, err:"", ok:"" };
+    return CM[n];
+  }
+
+  function cmtBox(n){
+    var st = cmtState(n);
+    var cnt = (st.items && st.items.length) || 0;
+    return '<div class="cwrap' + (st.open ? " open" : "") + '" data-cq="' + n + '">'
+      + '<button class="cbtn" data-act="cmtToggle" data-n="' + n + '">'
+      + '<span>💬 질문 · 오류 제보 댓글</span>'
+      + (cnt ? '<span class="cnum">' + cnt + '</span>' : '')
+      + '<span class="caret">\u25be</span></button>'
+      + '<div class="cbody"' + (st.open ? '' : ' hidden') + '>' + cmtInner(n) + '</div></div>';
+  }
+
+  function cmtInner(n){
+    var st = cmtState(n);
+    var left = CMT_MAX - cmtCount(n);
+    var h = '<div class="cnotice">' + esc(CMT_NOTICE) + '</div>';
+    h += '<div class="cform">'
+      + '<div class="crow">'
+      + '<input class="nick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" value="' + esc(cmtNick()) + '" aria-label="닉네임">'
+      + '<input class="pin" type="tel" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="삭제용 4자리 숫자 (선택)" title="내 글을 지울 때 쓰는 4자리 숫자 (선택)">'
+      + '</div>'
+      + '<textarea class="body" maxlength="500" placeholder="이 문제·해설에 대한 질문이나 오류 제보를 남겨 주세요." aria-label="댓글 내용"></textarea>'
+      + '<div class="foot"><span class="hint">' + (st.state === "posting" ? '등록 중…' : '최대 500자 · 남은 횟수 ' + left + '/' + CMT_MAX) + '</span>'
+      + '<button class="send" data-act="cmtSend" data-n="' + n + '"' + (left > 0 ? '' : ' disabled') + '>등록</button></div>'
+      + (st.err ? '<div class="cmsg err">' + esc(st.err) + '</div>' : '')
+      + (st.ok ? '<div class="cmsg ok">' + esc(st.ok) + '</div>' : '')
+      + '</div>';
+    h += '<div class="clist">';
+    if (!st.loaded){
+      h += '<div class="cload">' + (st.state === "loading" ? '댓글을 불러오는 중…' : '댓글을 불러오려면 잠시만 기다려 주세요.') + '</div>';
+    } else if (!st.items || !st.items.length){
+      h += '<div class="cempty">아직 댓글이 없어요. 이 문제에 대한 첫 질문이나 제보를 남겨 보세요.</div>';
+    } else {
+      for (var i=0;i<st.items.length;i++) h += cmtItem(n, st.items[i]);
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function cmtItem(n, c){
+    var mine = cmtIsMine(c.id);
+    return '<div class="citem" data-id="' + esc(c.id) + '">'
+      + '<div class="meta"><span class="who' + (mine ? ' mine' : '') + '">' + esc(c.nickname) + '</span>'
+      + '<span>' + esc(cmtWhen(c.created_at)) + '</span>'
+      + (mine ? '<span>· 내 댓글</span>' : '')
+      + '<button class="del" data-act="cmtDelAsk" data-n="' + n + '" data-id="' + esc(c.id) + '">삭제</button></div>'
+      + '<div class="txt">' + esc(c.content) + '</div></div>';
+  }
+
+  function cmtPaint(n){
+    var wrap = document.querySelector('.cwrap[data-cq="' + n + '"]');
+    if (!wrap) return;
+    var st = cmtState(n);
+    wrap.classList.toggle("open", !!st.open);
+    var body = wrap.querySelector(".cbody");
+    if (!body) return;
+    var keep = { nick:"", pin:"", body:"" };
+    var ni = body.querySelector("input.nick"), pi = body.querySelector("input.pin"), ta = body.querySelector("textarea.body");
+    if (ni) keep.nick = ni.value;
+    if (pi) keep.pin = pi.value;
+    if (ta) keep.body = ta.value;
+    body.hidden = !st.open;
+    body.innerHTML = cmtInner(n);
+    var ni2 = body.querySelector("input.nick"), pi2 = body.querySelector("input.pin"), ta2 = body.querySelector("textarea.body");
+    if (ni2 && keep.nick) ni2.value = keep.nick;
+    if (pi2 && keep.pin) pi2.value = keep.pin;
+    if (ta2 && keep.body) ta2.value = keep.body;
+    var cnt = (st.items && st.items.length) || 0;
+    var badge = wrap.querySelector(".cnum");
+    if (cnt){
+      if (!badge){
+        badge = document.createElement("span");
+        badge.className = "cnum";
+        var caret = wrap.querySelector(".caret");
+        if (caret && caret.parentNode) caret.parentNode.insertBefore(badge, caret);
+      }
+      badge.textContent = String(cnt);
+    } else if (badge){ badge.parentNode.removeChild(badge); }
+  }
+
+  function cmtAfterRender(){
+    if (!S || S.view !== "review") return;
+    Object.keys(CM).forEach(function(k){
+      var st = CM[k];
+      if (st && st.open && !st.loaded && st.state !== "loading") cmtLoad(+k);
+    });
+  }
+
+  function cmtJsonp(n, cb){
+    if (!CMT_API){ cb(new Error("no_api")); return; }
+    var name = "cmtCb_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    var s = document.createElement("script");
+    var done = false;
+    var timer = setTimeout(function(){ finish(new Error("timeout"), null); }, 12000);
+    function finish(err, res){
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try{ delete window[name]; }catch(e){ window[name] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+      cb(err, res);
+    }
+    window[name] = function(res){ finish(null, res); };
+    s.onerror = function(){ finish(new Error("net"), null); };
+    s.src = CMT_API + "?exam=" + encodeURIComponent(cmtExam()) + "&qnum=" + n
+      + "&callback=" + name + "&_=" + Date.now();
+    document.head.appendChild(s);
+  }
+
+  function cmtGet(n, cb){
+    if (!CMT_API){ cb(new Error("no_api"), null); return; }
+    var url = CMT_API + "?exam=" + encodeURIComponent(cmtExam()) + "&qnum=" + n + "&_=" + Date.now();
+    if (!window.fetch){ cmtJsonp(n, cb); return; }
+    fetch(url, { method:"GET", redirect:"follow", cache:"no-store" })
+      .then(function(r){ return r.text(); })
+      .then(function(txt){
+        var j = null;
+        try{ j = JSON.parse(txt); }catch(e){}
+        if (j && typeof j === "object") cb(null, j);
+        else cmtJsonp(n, cb);
+      })
+      .catch(function(){ cmtJsonp(n, cb); });
+  }
+
+  function cmtPost(payload, cb){
+    if (!CMT_API){ cb(new Error("no_api"), null); return; }
+    var body = JSON.stringify(payload);
+    if (!window.fetch){
+      var x = new XMLHttpRequest();
+      x.open("POST", CMT_API, true);
+      x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+      x.onload = function(){ var j = null; try{ j = JSON.parse(x.responseText); }catch(e){} cb(null, j); };
+      x.onerror = function(){ cb(new Error("net"), null); };
+      x.send(body);
+      return;
+    }
+    fetch(CMT_API, {
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: body,
+      redirect:"follow",
+      cache:"no-store"
+    }).then(function(r){ return r.text(); })
+      .then(function(txt){
+        var j = null;
+        try{ j = JSON.parse(txt); }catch(e){}
+        cb(null, j || { ok:false, error:"서버 응답을 읽지 못했어요. 잠시 후 새로고침해 확인해 주세요." });
+      })
+      .catch(function(){ cb(new Error("net"), null); });
+  }
+
+  function cmtLoad(n){
+    var st = cmtState(n);
+    if (st.state === "loading") return;
+    st.state = "loading"; st.err = ""; st.ok = "";
+    cmtPaint(n);
+    cmtGet(n, function(err, res){
+      st.state = "idle"; st.loaded = true;
+      if (err){
+        st.items = st.items || [];
+        st.err = (err.message === "no_api") ? "댓글 서버가 아직 연결되지 않았습니다." : "댓글을 불러오지 못했어요. 잠시 후 다시 열어 주세요.";
+      } else if (!res || res.ok !== true){
+        st.items = st.items || [];
+        st.err = (res && res.error) || "댓글을 불러오지 못했어요.";
+      } else {
+        st.items = res.comments || [];
+      }
+      cmtPaint(n);
+    });
+  }
+
+  function cmtToggle(n){
+    var st = cmtState(n);
+    st.open = !st.open; st.err = ""; st.ok = "";
+    cmtPaint(n);
+    if (st.open && !st.loaded) cmtLoad(n);
+  }
+
+  function cmtSend(n){
+    var st = cmtState(n);
+    st.open = true;
+    var wrap = document.querySelector('.cwrap[data-cq="' + n + '"]');
+    if (!wrap) return;
+    var ni = wrap.querySelector("input.nick"), pi = wrap.querySelector("input.pin"), ta = wrap.querySelector("textarea.body");
+    var nick = ni ? String(ni.value || "").trim() : "";
+    var pin = pi ? String(pi.value || "").replace(/\D/g, "") : "";
+    var text = ta ? String(ta.value || "").trim() : "";
+    st.err = ""; st.ok = "";
+
+    if (!nick){ st.err = "닉네임을 입력해 주세요."; cmtPaint(n); return; }
+    if (nick.length > 12){ st.err = "닉네임은 12자까지 쓸 수 있어요."; cmtPaint(n); return; }
+    if (pin && pin.length !== 4){ st.err = "삭제용 숫자는 4자리 숫자로 입력해 주세요."; cmtPaint(n); return; }
+    if (!text){ st.err = "댓글 내용을 입력해 주세요."; cmtPaint(n); return; }
+    if (text.length > 500){ st.err = "댓글은 500자까지 쓸 수 있어요."; cmtPaint(n); return; }
+    if (CMT_MAX - cmtCount(n) <= 0){ st.err = "한 문제당 최대 4회까지만 작성할 수 있습니다."; cmtPaint(n); return; }
+    var cool = CMT_COOL - (Date.now() - cmtLast());
+    if (cool > 0){
+      st.err = "너무 빠르게 연달아 썼어요. " + Math.ceil(cool / 1000) + "초 뒤에 다시 시도해 주세요.";
+      cmtPaint(n); return;
+    }
+
+    lsset("cmt:nick", nick);
+    st.state = "posting"; cmtPaint(n);
+    cmtPost({ action:"add", exam:cmtExam(), qnum:n, nickname:nick, content:text, token:cmtToken(), pin:pin }, function(err, res){
+      st.state = "idle";
+      if (err){ st.err = "등록하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요."; cmtPaint(n); return; }
+      if (!res || res.ok !== true){
+        st.err = (res && res.error) || "등록하지 못했어요. 잠시 후 다시 시도해 주세요.";
+        if (/4회/.test(st.err)) cmtSetCount(n, CMT_MAX);
+        cmtPaint(n); return;
+      }
+      lsset("cmt:last", String(Date.now()));
+      lsset("cmt:nick", nick);
+      cmtSetCount(n, cmtCount(n) + 1);
+      if (res.comment && res.comment.id) cmtAddMine(res.comment.id);
+      if (st.items) st.items.push(res.comment || { id:"", nickname:nick, content:text, created_at:new Date().toISOString() });
+      else st.items = [res.comment];
+      st.ok = "등록했어요. (남은 횟수 " + Math.max(0, CMT_MAX - cmtCount(n)) + "/" + CMT_MAX + ")";
+      cmtPaint(n);
+      var w2 = document.querySelector('.cwrap[data-cq="' + n + '"] textarea.body');
+      if (w2) w2.value = "";
+    });
+  }
+
+  function cmtDelAsk(n, id){
+    if (!id) return;
+    if (cmtIsMine(id)){
+      openModal('<h3>댓글을 삭제할까요?</h3><p>내가 쓴 댓글이라 바로 지울 수 있어요. 지우면 이 문제의 목록에서 사라집니다.</p>'
+        + '<div class="mbtns"><button class="btn primary wide" data-act="cmtDelGo" data-n="' + n + '" data-id="' + esc(id) + '">삭제</button>'
+        + '<button class="btn quiet wide" data-act="closeModal">취소</button></div>');
+      return;
+    }
+    openModal('<h3>댓글 삭제</h3><p>작성할 때 넣은 <b>4자리 숫자</b>를 입력하면 지울 수 있어요. 숫자 없이 쓴 댓글은 삭제할 수 없습니다.</p>'
+      + '<input class="mpin" id="cmtPin" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="삭제용 4자리 숫자">'
+      + '<div class="mbtns"><button class="btn primary wide" data-act="cmtDelGo" data-n="' + n + '" data-id="' + esc(id) + '">삭제</button>'
+      + '<button class="btn quiet wide" data-act="closeModal">취소</button></div>');
+    var el = document.getElementById("cmtPin");
+    if (el) setTimeout(function(){ try{ el.focus(); }catch(e){} }, 60);
+  }
+
+  function cmtDelGo(n, id){
+    var st = cmtState(n);
+    var pinEl = document.getElementById("cmtPin");
+    var pin = pinEl ? String(pinEl.value || "").replace(/\D/g, "") : "";
+    if (!cmtIsMine(id) && pin.length !== 4){
+      pinEl.style.outline = "2px solid var(--seal)";
+      pinEl.placeholder = "4자리 숫자";
+      return;
+    }
+    closeModal();
+    cmtPost({ action:"delete", id:id, pin:pin, token:cmtToken() }, function(err, res){
+      if (err || !res || res.ok !== true){
+        st.err = (res && res.error) || "삭제하지 못했어요. 잠시 후 다시 시도해 주세요.";
+        if (/이미 삭제/.test(st.err)) cmtDropMine(id);
+        cmtPaint(n); return;
+      }
+      cmtDropMine(id);
+      st.items = (st.items || []).filter(function(c){ return c.id !== id; });
+      st.ok = "삭제했어요.";
+      cmtPaint(n);
+    });
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function(e){
     var t = e.target.closest("[data-act]");
@@ -1051,6 +1408,10 @@
       case "askReset": askReset(); break;
       case "resetKeepStar": reset(false); break;
       case "resetAll": reset(true); break;
+      case "cmtToggle": cmtToggle(n); break;
+      case "cmtSend": cmtSend(n); break;
+      case "cmtDelAsk": cmtDelAsk(n, t.getAttribute("data-id")); break;
+      case "cmtDelGo": cmtDelGo(n, t.getAttribute("data-id")); break;
     }
   });
 
@@ -1190,6 +1551,13 @@
     if (e.target.id !== "pfQ") return;
     PF.q = e.target.value;
     renderGrid();
+  });
+
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (!t || t.tagName !== "INPUT") return;
+    if (t.className === "nick") lsset("cmt:nick", String(t.value || "").slice(0, 12));
+    else if (t.className === "pin"){ var v = String(t.value || "").replace(/\D/g, "").slice(0, 4); if (v !== t.value) t.value = v; }
   });
 
   function loadScript(src, ok, fail){
