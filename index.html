@@ -3350,8 +3350,8 @@
     var grid = document.getElementById("pfGrid");
     var all = allExams();
     document.getElementById("pfCount").innerHTML =
-      '<b>' + list.length + '</b>개 회차' + (PF.range !== "all" || PF.q ? ' / 전체 ' + all.length + '개' : '')
-      + (all.length ? ' · 문항 ' + all.reduce(function(a, e){ return a + (e.count || 0); }, 0).toLocaleString() + '개' : '');
+      '<b>' + list.length + '</b>개 회차' + ((PF.range !== "all" || PF.q || PF.exam) ? ' / 전체 ' + all.length + '개' : '')
+      + ' · 문항 ' + list.reduce(function(a, e){ return a + (e.count || 0); }, 0).toLocaleString() + '개';
     if (!list.length){
       var qq = String(PF.q || "").replace(/\s+/g, " ").trim();
       grid.innerHTML = '<div class="pf-empty">조건에 맞는 회차가 없습니다.<br>'
