@@ -643,6 +643,64 @@
   .pf-links button:active{background:var(--sel)}
   .pf-foot-line{font-size:12px;color:var(--ink-3)}
   .pf-copy{font-size:11px;color:var(--ink-3);letter-spacing:.01em;margin-top:2px}
+
+  /* ---------- 포털: 1줄 내비 · 히어로 검색 · 닉네임 박스 ---------- */
+  .pf-top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+  .pf-top-in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px}
+  .pf-brand{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);flex:0 0 auto;-webkit-tap-highlight-color:transparent}
+  .pf-brand:active{opacity:.75}
+  .pf-mark{width:28px;height:28px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+  .pf-brandtx{font-family:Hahmlet,"Pretendard",serif;font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+  .pf-nav{display:flex;align-items:center;gap:5px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .pf-nav::-webkit-scrollbar{display:none}
+  .pf-navbtn{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;line-height:1.15;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pf-navbtn:active{background:var(--sel)}
+  .pf-navbtn.pf-nick{color:var(--accent);border-color:var(--line-2);background:var(--card)}
+  @media (max-width:430px){
+    .pf-top-in{padding:8px 11px;gap:6px}
+    .pf-navbtn{font-size:11px;padding:6px 8px}
+    .pf-brandtx{font-size:15px}
+  }
+  .pf-hero{background:linear-gradient(180deg,var(--card),var(--paper));border-bottom:1px solid var(--line);padding:22px 16px 20px}
+  .pf-hero-in{max-width:960px;margin:0 auto}
+  .pf-hero h1{font-family:Hahmlet,"Pretendard",serif;font-size:27px;line-height:1.25;margin:0;letter-spacing:-.01em}
+  .pf-lead{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.6}
+  .pf-searchbox{position:relative;margin-top:14px;max-width:640px}
+  .pf-searchbox input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 16px 0 44px;font-size:14px;font-family:inherit;box-shadow:var(--shadow)}
+  .pf-searchbox input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .pf-searchbox:before{content:"⌕";position:absolute;left:16px;top:14px;font-size:19px;color:var(--ink-3);pointer-events:none}
+  .pf-kwgo{display:inline-flex;align-items:center;gap:5px;margin-top:9px;max-width:100%;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:var(--sel);border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left;word-break:break-all;line-height:1.4}
+  .pf-kwgo[hidden]{display:none}
+  .pf-kwgo:active{opacity:.8}
+  .pf-quick{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px}
+  .pf-qchips{display:inline-flex;flex-wrap:wrap;gap:7px}
+  .pf-qchip{font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+  .pf-qchip.rnd{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pf-qchip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  @media (max-width:430px){
+    .pf-hero{padding:18px 13px 17px}
+    .pf-hero h1{font-size:22px}
+    .pf-searchbox input{height:48px;font-size:13px;padding-left:38px}
+    .pf-searchbox:before{left:12px;top:12px}
+    .pf-qchip{font-size:12px;padding:7px 11px}
+  }
+  .nickbox{margin-top:12px;border:1px dashed var(--line-2);background:var(--paper-2);border-radius:13px;padding:13px 14px}
+  .nickbox .nbtext{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin:0}
+  .nickbox .nbtext b{color:var(--ink)}
+  .nickbox .nbrow{display:flex;gap:7px;margin-top:10px}
+  .nickbox input{flex:1 1 auto;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 11px;font-size:13.5px;font-family:inherit}
+  .nickbox input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .nickbox .nbbtn{flex:0 0 auto;height:40px;padding:0 15px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .nickbox .nbbtn:active{opacity:.85}
+  .nickbox .nbskip{margin-top:8px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .nickbox .nberr{color:var(--seal);font-size:12px;font-weight:700;margin-top:8px;line-height:1.5}
+  .nickbox .nbsaved{margin:0;font-size:12.5px;font-weight:800;color:var(--pass);line-height:1.55}
+  .nickbox .nbsaved.pending{color:var(--ink-2)}
+  .nkin{width:100%;height:44px;margin-top:12px;border-radius:11px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink);padding:0 12px;font-size:14px;font-family:inherit}
+  .nkin:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .nkmsg{font-size:12.5px;font-weight:700;margin-top:10px;line-height:1.5}
+  .nkmsg.ok{color:var(--pass)}
+  .nkmsg.err{color:var(--seal)}
   .modal .mcard.lg{max-width:480px;max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .modal .mhome{margin-bottom:11px}
   .modal .infobody{font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:2px}
@@ -761,34 +819,37 @@
 </div>
 
 <div class="portal" id="portal" hidden>
-  <header class="pf-head">
-    <div class="inner">
-      <a class="pf-brand" href="./" data-brandhome aria-label="합격각 홈으로">
-        <div class="pf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
-        <div>
-          <div class="pf-kick">합격각 🎯 · 자격증 기출 실전 모의고사</div>
-          <h1>기출문제로 실전처럼</h1>
-        </div>
+  <header class="pf-top">
+    <div class="pf-top-in">
+      <a class="pf-brand" href="./" data-brandhome aria-label="합격각 홈으로" title="합격각 홈으로">
+        <span class="pf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span>
+        <span class="pf-brandtx">합격각 🎯</span>
       </a>
-      <div class="pf-sub">실제 기출문제를 문항·정답·그림까지 그대로 옮기고, 해설은 읽기 좋게 직접 다듬었습니다. 회차를 고르면 바로 실전 모의고사가 열립니다.</div>
-      <div class="pf-actions">
-        <button class="pf-act pri" data-tool="random">🎲 랜덤 모의고사</button>
-        <button class="pf-act" data-hggact="openMe">📊 내 성적표</button>
-        <button class="pf-act" data-hggact="openRank">🏆 랭킹</button>
-      </div>
+      <nav class="pf-nav" aria-label="주요 메뉴">
+        <button type="button" class="pf-navbtn" data-tool="notebook">오답노트</button>
+        <button type="button" class="pf-navbtn" data-hggact="openMe">내 성적표</button>
+        <button type="button" class="pf-navbtn" data-hggact="openRank">랭킹</button>
+        <button type="button" class="pf-navbtn pf-nick" id="pfNickBtn" data-act="openNick" aria-label="닉네임 설정">👤 닉네임 설정</button>
+      </nav>
     </div>
   </header>
-  <div class="pf-wrap">
-    <div class="banner"><span>🎯</span><span>풀면 <b>성적표·합격증·컬러 등급</b>이 현재 기기에 자동 저장됩니다 <span style="opacity:.45">·</span> 5분 이상·정답률 25% 초과 시 랭킹 반영</span></div>
-    <div class="tools">
-      <button class="tool pri" data-tool="random"><span class="ti">🎲</span><span class="tx"><b>랜덤 모의고사</b><i>전 회차에서 무작위 100·80문항</i></span></button>
-      <button class="tool" data-tool="notebook"><span class="ti">📓</span><span class="tx"><b>통합 오답노트</b><i>내 오답·별표만 모아 풀기</i></span></button>
-      <button class="tool" data-tool="search"><span class="ti">🔎</span><span class="tx"><b>문제 키워드 검색</b><i>가설통로·스크류 개념 찾기</i></span></button>
+  <section class="pf-hero">
+    <div class="pf-hero-in">
+      <h1>기출문제로 실전처럼</h1>
+      <div class="pf-lead">어떤 자격증을 준비하시나요? 회차를 고르면 바로 실전 모의고사가 열립니다.</div>
+      <div class="pf-searchbox">
+        <input id="pfQ" type="search" placeholder="자격증, 회차(2020.08) 또는 문제 키워드(컨베이어) 검색" aria-label="자격증·회차·문제 키워드 검색" autocomplete="off">
+        <button type="button" class="pf-kwgo" id="pfKwGo" data-act="pfKwGo" hidden>🔎 문제 내용 검색하기 →</button>
+      </div>
+      <div class="pf-quick">
+        <button type="button" class="pf-qchip rnd" data-tool="random">🎲 랜덤 모의고사</button>
+        <span class="pf-qchips" id="pfExamChips"></span>
+      </div>
     </div>
-    <div class="pf-tabs" id="pfTabs"></div>
+  </section>
+  <div class="pf-wrap">
     <div class="pf-tools">
       <div class="pf-years" id="pfYears"></div>
-      <div class="pf-search"><input id="pfQ" type="search" placeholder="연도·회차 검색 (예: 2019, 08월, 3회)" aria-label="회차 검색"></div>
     </div>
     <div class="pf-count" id="pfCount"></div>
     <div class="pf-grid" id="pfGrid"></div>
@@ -989,6 +1050,7 @@
 
     if (!META.random) h += '<div class="hint1"><span>💡</span><span>채점하면 내 성적표·합격증·랭킹에 자동 반영돼요 (개인정보 저장 없음, 5분·정답률 25% 초과 시 랭킹 인정)</span></div>';
     else h += '<div class="hint1"><span>💾</span><span>랜덤 모의고사의 답안·점수는 이 기기에만 저장되고, 성적표·합격증·랭킹에는 반영되지 않아요</span></div>';
+    h += nickPromptHTML();
     h += '<div class="stack" style="margin-top:14px">';
     if (done > 0 && !S.res){
       h += '<button class="btn primary wide" data-act="resume">\uc774\uc5b4\uc11c \ud480\uae30 \u00b7 ' + done + '\ubb38\ud56d \uc791\uc131\ub428</button>';
@@ -1119,6 +1181,14 @@
       h += '<div class="validchip ok" style="border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.3);color:#8a6b1f">'
          + '🏅 합격증이 발급됐습니다 · <b>내 성적표</b>에서 보관해 보세요</div>';
     }
+    }
+
+    if (!META.random && !profNick()){
+      h += '<div class="nickbox" id="nickBox">'
+         + '<p class="nbtext">🎉 닉네임을 입력하면 방금 푼 기록을 <b>랭킹·합격증</b>에 바로 저장할 수 있어요!</p>'
+         + '<div class="nbrow"><input id="resNick" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" aria-label="닉네임">'
+         + '<button type="button" class="nbbtn" data-act="nickSaveResult">저장</button></div>'
+         + '</div>';
     }
 
     h += '<div class="card"><h3>\uacfc\ubaa9\ubcc4 \uc131\uc801 <span style="font-weight:400;color:var(--ink-3)">(\uacfc\ubaa9\ub2f9 20\ubb38\ud56d)</span></h3>';
@@ -2162,6 +2232,81 @@
     });
   }
 
+  /* --- 닉네임: 어디서든 설정/변경 + 부드러운 3단계 연결 --- */
+  function nickClean(v){
+    var s = String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, 12);
+    if (/^[=+\-@]/.test(s)) s = s.replace(/^[=+\-@\s]+/, "").slice(0, 12);
+    return s;
+  }
+
+  function openNickModal(){
+    var cur = profNick();
+    openModal('<h3>👤 닉네임</h3>'
+      + '<p>합격증·랭킹에 표시되는 이름이에요. 1~12자까지, 이메일·전화번호 같은 개인정보는 저장하지 않습니다.</p>'
+      + '<input class="nkin" id="mkNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" value="' + esc(cur) + '" aria-label="닉네임">'
+      + '<div class="mbtns"><button class="btn primary wide" data-act="nickSaveModal">' + (cur ? "변경 저장" : "저장") + '</button>'
+      + '<button class="btn quiet wide" data-act="closeModal">닫기</button></div>'
+      + '<div class="nkmsg" id="mkNickMsg"></div>');
+    setTimeout(function(){
+      var el = document.getElementById("mkNick");
+      if (el){ try{ el.focus(); el.select(); }catch(e){} }
+    }, 60);
+  }
+
+  function saveNickModal(){
+    var el = document.getElementById("mkNick");
+    var msg = document.getElementById("mkNickMsg");
+    var v = nickClean(el ? el.value : "");
+    if (!v){
+      if (msg){ msg.className = "nkmsg err"; msg.textContent = "닉네임을 1~12자로 입력해 주세요."; }
+      return;
+    }
+    profSetNick(v);
+    renderPfNick();
+    if (msg){ msg.className = "nkmsg ok"; msg.textContent = "‘" + v + "’ 닉네임으로 저장했어요 · 랭킹에 조용히 올리는 중…"; }
+    rankSync(function(res){
+      var m = document.getElementById("mkNickMsg");
+      if (!m) return;
+      if (res && res.ok){ m.className = "nkmsg ok"; m.textContent = "🏆 ‘" + v + "’ 닉네임으로 랭킹에 반영했어요."; }
+      else { m.className = "nkmsg err"; m.textContent = "닉네임은 이 기기에 저장했어요. 랭킹 반영은 잠시 후 다시 시도됩니다."; }
+    });
+  }
+
+  /* 표지·결과 화면 안의 인라인 닉네임 박스 저장 (이미 채점된 기록도 함께 소급 반영) */
+  function saveNickInline(inputId){
+    var box = document.getElementById("nickBox");
+    if (!box) return;
+    var el = document.getElementById(inputId);
+    var v = nickClean(el ? el.value : "");
+    if (!v){
+      var e0 = box.querySelector(".nberr");
+      if (e0){ e0.textContent = "닉네임을 1~12자로 입력해 주세요."; }
+      else { box.insertAdjacentHTML("beforeend", '<div class="nberr">닉네임을 1~12자로 입력해 주세요.</div>'); }
+      return;
+    }
+    profSetNick(v);
+    renderPfNick();
+    box.innerHTML = '<p class="nbsaved pending">‘' + esc(v) + '’ 닉네임으로 저장했어요 · 내 기록을 랭킹에 올리는 중…</p>';
+    rankSync(function(res){
+      var b = document.getElementById("nickBox");
+      if (!b) return;
+      b.innerHTML = (res && res.ok)
+        ? '<p class="nbsaved">🏆 ‘' + esc(v) + '’ 닉네임으로 랭킹에 반영했어요 · 합격증은 <b>내 성적표</b>에서 볼 수 있어요.</p>'
+        : '<p class="nbsaved pending">‘' + esc(v) + '’ 닉네임은 이 기기에 저장했어요. 랭킹 반영은 잠시 후 다시 시도됩니다.</p>';
+    });
+  }
+
+  /* 시험 표지 위 선택 안내 (강제 아님) */
+  function nickPromptHTML(){
+    if (META.random || profNick()) return "";
+    return '<div class="nickbox" id="nickBox">'
+      + '<p class="nbtext">🏆 닉네임을 적고 풀면 합격 시 <b>내 이름 합격증</b> 발급 &amp; <b>랭킹 자동 등록</b>!</p>'
+      + '<div class="nbrow"><input id="homeNick" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" aria-label="닉네임">'
+      + '<button type="button" class="nbbtn" data-act="nickSaveHome">저장</button></div>'
+      + '<div class="nbskip">안 적어도 바로 풀 수 있어요. 결과를 본 뒤에 정해도 그때까지 기록이 그대로 반영됩니다.</div>'
+      + '</div>';
+  }
+
   /* --- 화면 열고 닫기 --- */
   var hggKind = "";
 
@@ -2874,6 +3019,11 @@
       case "cmtSend": cmtSend(n); break;
       case "cmtDelAsk": cmtDelAsk(n, t.getAttribute("data-id")); break;
       case "cmtDelGo": cmtDelGo(n, t.getAttribute("data-id")); break;
+      case "openNick": openNickModal(); break;
+      case "nickSaveModal": saveNickModal(); break;
+      case "nickSaveHome": saveNickInline("homeNick"); break;
+      case "nickSaveResult": saveNickInline("resNick"); break;
+      case "pfKwGo": pfKeywordGo(); break;
     }
   });
 
@@ -2974,6 +3124,17 @@
       if (hg && hg.classList.contains("open")) hggClose();
     }
     if (e.key === "Enter" && e.target && e.target.id === "rkNick"){ e.preventDefault(); saveNick(); return; }
+    if (e.key === "Enter" && e.target && e.target.id === "pfQ"){
+      e.preventDefault();
+      if (!pfTermIsRound(PF.q)) pfKeywordGo();   /* 연도·회차 같으면 목록 필터만 */
+      return;
+    }
+    if (e.key === "Enter" && e.target && (e.target.id === "homeNick" || e.target.id === "resNick")){
+      e.preventDefault();
+      saveNickInline(e.target.id);
+      return;
+    }
+    if (e.key === "Enter" && e.target && e.target.id === "mkNick"){ e.preventDefault(); saveNickModal(); return; }
     if (e.key === "Enter" && e.target && e.target.id === "kwInput"){ e.preventDefault(); startSearch(e.target.value); return; }
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (!S || S.view !== "quiz" || document.querySelector(".modal.open")) return;
@@ -3008,9 +3169,25 @@
   };
 
   /* ---------------- portal ---------------- */
-  var PF = { range: "all", q: "" };
+  var PF = { range: "all", q: "", exam: "" };
 
   function fmtDate(d){ return d.slice(0, 4) + "." + d.slice(4, 6) + "." + d.slice(6, 8); }
+
+  /* --- 자격증 종목 이름 (exams/index.js의 title에서 읽어옵니다) --- */
+  function examNameOf(e){
+    var t = String((e && (e.title || e.exam || e.subject)) || "");
+    var nm = t.split(/\s*필기\s*/)[0].replace(/\s+/g, " ").trim();
+    return nm || "자격증 기출";
+  }
+
+  function examNames(){
+    var seen = {}, out = [];
+    (window.EXAMS || []).forEach(function(e){
+      var n = examNameOf(e);
+      if (!seen[n]){ seen[n] = 1; out.push(n); }
+    });
+    return out;
+  }
 
   var RANGES = [
     { k: "all", label: "전체" },
@@ -3024,6 +3201,7 @@
   function portalList(){
     var list = window.EXAMS || [];
     var out = list.filter(function(e){
+      if (PF.exam && examNameOf(e) !== PF.exam) return false;
       if (PF.range === "all") return true;
       var r = RANGES.filter(function(x){ return x.k === PF.range; })[0];
       var y = examYear(e);
@@ -3046,11 +3224,47 @@
     }).join("");
   }
 
-  function renderTabs(){
-    var list = window.EXAMS || [];
-    var el = document.getElementById("pfTabs");
-    el.innerHTML = '<button class="pf-tab on">산업안전산업기사 <span class="n">' + list.length + '</span></button>'
-      + '<button class="pf-tab soon" aria-disabled="true">다른 종목 준비 중</button>';
+  function renderExamChips(){
+    var el = document.getElementById("pfExamChips");
+    if (!el) return;
+    var names = examNames();
+    el.innerHTML = names.map(function(n){
+      var on = names.length === 1 ? true : (PF.exam === n);
+      return '<button type="button" class="pf-qchip' + (on ? " on" : "") + '" data-pf-exam="' + esc(n) + '"'
+        + (names.length === 1 ? ' aria-pressed="true"' : '') + '>' + esc(n) + '</button>';
+    }).join("");
+  }
+
+  /* 헤더 닉네임 버튼 라벨 */
+  function renderPfNick(){
+    var b = document.getElementById("pfNickBtn");
+    if (!b) return;
+    var n = profNick();
+    b.textContent = n ? ("👤 " + n) : "👤 닉네임 설정";
+    b.title = n ? "닉네임 변경" : "닉네임 설정";
+    b.setAttribute("aria-label", n ? ("닉네임 변경 (" + n + ")") : "닉네임 설정");
+  }
+
+  /* 검색어에 따라 ‘문제 내용 검색’ 버튼을 붙입니다 */
+  function pfKwSync(){
+    var btn = document.getElementById("pfKwGo");
+    if (!btn) return;
+    var t = String(PF.q || "").replace(/\s+/g, " ").trim();
+    if (!t){ btn.hidden = true; return; }
+    var short = t.length > 16 ? t.slice(0, 16) + "…" : t;
+    btn.hidden = false;
+    btn.innerHTML = '🔎 \'' + esc(short) + '\' 문제 내용 검색하기 →';
+  }
+
+  function pfTermIsRound(t){
+    return /^[0-9.\s년월회차~\-]+$/.test(String(t || "").trim());
+  }
+
+  function pfKeywordGo(){
+    var t = String(PF.q || "").replace(/\s+/g, " ").trim();
+    if (!t) return;
+    openSearch();
+    startSearch(t);
   }
 
   function renderGrid(){
@@ -3066,7 +3280,9 @@
     }
     grid.innerHTML = list.map(function(e){
       var avail = e.available !== false;
-      var badges = (avail ? '<span class="pf-chip">' + (e.count || 100) + '문항</span>' : '')
+      var multi = examNames().length > 1;
+      var badges = (multi ? '<span class="pf-chip">' + esc(examNameOf(e)) + '</span>' : '')
+        + (avail ? '<span class="pf-chip">' + (e.count || 100) + '문항</span>' : '')
         + (e.explain ? '<span class="pf-chip exp">해설집</span>'
                      : (avail ? '<span class="pf-chip noexp">해설 없음</span>' : ''))
         + (e.restored ? '<span class="pf-chip res">복원중</span>' : '')
@@ -3131,11 +3347,13 @@
     app.innerHTML = "";
     app.style.display = "none";
     if (window.EXAMS && window.EXAMS.length){
-      renderTabs(); renderYears(); renderGrid();
+      renderExamChips(); renderYears(); renderGrid();
     } else {
       document.getElementById("pfGrid").innerHTML =
         '<div class="pf-empty">회차 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';
     }
+    renderPfNick();
+    pfKwSync();
     if (msg){
       document.getElementById("pfCount").innerHTML = '<b>' + esc(msg) + '</b>';
     }
@@ -3151,10 +3369,21 @@
     renderGrid();
   });
 
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-pf-exam]");
+    if (!t) return;
+    var nm = t.getAttribute("data-pf-exam") || "";
+    if (examNames().length <= 1) return;          /* 종목이 하나면 필터 자체가 필요 없어요 */
+    PF.exam = (PF.exam === nm) ? "" : nm;
+    renderExamChips();
+    renderGrid();
+  });
+
   document.addEventListener("input", function(e){
     if (e.target.id !== "pfQ") return;
     PF.q = e.target.value;
     renderGrid();
+    pfKwSync();
   });
 
   document.addEventListener("input", function(e){
