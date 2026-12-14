@@ -875,6 +875,7 @@
 </div>
 
 <script src="exams/index.js"></script>
+<script src="exams/c1/index.js"></script>
 <script>
 (function(){
   "use strict";
@@ -901,6 +902,22 @@
     {n:"기계·전기·화학설비 안전관리", s:"기계·전기·화학"},
     {n:"건설안전관리", s:"건설안전"}
   ];
+  /* ---------- 컴퓨터활용능력 1급(컴활 1급) : 3과목 60문항 60분 ---------- */
+  var SUBJ_C1 = [null,
+    {n:"컴퓨터일반", s:"컴퓨터일반"},
+    {n:"스프레드시트일반", s:"스프레드시트"},
+    {n:"데이터베이스일반", s:"데이터베이스"}
+  ];
+  var SUBJ_LABEL = { c1: "컴퓨터활용능력 1급" };   // 종목 코드 → 화면에 보이는 이름
+  var SUBJ_SHORT = { c1: "컴활 1급" };
+
+  function allExams(){ return (window.EXAMS || []).concat(window.EXAMS_C1 || []); }
+  function examSubjOf(e){ return (e && e.subj) ? String(e.subj) : ""; }
+  function examTitleOf(subj){ return (subj && SUBJ_LABEL[subj]) ? SUBJ_LABEL[subj] : "산업안전산업기사"; }
+  function subjList(subj){ return (subj === "c1") ? SUBJ_C1 : SUBJ; }
+  function subjName(subj, s){ var a = subjList(subj); return (a[s] && (a[s].s || a[s].n)) || ""; }
+  function qbase(date, subj){ return subj ? ("exams/" + subj + "/" + date + "/") : ("exams/" + date + "/"); }
+  function pingURL(date, subj){ return "?exam=" + encodeURIComponent(date) + (subj ? "&subject=" + encodeURIComponent(subj) : ""); }
   function sname(s){ return (SUBJX[s] && SUBJX[s].n) || (SUBJ[s] && SUBJ[s].n) || ""; }
   function sshort(s){ return (SUBJX[s] && SUBJX[s].s) || (SUBJ[s] && SUBJ[s].s) || ""; }
   function subjectIds(){ var a = []; for (var s = 1; s <= NSUBJ; s++) a.push(s); return a; }
@@ -1069,7 +1086,7 @@
     if (META.random) h += '<button class="btn quiet wide" data-tool="random">🎲 다른 문제로 다시 뽑기</button>';
     h += '</div>';
 
-    h += '<div class="credit">합격각 🎯 · 산업안전산업기사 기출문제·해설 (' + esc(META.random ? "전 회차 기출 무작위 출제" : (META.dateShort || "") + " 시행") + ')<br>'
+    h += '<div class="credit">합격각 🎯 · ' + esc(META.headTitle || "산업안전산업기사") + ' 기출문제·해설 (' + esc(META.random ? "전 회차 기출 무작위 출제" : (META.dateShort || "") + " 시행") + ')<br>'
        + '해설은 오타·잡담을 덜어내고 핵심만 정리했어요. 법령이 바뀐 문항은 각 문제의 ‘개정 안내’를 함께 보세요.</div>';
     h += '</div>';
     return h;
@@ -1333,6 +1350,7 @@
   }
 
   function renderInfo(){
+    if (examSubjOf(META) === "c1"){ renderInfoC1(); return; }
     var h = ''
       + '<div class="k">\ud604\ud589 \uae30\uc900 (2026\ub144\uae4c\uc9c0)</div>'
       + '<p>\ud544\uae30\ub294 <b>5\uacfc\ubaa9 100\ubb38\ud56d \u00b7 150\ubd84</b>\uc774\uc5d0\uc694. \uacfc\ubaa9\ub9c8\ub2e4 20\ubb38\ud56d\uc785\ub2c8\ub2e4.</p>'
@@ -1367,6 +1385,27 @@
     document.getElementById("infoBody").innerHTML = h;
   }
 
+  function renderInfoC1(){
+    var h = ''
+      + '<div class="k">현행 기준</div>'
+      + '<p>컴퓨터활용능력 1급 필기는 <b>3과목 60문항 · 60분</b>이에요. 과목마다 20문항입니다.</p>'
+      + '<ul>'
+      + '<li>1과목 컴퓨터일반 (1~20번)</li>'
+      + '<li>2과목 스프레드시트일반 (21~40번)</li>'
+      + '<li>3과목 데이터베이스일반 (41~60번)</li>'
+      + '</ul>'
+      + '<div class="k">합격 · 과락</div>'
+      + '<ul>'
+      + '<li>매 과목 <b>40점 이상</b> (20문항 중 8문항 이상)</li>'
+      + '<li>전 과목 <b>평균 60점 이상</b> (60문항 중 36문항 이상)</li>'
+      + '<li>둘 다 충족해야 합격이에요. 평균 60점을 넘겨도 한 과목이 40점 미만이면 <b>과락 불합격</b>입니다.</li>'
+      + '</ul>'
+      + '<div class="k">이 기출문제에 대해</div>'
+      + '<p>실제 시행 문제를 그대로 옮겼어요. 출제 당시의 프로그램 버전(엑셀·액세스 등)을 기준으로 한 문제라 지금 버전과 답이 달라지는 부분이 있을 수 있습니다.</p>'
+      + '<p class="tiny" style="margin-top:10px;color:var(--ink-3)">근거 · Q-Net 컴퓨터활용능력 1급 종목 정보 및 출제기준, 국가기술자격법 시행령 합격기준</p>';
+    document.getElementById("infoBody").innerHTML = h;
+  }
+
   function openSheet(el){ el.classList.add("open"); }
   function closeSheets(){
     omrSheet.classList.remove("open");
@@ -1397,7 +1436,7 @@
         + '<li><b>랜덤 모의고사</b> — 전 회차 기출에서 무작위로 뽑아 새 문제지로 풉니다. 2027년 개편(4과목 80문항·120분) 대비 모드도 있어요.</li>'
         + '</ul>'
         + '<div class="k">열려 있는 종목</div>'
-        + '<p>산업안전산업기사 필기 기출. 다른 종목은 준비 중입니다.</p>'
+        + '<p>산업안전산업기사 필기(56회차), 컴퓨터활용능력 1급 필기(23회차). 다른 종목도 이어서 준비하고 있습니다.</p>'
         + '<div class="k">해설에 대해</div>'
         + '<p>해설은 원문에 붙어 있던 잡담·겹친 문구·출처 표기를 덜어내고, 정답 포인트와 핵심 개념, 오답 함정 중심으로 직접 정리했습니다. 법령이 바뀐 문항은 문제마다 ‘개정 안내’를 함께 적어 두었어요.</p>'
         + '<p class="tiny2">합격각은 개인이 학습 편의를 위해 운영하는 무료 사이트입니다. 회원가입이나 유료 결제 없이 기출문제와 해설을 모두 이용할 수 있어요.</p>'
@@ -1963,6 +2002,7 @@
       id: day + "-" + ts.toString(36),
       date: day,
       round: META.round || "",
+      subj: META.subj || "",
       nq: NQ,
       total: parseInt(r.total, 10) || 0,
       per: (r.per || [0,0,0,0,0,0]).slice(1),
@@ -2055,7 +2095,7 @@
           h += '<div class="cert">'
              + '<div class="ck">CERTIFICATE</div>'
              + '<div class="ct">합격증</div>'
-             + '<div class="cc">산업안전산업기사 필기<br>' + esc(fmtDate(a.date)) + (a.round ? ' ' + esc(a.round) : '') + '</div>'
+             + '<div class="cc">' + esc(examTitleOf(a.subj || "")) + ' 필기<br>' + esc(fmtDate(a.date)) + (a.round ? ' ' + esc(a.round) : '') + '</div>'
              + '<div class="cs">' + (parseInt(a.total,10)||0) + '<small>점</small></div>'
              + '<div class="cd">과목 40 · 평균 60 이상</div>'
              + '<div class="seal">합격각<br>인증</div>'
@@ -2064,18 +2104,34 @@
       }
       h += '</div></div>';
 
-      h += '<div class="hgg-sec"><h3>과목별 평균 정답률 <span style="font-weight:400;color:var(--ink-3)">채점 ' + g.tried + '회 기준</span></h3><div class="card" style="padding:14px"><div class="subj">';
-      for (var s = 1; s <= 5; s++){
-        var pct = g.subj[s];
-        h += '<div class="sr"><span class="nm">' + s + '과목 ' + esc(SUBJ[s].s) + '</span>'
-           + '<span class="bb"><i style="width:' + Math.max(2, Math.min(100, pct)) + '%"></i></span>'
-           + '<span class="pc" style="color:' + (pct < 40 ? 'var(--seal)' : 'var(--ink)') + '">' + pct + '%</span></div>';
-      }
-      h += '</div></div></div>';
+      var fams = [];
+      g.recs.forEach(function(a){ var k = a.subj || ""; if (fams.indexOf(k) < 0) fams.push(k); });
+      h += '<div class="hgg-sec"><h3>과목별 평균 정답률 <span style="font-weight:400;color:var(--ink-3)">채점 ' + g.tried + '회 기준</span></h3>';
+      fams.forEach(function(fam){
+        var cnt = 0, sum = {};
+        g.recs.forEach(function(a){
+          if ((a.subj || "") !== fam) return;
+          cnt++;
+          var per = Array.isArray(a.per) ? a.per : [];
+          for (var i = 0; i < per.length; i++) sum[i + 1] = (sum[i + 1] || 0) + (Math.max(0, parseInt(per[i], 10) || 0));
+        });
+        var nsub = (fam === "c1") ? 3 : 5;
+        h += '<div class="card" style="padding:14px;margin-bottom:10px">'
+          + (fams.length > 1 ? '<div class="muted" style="font-size:11.5px;font-weight:800;margin-bottom:8px">' + esc(examTitleOf(fam)) + '</div>' : '')
+          + '<div class="subj">';
+        for (var s = 1; s <= nsub; s++){
+          var pct = cnt ? Math.round((sum[s] || 0) / cnt / 20 * 100) : 0;
+          h += '<div class="sr"><span class="nm">' + s + '과목 ' + esc(subjName(fam, s)) + '</span>'
+             + '<span class="bb"><i style="width:' + Math.max(2, Math.min(100, pct)) + '%"></i></span>'
+             + '<span class="pc" style="color:' + (pct < 40 ? 'var(--seal)' : 'var(--ink)') + '">' + pct + '%</span></div>';
+        }
+        h += '</div></div>';
+      });
+      h += '</div>';
 
       h += '<div class="hgg-sec"><h3>내 회차별 성적 기록 <span style="font-weight:400;color:var(--ink-3)">최근 ' + Math.min(30, g.recs.length) + '회</span></h3><div class="rlist">';
       g.recs.slice(0, 30).forEach(function(a){
-        h += '<button data-hggact="openExam" data-date="' + esc(a.date) + '">'
+        h += '<button data-hggact="openExam" data-date="' + esc(a.date) + '" data-subj="' + esc(a.subj || "") + '">'
            + '<span class="dt">' + esc(fmtDate(a.date || '')) + '</span>'
            + '<span class="rd">' + esc(a.round || '') + '<br>' + (parseInt(a.answered,10)||0) + '문항 · ' + esc(fmt(a.elapsed || 0)) + '</span>'
            + (a.pass ? '<span class="pc p">합격</span>' : '<span class="pc f">불합격</span>')
@@ -2347,7 +2403,7 @@
     document.body.style.overflow = "";
     hggKind = "";
     renderPfNick();                      /* 백업 불러오기 등으로 닉네임이 바뀌었을 수 있어요 */
-    if (window.EXAMS && window.EXAMS.length) renderGrid();
+    if (allExams().length) renderGrid();
   }
 
   function backupExport(){
@@ -2432,17 +2488,19 @@
     ackMsg("불러왔어요. 성적표와 합격증을 확인해 보세요.", true);
   }
 
-  function openExamPage(date){
+  function openExamPage(date, subj){
     if (!date) return;
-    if (META && META.date === date){ hggClose(); if (S.res){ S.view = "result"; render(); } else { S.view = "home"; render(); } return; }
-    location.href = "?exam=" + encodeURIComponent(date);
+    if (META && META.date === date && String(META.subj || "") === String(subj || "")){ hggClose(); if (S.res){ S.view = "result"; render(); } else { S.view = "home"; render(); } return; }
+    location.href = pingURL(date, subj || "");
   }
 
   /* ================= 학습 도구: 기출 로딩·공통 ================= */
   var QPROMISE = {};
-  function fetchQuestions(date){
-    if (QPROMISE[date]) return QPROMISE[date];
-    var p = fetch("exams/" + date + "/questions.js", { cache: "force-cache" }).then(function(r){
+  function fetchQuestions(date, subj){
+    subj = subj || "";
+    var key = subj + ":" + date;
+    if (QPROMISE[key]) return QPROMISE[key];
+    var p = fetch(qbase(date, subj) + "questions.js", { cache: "force-cache" }).then(function(r){
       if (!r.ok) throw new Error("http " + r.status);
       return r.text();
     }).then(function(t){
@@ -2450,12 +2508,14 @@
       if (i < 0 || j <= i) throw new Error("bad data");
       return JSON.parse(t.slice(i, j + 1));
     });
-    p.catch(function(){ delete QPROMISE[date]; });
-    QPROMISE[date] = p;
+    p.catch(function(){ delete QPROMISE[key]; });
+    QPROMISE[key] = p;
     return p;
   }
-  function availExams(){
-    return (window.EXAMS || []).filter(function(e){ return e.available !== false && (e.count || 0) > 0; });
+  function availExams(subj){
+    var list = allExams().filter(function(e){ return e.available !== false && (e.count || 0) > 0; });
+    if (subj === undefined) return list;            /* 전체 종목 */
+    return list.filter(function(e){ return examSubjOf(e) === (subj || ""); });
   }
   function shuffleArr(a){
     var x = a.slice();
@@ -2489,7 +2549,7 @@
     var body = document.getElementById("rndBody");
     if (!body) return;
     body.innerHTML = '<div style="font-size:13px;line-height:1.7;color:var(--ink-2);margin-bottom:12px">'
-      + '전체 <b>' + availExams().length + '개 회차</b> 기출에서 과목별 20문항씩 무작위로 뽑아 새 모의고사를 만듭니다. 뽑을 때마다 문제가 달라져요.</div>'
+      + '산업안전산업기사 <b>' + availExams("").length + '개 회차</b> 기출에서 과목별 20문항씩 무작위로 뽑아 새 모의고사를 만듭니다. 뽑을 때마다 문제가 달라져요.</div>'
       + '<button class="rndopt" data-rnd="100"><span class="rk">현행 실전</span><b>100문항 · 150분</b>'
       + '<span class="rs">5과목 × 20문항 · 과목당 40점(8문항) 과락 · 평균 60점 합격</span></button>'
       + '<button class="rndopt" data-rnd="80"><span class="rk">2027 개편 대비</span><b>80문항 · 120분</b>'
@@ -2501,7 +2561,7 @@
   function startRandom(mode80){
     var body = document.getElementById("rndBody");
     if (!body) return;
-    var list = availExams();
+    var list = availExams("");   /* 랜덤 모의고사는 산업안전산업기사 회차에서만 뽑아요 */
     var picks = [];
     shuffleArr(list.filter(function(e){ return e.explain; })).slice(0, 4).forEach(function(e){ if (picks.indexOf(e.date) < 0) picks.push(e.date); });
     shuffleArr(list).forEach(function(e){ if (picks.length < 8 && picks.indexOf(e.date) < 0) picks.push(e.date); });
@@ -2586,17 +2646,19 @@
       for (var i = 0; i < localStorage.length; i++){
         var k = localStorage.key(i);
         if (!k) continue;
-        var m = /^cbt:(\d{8}):([as])(\d{1,3})$/.exec(k);
+        /* cbt:{date}:...  또는 종목이 있는 cbt:{subj}:{date}:... 둘 다 읽어요 */
+        var m = /^cbt:(?:([a-z][a-z0-9_-]{0,7}):)?(\d{8}):([as])(\d{1,3})$/.exec(k);
         if (!m) continue;
-        var d = m[1], kind = m[2], n = +m[3], v = localStorage.getItem(k);
+        var sj = m[1] || "", d = m[2], kind = m[3], n = +m[4], v = localStorage.getItem(k);
+        var key = sj + ":" + d;
         if (kind === "a"){
           if (v === "1" || v === "2" || v === "3" || v === "4"){
-            if (!map[d]) map[d] = { ans: {}, star: {} };
-            map[d].ans[n] = +v;
+            if (!map[key]) map[key] = { date: d, subj: sj, ans: {}, star: {} };
+            map[key].ans[n] = +v;
           }
         } else if (v === "1"){
-          if (!map[d]) map[d] = { ans: {}, star: {} };
-          map[d].star[n] = 1;
+          if (!map[key]) map[key] = { date: d, subj: sj, ans: {}, star: {} };
+          map[key].star[n] = 1;
         }
       }
     }catch(e){}
@@ -2607,9 +2669,9 @@
     toolOpen("nb", "📓 통합 오답노트");
     var body = document.getElementById("toolBody");
     var map = nbScanKeys();
-    var dates = Object.keys(map).sort().reverse();
+    var keys = Object.keys(map).sort(function(a, b){ return String(map[b].date).localeCompare(String(map[a].date)); });
     NB.items = []; NB.filter = "all"; NB.hide = false;
-    if (!dates.length){
+    if (!keys.length){
       body.innerHTML = '<div class="nbempty">아직 저장된 답안이 없어요.<br>회차를 하나 풀고 채점하면 틀린 문항과 별표 문항이 여기에 자동으로 모입니다.'
         + '<div class="stack" style="margin-top:16px;max-width:280px;margin-left:auto;margin-right:auto"><button class="btn primary wide" data-hggact="goPortal">회차 풀러 가기</button></div></div>';
       return;
@@ -2617,17 +2679,18 @@
     NB.loading = true;
     var idx = 0;
     function step(){
-      if (idx >= dates.length){ NB.loading = false; renderNotebook(); return; }
-      var d = dates[idx++];
-      body.innerHTML = '<div class="nbempty">기출문제 불러오는 중…<br><span class="tiny">' + idx + ' / ' + dates.length + '회차</span></div>';
-      fetchQuestions(d).then(function(qs){
-        var rec = map[d];
+      if (idx >= keys.length){ NB.loading = false; renderNotebook(); return; }
+      var rec0 = map[keys[idx++]];
+      var d = rec0.date, sj = rec0.subj || "";
+      body.innerHTML = '<div class="nbempty">기출문제 불러오는 중…<br><span class="tiny">' + idx + ' / ' + keys.length + '회차</span></div>';
+      fetchQuestions(d, sj).then(function(qs){
+        var rec = rec0;
         qs.forEach(function(q){
           var a = rec.ans[q.n] || 0;
           var wr = !!(a && a !== q.a);
           var st = !!rec.star[q.n];
           if (!wr && !st) return;
-          NB.items.push({ q: q, date: d, mine: a, wrong: wr, star: st });
+          NB.items.push({ q: q, date: d, subj: sj, mine: a, wrong: wr, star: st });
         });
         step();
       }).catch(function(){ step(); });
@@ -2672,7 +2735,7 @@
     var mine = NB.hide ? (picked || 0) : (it.mine || 0);
     var h = '<article class="nbcard" id="nb' + idx + '">'
       + '<div class="nbtop"><span class="nno">' + q.n + '</span>'
-      + '<span class="ntag">' + esc(fmtDate(it.date)) + ' · ' + esc(sshort(q.s)) + '</span>';
+      + '<span class="ntag">' + esc(fmtDate(it.date)) + ' · ' + esc(subjName(it.subj, q.s)) + '</span>';
     if (it.wrong) h += '<span class="nbv x">오답</span>';
     if (it.star) h += '<span class="nbv st">★ 별표</span>';
     if (picked) h += '<span class="nbv ' + (picked === q.a ? "" : "x") + '" style="' + (picked === q.a ? "color:var(--pass);border-color:var(--pass)" : "") + '">' + (picked === q.a ? "정답" : "오답") + '</span>';
@@ -2734,11 +2797,11 @@
     catch(e){ return s; }
   }
 
-  function scanExam(qs, date, term){
+  function scanExam(qs, date, term, subj){
     var t = term.toLowerCase(), hits = [];
     qs.forEach(function(q){
       var hay = [q.q].concat(q.o || []).concat([q.e || ""]).concat(q.m || []).join("\n").toLowerCase();
-      if (hay.indexOf(t) >= 0) hits.push({ q: q, date: date, term: term });
+      if (hay.indexOf(t) >= 0) hits.push({ q: q, date: date, term: term, subj: subj || "" });
     });
     return hits;
   }
@@ -2754,15 +2817,15 @@
     if (inp) inp.value = term;
     SRC.token++; var tok = SRC.token;
     SRC.term = term; SRC.running = true; SRC.done = 0; SRC.hits = []; SRC.shown = 0;
-    var dates = availExams().map(function(e){ return e.date; });
-    SRC.total = dates.length;
+    var items = availExams().map(function(e){ return { date: e.date, subj: examSubjOf(e) }; });
+    SRC.total = items.length;
     var res = document.getElementById("kwRes");
     if (res) res.innerHTML = "";
     renderSearchMeta();
     var i = 0, CONC = 3;
     function pump(){
       if (tok !== SRC.token) return;
-      if (i >= dates.length){
+      if (i >= items.length){
         SRC.running = false;
         renderSearchMeta();
         if (!SRC.hits.length){
@@ -2774,11 +2837,12 @@
         }
         return;
       }
-      var d = dates[i++];
-      fetchQuestions(d).then(function(qs){
+      var it = items[i++];
+      var d = it.date, sj = it.subj;
+      fetchQuestions(d, sj).then(function(qs){
         if (tok !== SRC.token) return;
         SRC.done++;
-        var ht = scanExam(qs, d, term);
+        var ht = scanExam(qs, d, term, sj);
         if (ht.length){ SRC.hits = SRC.hits.concat(ht); appendHits(ht); }
         renderSearchMeta();
         pump();
@@ -2805,7 +2869,7 @@
     var q = it.q;
     var h = '<article class="nbcard" id="kw' + idx + '">'
       + '<div class="nbtop"><span class="nno">' + q.n + '</span>'
-      + '<span class="ntag">' + esc(fmtDate(it.date)) + ' · ' + esc(sshort(q.s)) + '</span></div>'
+      + '<span class="ntag">' + esc(fmtDate(it.date)) + ' · ' + esc(subjName(it.subj, q.s)) + '</span></div>'
       + '<div class="nbstem">' + hl(q.q, it.term) + '</div>';
     if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
     for (var i = 1; i <= 4; i++){
@@ -3106,7 +3170,7 @@
       case "openMe": hggOpen("me"); break;
       case "openRank": hggOpen("rank"); break;
       case "goPortal": location.href = "./"; break;
-      case "openExam": openExamPage(t.getAttribute("data-date")); break;
+      case "openExam": openExamPage(t.getAttribute("data-date"), t.getAttribute("data-subj") || ""); break;
       case "export": backupExport(); break;
       case "importOpen": backupImportOpen(); break;
       case "copy": backupCopy(); break;
@@ -3157,17 +3221,21 @@
     Q = questions || [];
     META = meta || {};
     NQ = Q.length;
-    PKEY = "cbt:" + (META.storeKey || META.date || "") + ":";
-    IMGBASE = "exams/" + (META.date || "") + "/";
-    NSUBJ = META.random ? (META.nsubj || 5) : 5;
-    SUBJX = (META.random && META.subjects) ? META.subjects : SUBJ;
-    TOTAL = META.random ? (META.totalSec || 150 * 60) : 150 * 60;
+    var subj = examSubjOf(META);
+    var isC1 = (subj === "c1");
+    PKEY = "cbt:" + (META.storeKey || (subj ? subj + ":" + (META.date || "") : (META.date || ""))) + ":";
+    IMGBASE = qbase(META.date || "", subj);
+    NSUBJ = META.random ? (META.nsubj || 5) : (isC1 ? 3 : 5);
+    SUBJX = (META.random && META.subjects) ? META.subjects : (isC1 ? SUBJ_C1 : SUBJ);
+    TOTAL = META.random ? (META.totalSec || 150 * 60) : (isC1 ? 60 * 60 : 150 * 60);
+    PASS_CUT = 8;                       /* 과목당 20문항 중 8문항(40점) — 종목 공통 */
+    if (!META.headTitle) META.headTitle = examTitleOf(subj);
     var isDate = /^\d{8}$/.test(META.date || "");
     META.dateShort = isDate ? (META.date.slice(0,4) + "." + META.date.slice(4,6) + "." + META.date.slice(6,8)) : (META.dateShort || "랜덤");
     META.dateNice = isDate ? (META.date.slice(0,4) + ". " + META.date.slice(4,6) + ". " + META.date.slice(6,8) + "." + (META.round ? " " + META.round : "")) : (META.dateNice || "랜덤 모의고사");
     S = freshState();
     loadState();
-    document.title = "합격각 · 산업안전산업기사 " + (META.dateNice || "") + (META.random ? "" : " 기출");
+    document.title = "합격각 · " + (META.headTitle || "산업안전산업기사") + " " + (META.dateNice || "") + (META.random ? "" : " 기출");
     render();
   };
 
@@ -3178,14 +3246,16 @@
 
   /* --- 자격증 종목 이름 (exams/index.js의 title에서 읽어옵니다) --- */
   function examNameOf(e){
+    var sj = examSubjOf(e);
+    if (sj && SUBJ_LABEL[sj]) return SUBJ_LABEL[sj];
     var t = String((e && (e.title || e.exam || e.subject)) || "");
-    var nm = t.split(/\s*필기\s*/)[0].replace(/\s+/g, " ").trim();
+    var nm = t.split(/\s*필기\s*/)[0].replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
     return nm || "자격증 기출";
   }
 
   function examNames(){
     var seen = {}, out = [];
-    (window.EXAMS || []).forEach(function(e){
+    allExams().forEach(function(e){
       var n = examNameOf(e);
       if (!seen[n]){ seen[n] = 1; out.push(n); }
     });
@@ -3202,7 +3272,7 @@
   function examYear(e){ return parseInt(e.date.slice(0, 4), 10); }
 
   function portalList(){
-    var list = window.EXAMS || [];
+    var list = allExams();
     var out = list.filter(function(e){
       if (PF.exam && examNameOf(e) !== PF.exam) return false;
       if (PF.range === "all") return true;
@@ -3278,7 +3348,7 @@
   function renderGrid(){
     var list = portalList();
     var grid = document.getElementById("pfGrid");
-    var all = window.EXAMS || [];
+    var all = allExams();
     document.getElementById("pfCount").innerHTML =
       '<b>' + list.length + '</b>개 회차' + (PF.range !== "all" || PF.q ? ' / 전체 ' + all.length + '개' : '')
       + (all.length ? ' · 문항 ' + all.reduce(function(a, e){ return a + (e.count || 0); }, 0).toLocaleString() + '개' : '');
@@ -3307,7 +3377,7 @@
                  : '<span class="pf-go">자료 준비 중</span><span class="pf-arrow">·</span>')
         + '</div>';
       return avail
-        ? '<a class="pf-card" href="?exam=' + e.date + '">' + inner + '</a>'
+        ? '<a class="pf-card" href="' + pingURL(e.date, examSubjOf(e)) + '">' + inner + '</a>'
         : '<div class="pf-card off">' + inner + '</div>';
     }).join("");
   }
@@ -3358,7 +3428,7 @@
     var app = document.getElementById("app");
     app.innerHTML = "";
     app.style.display = "none";
-    if (window.EXAMS && window.EXAMS.length){
+    if (allExams().length){
       renderExamChips(); renderYears(); renderGrid();
     } else {
       document.getElementById("pfGrid").innerHTML =
@@ -3415,19 +3485,23 @@
 
   function boot(){
     var m = /[?&]exam=(\d{8})/.exec(location.search);
-    var list = window.EXAMS || [];
+    var sm = /[?&]subject=([A-Za-z0-9_-]{1,16})/.exec(location.search);
+    var subj = sm ? sm[1] : "";
+    var list = allExams();
     if (!m){ showPortal(); return; }
     var date = m[1];
     var meta = null;
-    for (var i = 0; i < list.length; i++) if (list[i].date === date) meta = list[i];
+    for (var i = 0; i < list.length; i++){
+      if (list[i].date === date && examSubjOf(list[i]) === subj) meta = list[i];
+    }
     if (!meta || meta.available === false){
-      showPortal(date + " \ud68c\ucc28\ub294 \uc544\uc9c1 \uc900\ube44 \uc911\uc785\ub2c8\ub2e4");
+      showPortal(date + " 회차는 아직 준비 중입니다");
       return;
     }
     document.getElementById("portal").hidden = true;
     document.getElementById("app").style.display = "none";
     document.getElementById("loading").hidden = false;
-    loadScript("exams/" + date + "/questions.js", function(){
+    loadScript(qbase(date, subj) + "questions.js", function(){
       document.getElementById("loading").hidden = true;
       document.getElementById("app").style.display = "";
       if (!window.QUESTIONS || !window.QUESTIONS.length){
