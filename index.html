@@ -537,6 +537,81 @@
   .validchip{display:block;font-size:11.5px;line-height:1.5;margin:0 0 14px;padding:8px 11px;border-radius:9px;text-align:center}
   .validchip.ok{color:var(--pass);background:rgba(27,106,74,.08);border:1px solid rgba(27,106,74,.3)}
   .validchip.no{color:#8a6b1f;background:rgba(255,226,122,.22);border:1px solid rgba(200,145,43,.45)}
+
+  /* ---------- 학습 도구 (랜덤·통합 오답노트·키워드 검색) ---------- */
+  .tools{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 13px}
+  @media (min-width:640px){ .tools{grid-template-columns:repeat(3,1fr)} }
+  .tool{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px;box-shadow:var(--shadow);color:inherit}
+  .tool:active{transform:scale(.99)}
+  .tool .ti{font-size:21px;line-height:1;flex:0 0 auto}
+  .tool .tx{min-width:0}
+  .tool .tx b{display:block;font-size:13.5px;font-weight:800}
+  .tool .tx i{display:block;font-size:11px;color:var(--ink-3);line-height:1.45;margin-top:1px;font-style:normal}
+  .tool.pri{border-color:var(--accent);background:linear-gradient(180deg,var(--sel),var(--card))}
+
+  .rndopt{display:block;width:100%;text-align:left;border:1px solid var(--line-2);border-radius:14px;padding:14px 15px;background:var(--card);margin-bottom:10px;color:inherit}
+  .rndopt:active{transform:scale(.99)}
+  .rndopt .rk{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:7px}
+  .rndopt b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;letter-spacing:.01em}
+  .rndopt .rs{display:block;font-size:12px;color:var(--ink-2);line-height:1.55;margin-top:3px}
+  .rndprog{font-size:13px;color:var(--ink-2);text-align:center;padding:26px 6px;line-height:1.7}
+
+  .tsbar{position:sticky;top:0;z-index:3;background:var(--paper);padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:11px}
+  .tsbar .row{display:flex;gap:7px}
+  .tsbar input{flex:1;height:44px;border-radius:11px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;min-width:0}
+  .tsbar input:focus{outline:2px solid var(--accent);outline-offset:0}
+  .tsbar .go{flex:0 0 auto;height:44px;padding:0 16px;border-radius:11px;background:var(--accent);color:#fff;font-weight:800;font-size:14px}
+  .tsbar .kw{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none;padding-bottom:2px}
+  .tsbar .kw::-webkit-scrollbar{display:none}
+  .tsbar .kw button{flex:0 0 auto;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700}
+  .tsmeta{font-size:12px;color:var(--ink-2);margin-bottom:10px;line-height:1.65}
+  .tsmeta b{color:var(--ink)}
+  .tsmeta button{font-size:12px;font-weight:700;color:var(--seal);text-decoration:underline;margin-left:4px}
+  mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:3px}
+  .srcchip{font-size:10.5px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+
+  .nbcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 11px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .nbtop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+  .nbtop .nno{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:600;color:var(--seal)}
+  .nbtop .ntag{font-size:11px;color:var(--ink-3);font-weight:600}
+  .nbtop .nbv{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid}
+  .nbtop .nbv.x{color:var(--seal);border-color:var(--seal)}
+  .nbtop .nbv.st{color:#c8912b;border-color:#c8912b}
+  .nbstem{font-size:15px;font-weight:600;line-height:1.55;margin-bottom:9px}
+  .nbopt{display:flex;gap:9px;padding:7px 10px;border-radius:9px;font-size:13.5px;line-height:1.5;margin-bottom:4px;border:1px solid transparent;width:100%;text-align:left;color:inherit;background:transparent}
+  .nbopt.pick:active{background:var(--sel)}
+  .nbopt.correct{background:rgba(27,106,74,.1);border-color:rgba(27,106,74,.35)}
+  .nbopt.correct .bub{color:var(--pass)}
+  .nbopt.mine{background:rgba(176,52,42,.08);border-color:rgba(176,52,42,.3)}
+  .nbopt.mine .bub{color:var(--seal)}
+  .nbopt .bub{flex:0 0 20px;font-family:"Barlow Condensed",sans-serif;color:var(--ink-3)}
+  .nbopt .mk{font-size:10.5px;font-weight:700;margin-left:auto;padding:1px 6px;border-radius:6px;border:1px solid currentColor;align-self:center;white-space:nowrap;flex:0 0 auto}
+  .nbopt img{max-height:70px;width:auto}
+  .nbempty{text-align:center;color:var(--ink-2);font-size:13.5px;padding:34px 14px;line-height:1.8}
+
+  /* ---------- 인앱 계산기 ---------- */
+  .calfab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line-2);box-shadow:0 6px 18px rgba(20,18,10,.18);font-size:20px;display:grid;place-items:center}
+  .calfab[hidden]{display:none}
+  .calpanel{position:fixed;right:12px;bottom:calc(128px + env(safe-area-inset-bottom));z-index:66;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 18px 44px rgba(10,12,16,.34);padding:10px 10px 11px;display:none}
+  .calpanel.open{display:block}
+  .calhead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+  .calhead b{font-size:12.5px}
+  .calhead span{font-size:10px;color:var(--ink-3);flex:1;line-height:1.3}
+  .calhead .x{font-size:13px;color:var(--ink-2);padding:2px 5px}
+  .calexpr{width:100%;height:40px;border-radius:9px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink);padding:0 9px;font:inherit;font-size:17px;font-family:"Barlow Condensed","Pretendard",sans-serif;text-align:right;letter-spacing:.02em}
+  .calexpr:focus{outline:2px solid var(--accent);outline-offset:0}
+  .calout{height:22px;text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:600;color:var(--pass);padding:1px 3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .calout.err{color:var(--seal);font-family:inherit;font-size:11px;font-weight:600}
+  .calpad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+  .calpad button{height:38px;border-radius:9px;border:1px solid var(--line);background:var(--paper-2);font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:600;color:var(--ink);display:grid;place-items:center}
+  .calpad button:active{background:var(--sel)}
+  .calpad button.op{color:var(--accent)}
+  .calpad button.fn{font-family:Pretendard,sans-serif;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .calpad button.eq{grid-column:span 2;background:var(--accent);border-color:var(--accent);color:#fff}
+  .skrow{display:flex;align-items:center;gap:9px;padding:12px}
+  .skrow + .skrow{border-top:1px dashed var(--line)}
+  .sk{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--paper-2) 25%,var(--line) 37%,var(--paper-2) 63%);background-size:400% 100%;animation:skp 1.1s ease infinite}
+  @keyframes skp{0%{background-position:100% 0}100%{background-position:0 0}}
 </style>
 </head>
 <body>
@@ -582,6 +657,60 @@
   <div class="hgg-body" id="hggBody"></div>
 </div>
 
+<div class="hgg" id="tool" aria-hidden="true">
+  <div class="hgg-top">
+    <button class="bk" id="toolBack">← 뒤로</button>
+    <h1 id="toolTitle">학습 도구</h1>
+  </div>
+  <div class="hgg-body" id="toolBody"></div>
+</div>
+
+<div class="sheet" id="rndSheet">
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="panel-head">
+      <div><b>🎲 랜덤 모의고사</b><span class="muted">전 회차 기출에서 무작위 출제</span></div>
+      <button class="x" data-act="closeSheets">닫기</button>
+    </div>
+    <div class="panel-body" id="rndBody"></div>
+    <div class="panel-foot">
+      <button class="btn quiet wide" data-act="closeSheets">닫기</button>
+    </div>
+  </div>
+</div>
+
+<button class="calfab" id="calFab" hidden aria-label="공학용 계산기 열기">🧮</button>
+<div class="calpanel" id="calPanel">
+  <div class="calhead"><b>🧮 계산기</b><span>0.6^5 · √9 · 15%</span><button class="x" id="calClose" aria-label="계산기 닫기">✕</button></div>
+  <input class="calexpr" id="calExpr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 0.6^5" aria-label="계산식 입력">
+  <div class="calout" id="calOut">0</div>
+  <div class="calpad" id="calPad">
+    <button class="fn" data-cal="C">C</button>
+    <button class="fn" data-cal="(">(</button>
+    <button class="fn" data-cal=")">)</button>
+    <button class="fn" data-cal="back">⌫</button>
+    <button data-cal="7">7</button>
+    <button data-cal="8">8</button>
+    <button data-cal="9">9</button>
+    <button class="op" data-cal="/">÷</button>
+    <button data-cal="4">4</button>
+    <button data-cal="5">5</button>
+    <button data-cal="6">6</button>
+    <button class="op" data-cal="*">×</button>
+    <button data-cal="1">1</button>
+    <button data-cal="2">2</button>
+    <button data-cal="3">3</button>
+    <button class="op" data-cal="-">−</button>
+    <button data-cal="0">0</button>
+    <button data-cal=".">.</button>
+    <button class="fn" data-cal="%">%</button>
+    <button class="op" data-cal="+">+</button>
+    <button class="fn" data-cal="√">√</button>
+    <button class="fn" data-cal="^">^</button>
+    <button class="eq" data-cal="=">=</button>
+  </div>
+</div>
+
 <div class="portal" id="portal" hidden>
   <header class="pf-head">
     <div class="inner">
@@ -594,13 +723,19 @@
       </div>
       <div class="pf-sub">실제 기출문제를 문항·정답·그림까지 그대로 옮기고, 해설은 읽기 좋게 직접 다듬었습니다. 회차를 고르면 바로 실전 모의고사가 열립니다.</div>
       <div class="pf-actions">
-        <button class="pf-act pri" data-hggact="openMe">📊 내 성적표</button>
+        <button class="pf-act pri" data-tool="random">🎲 랜덤 모의고사</button>
+        <button class="pf-act" data-hggact="openMe">📊 내 성적표</button>
         <button class="pf-act" data-hggact="openRank">🏆 랭킹</button>
       </div>
     </div>
   </header>
   <div class="pf-wrap">
     <div class="banner"><span>🎯</span><span>풀면 <b>성적표·합격증·컬러 등급</b>이 현재 기기에 자동 저장됩니다 <span style="opacity:.45">·</span> 5분 이상·정답률 25% 초과 시 랭킹 반영</span></div>
+    <div class="tools">
+      <button class="tool pri" data-tool="random"><span class="ti">🎲</span><span class="tx"><b>랜덤 모의고사</b><i>전 회차에서 무작위 100·80문항</i></span></button>
+      <button class="tool" data-tool="notebook"><span class="ti">📓</span><span class="tx"><b>통합 오답노트</b><i>내 오답·별표만 모아 풀기</i></span></button>
+      <button class="tool" data-tool="search"><span class="ti">🔎</span><span class="tx"><b>문제 키워드 검색</b><i>가설통로·스크류 개념 찾기</i></span></button>
+    </div>
     <div class="pf-tabs" id="pfTabs"></div>
     <div class="pf-tools">
       <div class="pf-years" id="pfYears"></div>
@@ -635,8 +770,21 @@
     {n:"전기 및 화학설비 위험방지기술", s:"전기·화학"},
     {n:"건설안전기술", s:"건설안전"}
   ];
-  var TOTAL = 150 * 60;   // 150분
+  var TOTAL = 150 * 60;   // 150분 (모드별로 바뀜)
   var PASS_CUT = 8;       // 과목당 20문항 중 8문항(40점)
+  var NSUBJ = 5;          // 과목 수 (2027 개편 대비 모드는 4)
+  var SUBJX = SUBJ;       // 현재 모드의 과목 이름
+  var SUBJ_2027 = [null,
+    {n:"산업재해 예방 및 안전보건관리", s:"산업재해 예방"},
+    {n:"인간공학 및 위험관리", s:"인간공학·위험관리"},
+    {n:"기계·전기·화학설비 안전관리", s:"기계·전기·화학"},
+    {n:"건설안전관리", s:"건설안전"}
+  ];
+  function sname(s){ return (SUBJX[s] && SUBJX[s].n) || (SUBJ[s] && SUBJ[s].n) || ""; }
+  function sshort(s){ return (SUBJX[s] && SUBJX[s].s) || (SUBJ[s] && SUBJ[s].s) || ""; }
+  function subjectIds(){ var a = []; for (var s = 1; s <= NSUBJ; s++) a.push(s); return a; }
+  function imgBase(q){ return (q && q._ib) || IMGBASE; }
+  function srcLabel(q){ return (q && q._src) ? ("기출 " + fmtDate(q._src)) : ("기출 " + (META.dateShort || "")); }
   var app = document.getElementById("app");
   var modal = document.getElementById("modal");
   var mcard = document.getElementById("mcard");
@@ -705,24 +853,26 @@
   function score(){
     var per = [0,0,0,0,0,0], total = 0, wrong = [];
     Q.forEach(function(q){
-      if (S.ans[q.n] === q.a){ per[q.s]++; total++; } else wrong.push(q.n);
+      if (S.ans[q.n] === q.a){ per[q.s] = (per[q.s] || 0) + 1; total++; } else wrong.push(q.n);
     });
     var failSubs = [];
-    for (var s=1;s<=5;s++) if (per[s] < PASS_CUT) failSubs.push(s);
-    return { per:per, total:total, wrong:wrong, failSubs:failSubs,
-             pass:(failSubs.length===0 && total>=60),
+    for (var s=1;s<=NSUBJ;s++) if ((per[s] || 0) < PASS_CUT) failSubs.push(s);
+    var pct = NQ ? Math.round(total / NQ * 100) : 0;
+    return { per:per, total:pct, correct:total, wrong:wrong, failSubs:failSubs,
+             pass:(failSubs.length===0 && pct >= 60),
              elapsed: Math.round(elapsedNow()) };
   }
 
   /* ---------- views ---------- */
   function masthead(){
+    var kick = META.kick || ("합격각 · " + esc(META.dateNice || "") + " 필기 기출");
     return '<div class="mast">'
-      + '<div class="mast-top"><a class="backlink" href="./">\u2190 \uc804\uccb4 \ud68c\ucc28 \ubaa9\ub85d</a>'
+      + '<div class="mast-top"><a class="backlink" href="./">↩ 전체 회차 목록</a>'
       + '<span class="mast-src">합격각 · CBT</span></div>'
-      + '<div class="kick">\ud569\uaca9\uac01 \u00b7 ' + esc(META.dateNice || "") + ' \ud544\uae30 \uae30\ucd9c</div>'
-      + '<h1>\uc0b0\uc5c5\uc548\uc804\uc0b0\uc5c5\uae30\uc0ac</h1>'
-      + '<div class="sub">5\uacfc\ubaa9 ' + NQ + '\ubb38\ud56d \u00b7 150\ubd84 \u00b7 \uc2e4\uc804 \ubaa8\uc758\uace0\uc0ac'
-      + (META.restored ? ' \u00b7 <b>\ubcf5\uc6d0\uc911</b>' : '') + '</div>'
+      + '<div class="kick">' + kick + '</div>'
+      + '<h1>' + esc(META.headTitle || "산업안전산업기사") + '</h1>'
+      + '<div class="sub">' + NSUBJ + '과목 ' + NQ + '문항 · ' + Math.round(TOTAL/60) + '분 · ' + esc(META.modeLabel || "실전 모의고사")
+      + (META.restored ? ' · <b>복원중</b>' : '') + '</div>'
       + '</div>';
   }
 
@@ -731,13 +881,16 @@
     var st = starCount();
     var h = masthead() + '<div class="wrap">';
 
-    h += '<div class="homehead"><div class="h">\uc2e4\uc804 \ubaa8\uc758\uace0\uc0ac</div></div>';
+    h += '<div class="homehead"><div class="h">' + (META.random ? "🎲 랜덤 모의고사" : "실전 모의고사") + '</div></div>';
+    if (META.random){
+      h += '<div class="hint1" style="margin-bottom:11px"><span>🎲</span><span>전 회차 기출에서 무작위로 뽑은 <b>' + NQ + '문항</b>이에요. 새로 뽑으면 문제가 바뀌고, 결과는 성적표·합격증·랭킹에 반영되지 않아요.</span></div>';
+    }
     h += '<div class="card">'
        + '<div class="specs">'
-       + '<div><span>\ubb38\ud56d</span><b>' + NQ + '</b></div>'
-       + '<div><span>\uc2dc\uac04</span><b>150\ubd84</b></div>'
-       + '<div><span>\uacfc\ubaa9\uc218</span><b>5</b></div>'
-       + '<div><span>\ud569\uaca9\uae30\uc900</span><b class="sm">\ud3c9\uade0 60 \u00b7 \uacfc\ubaa9 40</b></div>'
+       + '<div><span>문항</span><b>' + NQ + '</b></div>'
+       + '<div><span>시간</span><b>' + Math.round(TOTAL/60) + '분</b></div>'
+       + '<div><span>과목수</span><b>' + NSUBJ + '</b></div>'
+       + '<div><span>합격기준</span><b class="sm">평균 60 · 과목 40</b></div>'
        + '</div>'
        + '<div class="progressline"><i style="width:' + Math.round(done/NQ*100) + '%"></i></div>'
        + '<div class="kvs"><span>\ub2f5\uc548 ' + done + ' / ' + NQ + '</span><span>\ubcc4\ud45c ' + st + '</span></div>'
@@ -749,12 +902,13 @@
           : '')
        + '</div>';
 
-    h += '<div class="card" style="margin-top:12px"><h3>\uacfc\ubaa9\ubcc4 \uc9c4\ud589</h3>';
-    for (var si=1; si<=5; si++){
-      var c = Q.filter(function(q){ return q.s === si && S.ans[q.n]; }).length;
-      h += '<div class="srow"><div class="t"><span class="nm">' + si + '\uacfc\ubaa9 ' + esc(SUBJ[si].s)
-         + '</span><span class="sc">' + c + '/20</span></div>'
-         + '<div class="bar"><i style="width:' + (c*5) + '%"></i></div></div>';
+    h += '<div class="card" style="margin-top:12px"><h3>과목별 진행</h3>';
+    for (var si=1; si<=NSUBJ; si++){
+      var sq = Q.filter(function(q){ return q.s === si; });
+      var c = sq.filter(function(q){ return S.ans[q.n]; }).length;
+      h += '<div class="srow"><div class="t"><span class="nm">' + si + '과목 ' + esc(sshort(si))
+         + '</span><span class="sc">' + c + '/' + sq.length + '</span></div>'
+         + '<div class="bar"><i style="width:' + (sq.length ? Math.round(c/sq.length*100) : 0) + '%"></i></div></div>';
     }
     h += '</div>';
 
@@ -782,6 +936,7 @@
     }
     if (!S.res) h += '<button class="btn ghost wide" data-act="goReview">\uc815\ub2f5 \u00b7 \ud574\uc124 \ubcf4\uae30</button>';
     h += '<button class="btn ghost wide" data-act="openInfo">\uc2dc\ud5d8 \uaddc\uc815 \uc548\ub0b4</button>';
+    if (META.random) h += '<button class="btn quiet wide" data-tool="random">🎲 다른 문제로 다시 뽑기</button>';
     h += '</div>';
 
     h += '<div class="credit">합격각 🎯 · 산업안전산업기사 기출문제·해설 (' + esc(META.dateShort || "") + ' 시행)<br>'
@@ -817,7 +972,7 @@
       }
     }
     var inner = isImg
-      ? '<img src="' + IMGBASE + q.oi[i-1] + '" alt="\ubcf4\uae30 ' + i + '">'
+      ? '<img src="' + imgBase(q) + q.oi[i-1] + '" alt="보기 ' + i + '">'
       : esc(txt);
     return '<button class="' + cls + '" data-act="pick" data-n="' + q.n + '" data-i="' + i + '">'
          + '<span class="bub">' + BUB[i] + '</span>'
@@ -830,23 +985,23 @@
     var done = answeredCount();
     var pct = Math.round((S.idx+1) / Q.length * 100);
     var h = '<header class="qhead">'
-      + '<div class="r1"><div class="sname"><b>' + q.s + '\uacfc\ubaa9</b>' + esc(SUBJ[q.s].n) + '</div>'
+      + '<div class="r1"><div class="sname"><b>' + q.s + '과목</b>' + esc(sname(q.s)) + '</div>'
       + clockHTML() + '</div>'
       + '<div class="r2"><div class="pos"><b class="num">' + q.n + '</b> / ' + NQ + '</div>'
       + (S.res
           ? '<div class="muted tiny">\ub2f5\uc548 ' + done + ' \u00b7 <button class="link" style="font-size:12px;color:var(--accent);font-weight:700" data-act="goResult">\uc131\uc801\ud45c</button></div>'
           : ((done===NQ)
-              ? '<button class="link tiny" style="color:var(--pass);font-weight:800;font-size:12.5px" data-act="askSubmit">100\ubb38\ud56d \ub2f5 \uc644\ub8cc \u00b7 \ucc44\uc810\ud558\uae30</button>'
+              ? '<button class="link tiny" style="color:var(--pass);font-weight:800;font-size:12.5px" data-act="askSubmit">' + NQ + '문항 답 완료 · 채점하기</button>'
               : '<div class="muted tiny">\ub2f5\uc548 ' + done + ' \u00b7 \ubcc4\ud45c ' + starCount() + '</div>'))
       + '</div>'
       + '<div class="prog"><i style="width:' + pct + '%"></i></div>'
       + '</header>';
 
     h += '<main class="qbody"><div class="qcard">'
-      + '<div class="qtop"><span class="crumb">\uae30\ucd9c ' + esc(META.dateShort || "") + '</span><span class="pts">5\uc810</span></div>'
+      + '<div class="qtop"><span class="crumb">' + esc(srcLabel(q)) + '</span><span class="pts">5점</span></div>'
       + '<h2 class="stem"><span class="qn">' + q.n + '.</span>' + esc(q.q) + '</h2>';
 
-    if (q.f) h += '<figure class="fig"><img src="' + IMGBASE + q.f + '" alt="\ubb38\uc81c \uc790\ub8cc"></figure>';
+    if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
 
     h += '<div class="opts">';
     for (var i=1;i<=4;i++) h += optionHTML(q, i, "quiz");
@@ -868,7 +1023,7 @@
       + '<button class="navbtn" data-act="prev"' + (S.idx===0 ? " disabled" : "") + '>\uc774\uc804</button>'
       + '<button class="starbtn' + (S.star[q.n] ? " on" : "") + '" data-act="star" data-n="' + q.n + '" aria-label="별표">'
       + (S.star[q.n] ? "\u2605" : "\u2606") + '</button>'
-      + '<button class="omrbtn' + (done===NQ ? " ready" : "") + '" data-act="openOmr">OMR <b>' + done + '</b>/100</button>'
+      + '<button class="omrbtn' + (done===NQ ? " ready" : "") + '" data-act="openOmr">OMR <b>' + done + '</b>/' + NQ + '</button>'
       + '<button class="navbtn" data-act="next"' + (S.idx===Q.length-1 ? " disabled" : "") + '>\ub2e4\uc74c</button>'
       + '</div></nav>';
     return h;
@@ -877,13 +1032,19 @@
   function viewResult(){
     var r = S.res;
     if (!r) return viewHome();
-    var h = '<header class="rhead"><div class="kick">2020. 08. 22. \ud544\uae30 \u00b7 \ucc44\uc810 \uacb0\uacfc</div><h1>\uc131\uc801\ud45c</h1></header>';
+    var correct = (typeof r.correct === "number") ? r.correct : r.total;
+    var sc = (typeof r.score === "number") ? r.score : r.total;
+    var perQ = NSUBJ ? NQ / NSUBJ : 20;
+    var h = '<header class="rhead"><div class="kick">' + (META.resultKick || (esc(META.dateNice || "") + ' 필기 · 채점 결과')) + '</div><h1>성적표</h1></header>';
     h += '<div class="wrap" style="padding-top:0">';
     h += '<div class="stampwrap"><div class="stamp' + (r.pass ? " pass" : "") + '"><i></i>' + (r.pass ? "\ud569\uaca9" : "\ubd88\ud569\uaca9") + '</div></div>';
-    h += '<div class="scoreline"><b class="num">' + r.total + '</b><span>\uc810</span></div>';
-    h += '<div class="scoreline2">' + NQ + '\ubb38\ud56d \uc911 ' + r.total + '\ubb38\ud56d \uc815\ub2f5 \u00b7 \uc18c\uc694 \uc2dc\uac04 ' + fmt(r.elapsed) + '</div>';
+    h += '<div class="scoreline"><b class="num">' + sc + '</b><span>점</span></div>';
+    h += '<div class="scoreline2">' + NQ + '문항 중 ' + correct + '문항 정답 · 소요 시간 ' + fmt(r.elapsed) + '</div>';
     var rValid = (typeof r.valid === "boolean") ? r.valid
-      : ((r.elapsed >= VALID_MIN_SEC) && (NQ > 0) && ((r.total / NQ) > VALID_RATE));
+      : ((r.elapsed >= VALID_MIN_SEC) && (NQ > 0) && ((correct / NQ) > VALID_RATE));
+    if (META.random){
+      h += '<div class="validchip no">🎲 랜덤 모의고사 결과 · 내 답안과 점수는 이 기기에 저장되며 합격증·랭킹에는 반영되지 않습니다</div>';
+    } else {
     h += rValid
       ? '<div class="validchip ok">✅ 유효 기록 · 내 성적표·컬러 등급·랭킹에 반영되었습니다</div>'
       : '<div class="validchip no">⏱️ 5분 미만 또는 정답률 25% 이하 기록은 랭킹·등급에 반영되지 않습니다</div>';
@@ -891,29 +1052,30 @@
       h += '<div class="validchip ok" style="border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.3);color:#8a6b1f">'
          + '🏅 합격증이 발급됐습니다 · <b>내 성적표</b>에서 보관해 보세요</div>';
     }
+    }
 
     h += '<div class="card"><h3>\uacfc\ubaa9\ubcc4 \uc131\uc801 <span style="font-weight:400;color:var(--ink-3)">(\uacfc\ubaa9\ub2f9 20\ubb38\ud56d)</span></h3>';
-    for (var s=1;s<=5;s++){
-      var c = r.per[s], sc = c * 5, bad = c < PASS_CUT;
+    for (var s=1;s<=NSUBJ;s++){
+      var c = r.per[s] || 0, sc1 = Math.round(c / perQ * 100), bad = c < PASS_CUT;
       h += '<div class="srow">'
-        + '<div class="t"><span class="nm">' + s + '\uacfc\ubaa9 ' + esc(SUBJ[s].s)
+        + '<div class="t"><span class="nm">' + s + '\uacfc\ubaa9 ' + esc(sshort(s))
         + (bad ? '<span class="badge">\uacfc\ub77d</span>' : '') + '</span>'
-        + '<span class="sc"><b>' + sc + '</b>\uc810 \u00b7 ' + c + '/20</span></div>'
-        + '<div class="bar"><i class="' + (bad ? "bad" : "") + '" style="width:' + (c*5) + '%"></i><span class="cut"></span></div>'
+        + '<span class="sc"><b>' + sc1 + '</b>\uc810 \u00b7 ' + c + '/' + perQ + '</span></div>'
+        + '<div class="bar"><i class="' + (bad ? "bad" : "") + '" style="width:' + sc1 + '%"></i><span class="cut"></span></div>'
         + '</div>';
     }
     h += '</div>';
 
     if (r.failSubs.length){
-      var names = r.failSubs.map(function(s){ return s + '\uacfc\ubaa9(' + SUBJ[s].s + ')'; }).join(", ");
+      var names = r.failSubs.map(function(s){ return s + '\uacfc\ubaa9(' + sshort(s) + ')'; }).join(", ");
       h += '<div class="warn"><b>\uacfc\ub77d \ubd88\ud569\uaca9\uc785\ub2c8\ub2e4.</b><br>'
          + names + '\uc774 40\uc810\uc744 \ub118\uc9c0 \ubabb\ud588\uc5b4\uc694. \ud3c9\uade0\uc774 60\uc810\uc744 \ub118\uc5b4\ub3c4 '
          + '\ud55c \uacfc\ubaa9\uc774\ub77c\ub3c4 20\ubb38\ud56d \uc911 8\ubb38\ud56d\uc744 \ubabb \ub9de\ud788\uba74 \ud569\uaca9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. '
          + '\ubc14\uc758 \ube68\uac04 \uc120\uc774 40\uc810 \uae30\uc900\uc774\uc5d0\uc694.</div>';
     } else if (!r.pass){
-      h += '<div class="warn"><b>\ud3c9\uade0 60\uc810\uc5d0 \ubaa8\uc790\ub784\ub2c8\ub2e4.</b><br>\uacfc\ub77d\uc740 \uc5c6\uc9c0\ub9cc \uc804 \uacfc\ubaa9 \ud3c9\uade0\uc774 60\uc810 \uc774\uc0c1\uc774\uc5b4\uc57c \ud569\uaca9\uc774\uc5d0\uc694. ' + (60 - r.total) + '\ubb38\ud56d \ub354 \ub9de\ud788\uba74 \ud569\uaca9\uc785\ub2c8\ub2e4.</div>';
+      h += '<div class="warn"><b>\ud3c9\uade0 60\uc810\uc5d0 \ubaa8\uc790\ub784\ub2c8\ub2e4.</b><br>\uacfc\ub77d\uc740 \uc5c6\uc9c0\ub9cc \uc804 \uacfc\ubaa9 \ud3c9\uade0\uc774 60\uc810 \uc774\uc0c1\uc774\uc5b4\uc57c \ud569\uaca9\uc774\uc5d0\uc694. ' + Math.max(1, Math.ceil(NQ * 0.6) - correct) + '\ubb38\ud56d \ub354 \ub9de\ud788\uba74 \ud569\uaca9\uc785\ub2c8\ub2e4.</div>';
     } else {
-      h += '<div class="okbox"><b>\ud569\uaca9 \uae30\uc900\uc744 \ucda9\uc871\ud588\uc2b5\ub2c8\ub2e4.</b> \ubaa8\ub4e0 \uacfc\ubaa9 40\uc810 \uc774\uc0c1, \ud3c9\uade0 ' + r.total + '\uc810.</div>';
+      h += '<div class="okbox"><b>\ud569\uaca9 \uae30\uc900\uc744 \ucda9\uc871\ud588\uc2b5\ub2c8\ub2e4.</b> \ubaa8\ub4e0 \uacfc\ubaa9 40\uc810 \uc774\uc0c1, \ud3c9\uade0 ' + sc + '\uc810.</div>';
     }
 
     h += '<div class="card" style="margin-top:12px"><h3>\ubb38\ud56d\ubcc4 \uacb0\uacfc <span style="font-weight:400;color:var(--ink-3)">\ud0ed\ud558\uba74 \ud574\uc124\ub85c \uc774\ub3d9</span></h3><div class="grid100">';
@@ -932,6 +1094,7 @@
        + '<div class="row2"><button class="btn ghost" data-act="askReset">\ub2e4\uc2dc \ud480\uae30</button>'
        + '<button class="btn ghost" data-act="goHome">\ud648\uc73c\ub85c</button></div>'
        + '</div>';
+    if (META.random) h += '<div class="stack" style="margin-top:9px"><button class="btn primary wide" data-tool="random">🎲 다른 문제로 다시 뽑기</button></div>';
     h += '</div>';
     return h;
   }
@@ -954,7 +1117,7 @@
       + chip("all", "\uc804\uccb4 " + Q.length)
       + chip("wrong", "\uc624\ub2f5 " + wrongN)
       + chip("star", "\ubcc4\ud45c " + starCount())
-      + [1,2,3,4,5].map(function(s){ return chip("s"+s, s + "\uacfc\ubaa9"); }).join("")
+      + subjectIds().map(function(s){ return chip("s"+s, s + "\uacfc\ubaa9"); }).join("")
       + '</div></header>';
 
     h += '<div class="wrap" style="padding-top:12px">';
@@ -966,19 +1129,19 @@
       var ok = mine === q.a;
       h += '<article class="rcard" id="r' + q.n + '">'
         + '<div class="rtop"><span class="rno">' + q.n + '</span>'
-        + '<span class="rtag">' + q.s + '\uacfc\ubaa9 \u00b7 ' + esc(SUBJ[q.s].s) + '</span>'
+        + '<span class="rtag">' + q.s + '과목 · ' + esc(sshort(q.s)) + (q._src ? ' · ' + esc(fmtDate(q._src)) : '') + '</span>'
         + '<span class="verdict ' + (ok ? "o" : "x") + '">' + (ok ? "\uc815\ub2f5" : (mine ? "\uc624\ub2f5" : "\ubbf8\uc751\uc2dc")) + '</span>'
         + '<button class="rstar' + (S.star[q.n] ? " on" : "") + '" data-act="star" data-n="' + q.n + '">' + (S.star[q.n] ? "\u2605" : "\u2606") + '</button></div>'
         + '<h2 class="stem">' + esc(q.q) + '</h2>';
 
-      if (q.f) h += '<figure class="fig"><img src="' + IMGBASE + q.f + '" alt="\ubb38\uc81c \uc790\ub8cc"></figure>';
+      if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
 
       h += '<ul class="ropts">';
       for (var i=1;i<=4;i++){
         var cls = "ropt", mark = "";
         if (i === q.a){ cls += " correct"; mark = '<span class="mark">\uc815\ub2f5</span>'; }
         if (i === mine && mine !== q.a){ cls += " mine"; mark = '<span class="mark">\ub0b4 \ub2f5</span>'; }
-        var body = (q.oi && q.oi[i-1]) ? '<img src="' + IMGBASE + q.oi[i-1] + '" alt="\ubcf4\uae30 ' + i + '">' : esc(q.o[i-1]);
+        var body = (q.oi && q.oi[i-1]) ? '<img src="' + imgBase(q) + q.oi[i-1] + '" alt="보기 ' + i + '">' : esc(q.o[i-1]);
         h += '<li class="' + cls + '"><span class="bub">' + BUB[i] + '</span><span>' + body + '</span>' + mark + '</li>';
       }
       h += '</ul>';
@@ -1012,10 +1175,10 @@
       + '<span><i style="background:var(--paper);border:1px solid var(--line)"></i>\ubbf8\ud488\uc774</span>'
       + '<span style="color:#c8912b">\u2605</span><span>\ubcc4\ud45c</span>'
       + '</div>';
-    for (var s=1;s<=5;s++){
+    for (var s=1;s<=NSUBJ;s++){
       var qs = Q.filter(function(q){ return q.s === s; });
       var cnt = qs.filter(function(q){ return S.ans[q.n]; }).length;
-      h += '<div class="omrgroup"><div class="ghead"><span>' + s + '\uacfc\ubaa9 ' + esc(SUBJ[s].s) + '</span><span>' + cnt + '/20</span></div><div class="omrgrid">';
+      h += '<div class="omrgroup"><div class="ghead"><span>' + s + '과목 ' + esc(sshort(s)) + '</span><span>' + cnt + '/' + qs.length + '</span></div><div class="omrgrid">';
       qs.forEach(function(q){
         var cls = "cell";
         if (S.ans[q.n]) cls += " done";
@@ -1069,6 +1232,8 @@
   function closeSheets(){
     omrSheet.classList.remove("open");
     infoSheet.classList.remove("open");
+    var rnd = document.getElementById("rndSheet");
+    if (rnd) rnd.classList.remove("open");
   }
   function openModal(html){ mcard.innerHTML = html; modal.classList.add("open"); }
   function closeModal(){ modal.classList.remove("open"); }
@@ -1082,6 +1247,8 @@
     window.scrollTo(0,0);
     if (S.timer.running){ startTick(); } else { stopTick(); }
     cmtAfterRender();
+    calFabSync();
+    if (!(S.view === "quiz" || S.view === "review")) calClose();
   }
 
   function startTick(){
@@ -1138,13 +1305,15 @@
     pauseTimer();
     S.res = score();
     var answered = answeredCount();
-    var valid = (S.res.elapsed >= VALID_MIN_SEC) && (NQ > 0) && ((S.res.total / NQ) > VALID_RATE);
+    var valid = (S.res.elapsed >= VALID_MIN_SEC) && (NQ > 0) && ((S.res.correct / NQ) > VALID_RATE);
     S.res.answered = answered;
     S.res.valid = valid;
     S.res.nq = NQ;
     set("result", JSON.stringify(S.res));
-    profRecord(S.res, answered, valid);
-    rankAutoSync();
+    if (!META.random){
+      profRecord(S.res, answered, valid);
+      rankAutoSync();
+    }
     closeSheets();
     S.view = "result";
     render();
@@ -1231,6 +1400,7 @@
   }
 
   function cmtBox(n){
+    if (META.random) return "";
     var st = cmtState(n);
     var cnt = (st.items && st.items.length) || 0;
     return '<div class="cwrap' + (st.open ? " open" : "") + '" data-cq="' + n + '">'
@@ -1535,11 +1705,11 @@
     if (profC) return profC;
     var p = profLoad();
     var recs = p.attempts.slice().sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
-    var valid = 0, answered = 0, invalid = 0, perSum = [0,0,0,0,0,0], perN = 0, byDate = {};
+    var valid = 0, validRounds = 0, answered = 0, invalid = 0, perSum = [0,0,0,0,0,0], perN = 0, byDate = {};
     recs.forEach(function(a){
       var ans = Math.max(0, parseInt(a.answered, 10) || 0);
       answered += ans;
-      if (a.valid) valid += ans; else invalid++;
+      if (a.valid){ valid += ans; validRounds++; } else invalid++;
       var per = Array.isArray(a.per) ? a.per : [0,0,0,0,0];
       for (var s = 1; s <= 5; s++) perSum[s] += Math.max(0, parseInt(per[s-1], 10) || 0);
       perN++;
@@ -1556,7 +1726,7 @@
     var pct = nx ? Math.max(3, Math.min(100, Math.round((valid - tier.min) / (nx.min - tier.min) * 100))) : 100;
     var subj = [];
     for (var s2 = 1; s2 <= 5; s2++) subj[s2] = perN ? Math.round(perSum[s2] / perN * 50) / 10 : 0;
-    profC = { p:p, recs:recs, valid:valid, answered:answered, invalid:invalid, certs:certs,
+    profC = { p:p, recs:recs, valid:valid, validRounds:validRounds, answered:answered, invalid:invalid, certs:certs,
               passDates:byDate, tier:tier, next:nx, pct:pct, subj:subj, tried:perN };
     return profC;
   }
@@ -1631,6 +1801,7 @@
   function renderMe(){
     var g = profAgg();
     var h = "";
+    h += '<div class="stack" style="margin:0 0 12px"><button class="btn ghost wide" data-tool="notebook">📓 전 회차 통합 오답노트 · 별표 모아풀기</button></div>';
     if (!g.recs.length){
       h += '<div class="card" style="text-align:center;padding:24px 18px">'
          + '<div style="font-size:34px;line-height:1">📊</div>'
@@ -1715,7 +1886,19 @@
   }
 
   /* --- 랭킹 렌더 --- */
-  var RK = { tab:"solved", data:null, at:0, loading:false, again:false, busy:false, err:"", msg:"", msgErr:false };
+  var RK = { tab:"solved", data:null, at:0, loading:false, again:false, busy:false, err:"", msg:"", msgErr:false, fromCache:false };
+  var RKC = "hgg:rankcache";
+
+  function rankCacheGet(){
+    try{
+      var o = JSON.parse(lsget(RKC, ""));
+      if (o && o.data && (Date.now() - (o.at || 0)) < 7 * 24 * 3600 * 1000) return o;
+    }catch(e){}
+    return null;
+  }
+  function rankCacheSet(data){
+    try{ lsset(RKC, JSON.stringify({ at: Date.now(), data: data })); }catch(e){}
+  }
 
   function renderRank(){
     var g = profAgg();
@@ -1724,10 +1907,10 @@
     var h = "";
 
     h += '<div class="nickrow"><input id="rkNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자, 개인정보 없음)" value="' + esc(nick) + '" aria-label="랭킹 닉네임">'
-       + '<button data-hggact="saveNick"' + (RK.busy ? ' disabled' : '') + '>' + (nick ? '변경' : '등록') + '</button></div>';
+       + '<button data-hggact="saveNick">' + (nick ? '변경' : '등록') + '</button></div>';
     h += '<div class="rk-note">' + (nick
-          ? '‘' + esc(nick) + '’ 닉네임으로 내 유효 기록 <b>' + fmtNum(g.valid) + '문항</b> · <b>합격증 ' + g.certs.length + '장</b>이 서버에 동기화됩니다.'
-          : '닉네임을 정하면 내 유효 기록(' + fmtNum(g.valid) + '문항 · 합격증 ' + g.certs.length + '장)이 랭킹에 올라가요. 이메일·전화번호 같은 개인정보는 저장하지 않습니다.') + '</div>';
+          ? '‘' + esc(nick) + '’ 닉네임으로 내 유효 기록 <b>' + fmtNum(g.validRounds) + '회</b> · <b>합격증 ' + g.certs.length + '장</b>이 서버에 동기화됩니다.'
+          : '닉네임을 정하면 내 유효 기록(' + fmtNum(g.validRounds) + '회 · 합격증 ' + g.certs.length + '장)이 랭킹에 올라가요. 이메일·전화번호 같은 개인정보는 저장하지 않습니다.') + '</div>';
     if (RK.msg) h += '<div class="ackmsg ' + (RK.msgErr ? 'err' : 'ok') + '" style="margin:-4px 0 10px">' + esc(RK.msg) + '</div>';
 
     if (d && d.my){
@@ -1744,11 +1927,17 @@
        + '<button class="rk-tab' + (RK.tab === "solved" ? ' on' : '') + '" data-hggact="tab" data-tab="solved">🔥 누적 풀이왕 TOP 20</button>'
        + '<button class="rk-tab' + (RK.tab === "pass" ? ' on' : '') + '" data-hggact="tab" data-tab="pass">🏅 합격증 왕 TOP 20</button>'
        + '</div>';
-    h += '<div class="rk-note">※ 5분 이상 · 정답률 25% 초과 풀이만 랭킹에 반영됩니다.</div>';
+    h += '<div class="rk-note">※ 누적 풀이왕은 유효하게 채점한 <b>문제지(회차) 수</b> 기준이에요. 5분 이상 · 정답률 25% 초과 풀이한 회차만 인정됩니다.</div>';
+    if (d && RK.loading) h += '<div class="rk-note" style="color:var(--ink-3)">최신 랭킹을 확인하는 중…</div>';
+    else if (d && RK.fromCache) h += '<div class="rk-note" style="color:var(--ink-3)">불러온 랭킹을 먼저 보여드리고 있어요.</div>';
 
     if (RK.loading && !d){
-      h += '<div class="rk-empty">랭킹을 불러오는 중…</div>';
-    } else if (RK.err){
+      h += '<div class="rk-list">';
+      for (var si = 0; si < 6; si++){
+        h += '<div class="skrow"><span class="sk" style="width:22px"></span><span class="sk" style="flex:1"></span><span class="sk" style="width:44px"></span></div>';
+      }
+      h += '</div>';
+    } else if (RK.err && !d){
       h += '<div class="rk-empty">' + esc(RK.err) + '<br><button class="btn ghost sm" style="margin-top:10px" data-hggact="retry">다시 불러오기</button></div>';
     } else {
       var list = d ? (RK.tab === "solved" ? d.solvedTop : d.passTop) : [];
@@ -1763,7 +1952,7 @@
              + '<span class="rk-rank">' + medal + '</span>'
              + '<span class="rk-nm">' + esc(r.nickname) + '</span>'
              + (r.tier_name ? '<span class="rk-tier">' + esc(r.tier_name) + '</span>' : '')
-             + '<span class="rk-v">' + fmtNum(v) + '<small>' + (RK.tab === "solved" ? '문항' : '장') + '</small></span></div>';
+             + '<span class="rk-v">' + fmtNum(v) + '<small>' + (RK.tab === "solved" ? '회' : '장') + '</small></span></div>';
         });
         h += '</div>';
       }
@@ -1776,11 +1965,12 @@
     if (RK.loading){ RK.again = true; return; }
     if (!force && RK.data && Date.now() - RK.at < 20000) return;
     RK.loading = true; RK.err = "";
-    renderRank();
+    if (hggKind === "rank") renderRank();
     cmtPost({ action:"ranking", token: profToken() }, function(err, res){
       RK.loading = false;
       if (!err && res && res.ok === true){
-        RK.data = res; RK.at = Date.now(); RK.err = "";
+        RK.data = res; RK.at = Date.now(); RK.err = ""; RK.fromCache = false;
+        rankCacheSet(res);
       } else if (!err && res && res.error){
         RK.err = res.error;
       } else if (err){
@@ -1795,7 +1985,7 @@
     var g = profAgg(), nick = profNick();
     if (!nick){ if (cb) cb({ ok:false, error:"닉네임을 먼저 등록해 주세요." }); return; }
     cmtPost({ action:"syncRank", token: profToken(), nickname: nick,
-              validSolved: g.valid, passCount: g.certs.length, tierName: g.tier.name }, function(err, res){
+              validSolved: g.validRounds, passCount: g.certs.length, tierName: g.tier.name }, function(err, res){
       if (err){ if (cb) cb({ ok:false, error:"네트워크를 확인하고 다시 시도해 주세요." }); return; }
       if (cb) cb(res || { ok:false, error:"동기화하지 못했어요." });
     });
@@ -1809,18 +1999,20 @@
     if (/^[=+\-@]/.test(v)) v = v.replace(/^[=+\-@\s]+/, "").slice(0, 12);
     if (!v){ RK.msgErr = true; RK.msg = "닉네임을 1~12자로 입력해 주세요."; renderRank(); return; }
     profSetNick(v);
-    RK.busy = true; RK.msgErr = false; RK.msg = "동기화 중…";
+    RK.busy = true; RK.msgErr = false;
+    RK.msg = "‘" + v + "’ 닉네임으로 반영 완료 · 랭킹에 조용히 올리는 중…";
     renderRank();
     rankSync(function(res){
       RK.busy = false;
       if (res && res.ok){
         RK.msgErr = false;
         RK.msg = "‘" + v + "’ 닉네임으로 랭킹에 반영했어요.";
+        rankLoad(true);
       } else {
         RK.msgErr = true;
-        RK.msg = (res && res.error) || "동기화하지 못했어요. 잠시 후 다시 시도해 주세요.";
+        RK.msg = "닉네임은 이 기기에 저장했어요. 서버 반영은 잠시 후 다시 시도됩니다.";
+        if (hggKind === "rank") renderRank();
       }
-      rankLoad(true);
     });
   }
 
@@ -1838,8 +2030,12 @@
     el.scrollTop = 0;
     if (hggKind === "rank"){
       RK.msg = ""; RK.msgErr = false;
+      var c = rankCacheGet();
+      RK.data = c ? c.data : null;
+      RK.fromCache = !!c;
+      RK.loading = !c;
       renderRank();
-      if (profNick()) rankSync(function(){ rankLoad(true); }); else rankLoad();
+      if (profNick()) rankSync(function(){ rankLoad(true); }); else rankLoad(true);
     } else {
       renderMe();
     }
@@ -1943,6 +2139,543 @@
     location.href = "?exam=" + encodeURIComponent(date);
   }
 
+  /* ================= 학습 도구: 기출 로딩·공통 ================= */
+  var QPROMISE = {};
+  function fetchQuestions(date){
+    if (QPROMISE[date]) return QPROMISE[date];
+    var p = fetch("exams/" + date + "/questions.js", { cache: "force-cache" }).then(function(r){
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.text();
+    }).then(function(t){
+      var i = t.indexOf("["), j = t.lastIndexOf("]");
+      if (i < 0 || j <= i) throw new Error("bad data");
+      return JSON.parse(t.slice(i, j + 1));
+    });
+    p.catch(function(){ delete QPROMISE[date]; });
+    QPROMISE[date] = p;
+    return p;
+  }
+  function availExams(){
+    return (window.EXAMS || []).filter(function(e){ return e.available !== false && (e.count || 0) > 0; });
+  }
+  function shuffleArr(a){
+    var x = a.slice();
+    for (var i = x.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = x[i]; x[i] = x[j]; x[j] = t; }
+    return x;
+  }
+  function tagQ(q, date, newS){
+    var c = {};
+    for (var k in q){ if (Object.prototype.hasOwnProperty.call(q, k)) c[k] = q[k]; }
+    c.s = newS; c._src = date; c._ib = "exams/" + date + "/";
+    return c;
+  }
+
+  var TOOL = { open: false, kind: "" };
+  function toolOpen(kind, title){
+    TOOL.open = true; TOOL.kind = kind;
+    var el = document.getElementById("tool");
+    document.getElementById("toolTitle").textContent = title;
+    if (el){ el.classList.add("open"); el.setAttribute("aria-hidden", "false"); el.scrollTop = 0; }
+    document.body.style.overflow = "hidden";
+  }
+  function toolClose(){
+    TOOL.open = false; TOOL.kind = "";
+    var el = document.getElementById("tool");
+    if (el){ el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
+    document.body.style.overflow = "";
+  }
+
+  /* ================= 1) 랜덤 모의고사 ================= */
+  function openRandomSheet(){
+    var body = document.getElementById("rndBody");
+    if (!body) return;
+    body.innerHTML = '<div style="font-size:13px;line-height:1.7;color:var(--ink-2);margin-bottom:12px">'
+      + '전체 <b>' + availExams().length + '개 회차</b> 기출에서 과목별 20문항씩 무작위로 뽑아 새 모의고사를 만듭니다. 뽑을 때마다 문제가 달라져요.</div>'
+      + '<button class="rndopt" data-rnd="100"><span class="rk">현행 실전</span><b>100문항 · 150분</b>'
+      + '<span class="rs">5과목 × 20문항 · 과목당 40점(8문항) 과락 · 평균 60점 합격</span></button>'
+      + '<button class="rndopt" data-rnd="80"><span class="rk">2027 개편 대비</span><b>80문항 · 120분</b>'
+      + '<span class="rs">4과목 × 20문항 · 기계·전기·화학설비가 3과목으로 통합 · 과목당 40점 · 평균 60점</span></button>'
+      + '<div class="tiny muted" style="line-height:1.7;margin-top:4px">최근 기출과 해설이 있는 회차를 섞어 8개 회차에서 뽑습니다. 채점하면 바로 성적표로 보여드려요.</div>';
+    openSheet(document.getElementById("rndSheet"));
+  }
+
+  function startRandom(mode80){
+    var body = document.getElementById("rndBody");
+    if (!body) return;
+    var list = availExams();
+    var picks = [];
+    shuffleArr(list.filter(function(e){ return e.explain; })).slice(0, 4).forEach(function(e){ if (picks.indexOf(e.date) < 0) picks.push(e.date); });
+    shuffleArr(list).forEach(function(e){ if (picks.length < 8 && picks.indexOf(e.date) < 0) picks.push(e.date); });
+    body.innerHTML = '<div class="rndprog">기출문제 ' + picks.length + '회차 불러오는 중…<br><span class="tiny">0 / ' + picks.length + '</span></div>';
+    var arrs = [], i = 0;
+    function step(){
+      if (i >= picks.length){ buildRandom(arrs, mode80); return; }
+      var d = picks[i++];
+      fetchQuestions(d).then(function(qs){
+        arrs.push({ date: d, qs: qs });
+        body.innerHTML = '<div class="rndprog">기출문제 ' + picks.length + '회차 불러오는 중…<br><span class="tiny">' + arrs.length + ' / ' + picks.length + '</span></div>';
+        step();
+      }).catch(function(){
+        body.innerHTML = '<div class="rndprog">기출문제를 불러오지 못했어요.<br><span class="tiny">네트워크를 확인하고 다시 시도해 주세요.</span></div>';
+      });
+    }
+    step();
+  }
+
+  function buildRandom(arrs, mode80){
+    var body = document.getElementById("rndBody");
+    var pools = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+    arrs.forEach(function(a){
+      a.qs.forEach(function(q){ if (pools[q.s]) pools[q.s].push(tagQ(q, a.date, q.s)); });
+    });
+    var out = [], ok = true;
+    var plan = mode80 ? [1, 2, 3, 4] : [1, 2, 3, 4, 5];
+    var map80 = { 1: [1], 2: [2], 3: [3, 4], 4: [5] };
+    plan.forEach(function(ns){
+      var pool = [];
+      (mode80 ? map80[ns] : [ns]).forEach(function(os){ pool = pool.concat(pools[os] || []); });
+      if (pool.length < 20){ ok = false; return; }
+      shuffleArr(pool).slice(0, 20).forEach(function(q){ out.push(tagQ(q, q._src, ns)); });
+    });
+    if (!ok || out.length !== (mode80 ? 80 : 100)){
+      if (body) body.innerHTML = '<div class="rndprog">문항을 충분히 모지 못했어요.<br><span class="tiny">잠시 후 다시 시도해 주세요.</span></div>';
+      return;
+    }
+    out.forEach(function(q, i){ q.n = i + 1; });
+    var meta = {
+      random: true, mode: mode80 ? 80 : 100,
+      storeKey: "random-" + Date.now().toString(36),
+      date: "",
+      kick: "합격각 · 랜덤 모의고사",
+      dateShort: "랜덤", dateNice: mode80 ? "2027 개편 대비 랜덤 80문항" : "현행 실전 랜덤 100문항",
+      resultKick: (mode80 ? "2027 개편 대비 · 랜덤 80문항" : "현행 실전 · 랜덤 100문항") + " 채점 결과",
+      headTitle: "산업안전산업기사",
+      modeLabel: mode80 ? "2027 개편 대비 80문항" : "현행 실전 100문항",
+      subjects: mode80 ? SUBJ_2027 : SUBJ,
+      nsubj: mode80 ? 4 : 5,
+      totalSec: mode80 ? 120 * 60 : 150 * 60
+    };
+    startCustomExam(out, meta);
+  }
+
+  function startCustomExam(qs, meta){
+    closeSheets();
+    calClose();
+    toolClose();
+    try{
+      var kill = [];
+      for (var i = localStorage.length - 1; i >= 0; i--){
+        var k = localStorage.key(i);
+        if (k && k.indexOf("cbt:random-") === 0) kill.push(k);
+      }
+      kill.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    }catch(e){}
+    document.getElementById("portal").hidden = true;
+    document.getElementById("loading").hidden = true;
+    document.getElementById("app").style.display = "";
+    document.getElementById("app").innerHTML = "";
+    window.__startApp(qs, meta);
+    window.scrollTo(0, 0);
+  }
+
+  /* ================= 2) 전 회차 통합 오답노트 ================= */
+  var NB = { items: [], filter: "all", hide: false, loading: false };
+
+  function nbScanKeys(){
+    var map = {};
+    try{
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k) continue;
+        var m = /^cbt:(\d{8}):([as])(\d{1,3})$/.exec(k);
+        if (!m) continue;
+        var d = m[1], kind = m[2], n = +m[3], v = localStorage.getItem(k);
+        if (kind === "a"){
+          if (v === "1" || v === "2" || v === "3" || v === "4"){
+            if (!map[d]) map[d] = { ans: {}, star: {} };
+            map[d].ans[n] = +v;
+          }
+        } else if (v === "1"){
+          if (!map[d]) map[d] = { ans: {}, star: {} };
+          map[d].star[n] = 1;
+        }
+      }
+    }catch(e){}
+    return map;
+  }
+
+  function openNotebook(){
+    toolOpen("nb", "📓 통합 오답노트");
+    var body = document.getElementById("toolBody");
+    var map = nbScanKeys();
+    var dates = Object.keys(map).sort().reverse();
+    NB.items = []; NB.filter = "all"; NB.hide = false;
+    if (!dates.length){
+      body.innerHTML = '<div class="nbempty">아직 저장된 답안이 없어요.<br>회차를 하나 풀고 채점하면 틀린 문항과 별표 문항이 여기에 자동으로 모입니다.'
+        + '<div class="stack" style="margin-top:16px;max-width:280px;margin-left:auto;margin-right:auto"><button class="btn primary wide" data-hggact="goPortal">회차 풀러 가기</button></div></div>';
+      return;
+    }
+    NB.loading = true;
+    var idx = 0;
+    function step(){
+      if (idx >= dates.length){ NB.loading = false; renderNotebook(); return; }
+      var d = dates[idx++];
+      body.innerHTML = '<div class="nbempty">기출문제 불러오는 중…<br><span class="tiny">' + idx + ' / ' + dates.length + '회차</span></div>';
+      fetchQuestions(d).then(function(qs){
+        var rec = map[d];
+        qs.forEach(function(q){
+          var a = rec.ans[q.n] || 0;
+          var wr = !!(a && a !== q.a);
+          var st = !!rec.star[q.n];
+          if (!wr && !st) return;
+          NB.items.push({ q: q, date: d, mine: a, wrong: wr, star: st });
+        });
+        step();
+      }).catch(function(){ step(); });
+    }
+    step();
+  }
+
+  function nbChip(kind, label){
+    return '<button class="chip' + (NB.filter === kind ? " on" : "") + '" data-nbf="' + kind + '">' + label + '</button>';
+  }
+
+  function renderNotebook(){
+    var body = document.getElementById("toolBody");
+    if (!body) return;
+    var all = NB.items;
+    var wrongN = all.filter(function(x){ return x.wrong; }).length;
+    var starN = all.filter(function(x){ return x.star; }).length;
+    var list = all.filter(function(x){
+      return NB.filter === "wrong" ? x.wrong : (NB.filter === "star" ? x.star : true);
+    });
+    var h = '<div class="tsbar"><div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px">'
+      + nbChip("all", "전체 " + all.length) + nbChip("wrong", "오답 " + wrongN) + nbChip("star", "별표 " + starN)
+      + '</div><div style="display:flex;gap:7px;margin-top:9px">'
+      + '<button class="btn sm quiet" style="flex:1" data-nbhide="' + (NB.hide ? "0" : "1") + '">'
+      + (NB.hide ? "👀 정답·해설 보기" : "🙈 정답 가리고 다시 풀기") + '</button></div></div>';
+    h += '<div class="tsmeta">내가 푼 <b>' + all.length + '</b>문항을 모았어요 · 오답 <b>' + wrongN + '</b> · 별표 <b>' + starN + '</b>'
+      + '<br><span style="color:var(--ink-3)">별표(★)만 단 문항도 함께 모입니다. 회차·과목 순서로 보여드려요.</span></div>';
+    if (!list.length){
+      h += '<div class="nbempty">조건에 맞는 문항이 없어요.<br>다른 필터를 눌러 보세요.</div>';
+      body.innerHTML = h;
+      return;
+    }
+    for (var i = 0; i < list.length; i++){
+      h += nbCard(list[i], NB.items.indexOf(list[i]), !!list[i].revealed, list[i].picked || 0);
+    }
+    body.innerHTML = h;
+  }
+
+  function nbCard(it, idx, revealed, picked){
+    var q = it.q;
+    var open = !NB.hide || revealed;
+    var mine = NB.hide ? (picked || 0) : (it.mine || 0);
+    var h = '<article class="nbcard" id="nb' + idx + '">'
+      + '<div class="nbtop"><span class="nno">' + q.n + '</span>'
+      + '<span class="ntag">' + esc(fmtDate(it.date)) + ' · ' + esc(sshort(q.s)) + '</span>';
+    if (it.wrong) h += '<span class="nbv x">오답</span>';
+    if (it.star) h += '<span class="nbv st">★ 별표</span>';
+    if (picked) h += '<span class="nbv ' + (picked === q.a ? "" : "x") + '" style="' + (picked === q.a ? "color:var(--pass);border-color:var(--pass)" : "") + '">' + (picked === q.a ? "정답" : "오답") + '</span>';
+    h += '</div><div class="nbstem">' + esc(q.q) + '</div>';
+    if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
+    for (var i = 1; i <= 4; i++){
+      var cls = "nbopt", mk = "";
+      if (open){
+        if (i === q.a){ cls += " correct"; mk = '<span class="mk">정답</span>'; }
+        if (i === mine && mine !== q.a){ cls += " mine"; mk = '<span class="mk">내 답</span>'; }
+      } else cls += " pick";
+      var body = (q.oi && q.oi[i-1]) ? '<img src="' + imgBase(q) + q.oi[i-1] + '" alt="보기 ' + i + '">' : esc(q.o[i-1]);
+      var inner = '<span class="bub">' + BUB[i] + '</span><span>' + body + '</span>' + mk;
+      h += open ? ('<div class="' + cls + '">' + inner + '</div>')
+                : ('<button class="' + cls + '" data-nbpick="' + idx + ':' + i + '">' + inner + '</button>');
+    }
+    if (open){
+      h += q.e ? '<div class="expl" style="margin-top:8px"><div class="xl">해설</div><div class="body">' + esc(q.e) + '</div></div>'
+               : '<div class="expl none" style="margin-top:8px"><div class="xl">해설</div><div class="body">해설집이 없는 회차입니다.</div></div>';
+    } else {
+      h += '<div class="tiny muted" style="margin-top:5px">보기를 누르면 정답과 해설이 열려요.</div>';
+    }
+    h += cmtBoxRandomOff(it) + '</article>';
+    return h;
+  }
+  function cmtBoxRandomOff(){ return ""; }
+
+  function nbReveal(idx, pick){
+    var it = NB.items[idx];
+    if (!it) return;
+    it.revealed = true; it.picked = pick;
+    var card = document.getElementById("nb" + idx);
+    if (card) card.outerHTML = nbCard(it, idx, true, pick);
+  }
+
+  /* ================= 3) 기출 키워드 검색 ================= */
+  var SEARCH_CAP = 200;
+  var SRC = { term: "", running: false, done: 0, total: 0, hits: [], token: 0, shown: 0 };
+
+  function openSearch(){
+    toolOpen("search", "🔎 문제 키워드 검색");
+    var body = document.getElementById("toolBody");
+    body.innerHTML = '<div class="tsbar">'
+      + '<div class="row"><input id="kwInput" type="search" placeholder="예: 가설통로, 컨베이어, 스크류, 무재해" aria-label="문제 키워드" value="' + esc(SRC.term) + '">'
+      + '<button class="go" data-kwgo="1">검색</button></div>'
+      + '<div class="kw">' + ["가설통로", "컨베이어", "스크류", "무재해", "안전계수", "방호장치"].map(function(k){
+          return '<button data-kw="' + k + '">' + k + '</button>';
+        }).join("") + '</div>'
+      + '</div><div id="kwMeta"></div><div id="kwRes"></div>';
+    if (SRC.term && SRC.hits.length){ SRC.shown = 0; renderSearchHits(); }
+    renderSearchMeta();
+  }
+
+  function hl(text, term){
+    var s = esc(String(text == null ? "" : text));
+    if (!term) return s;
+    var t = esc(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    try{ return s.replace(new RegExp(t, "gi"), function(m){ return "<mark>" + m + "</mark>"; }); }
+    catch(e){ return s; }
+  }
+
+  function scanExam(qs, date, term){
+    var t = term.toLowerCase(), hits = [];
+    qs.forEach(function(q){
+      var hay = [q.q].concat(q.o || []).concat([q.e || ""]).concat(q.m || []).join("\n").toLowerCase();
+      if (hay.indexOf(t) >= 0) hits.push({ q: q, date: date, term: term });
+    });
+    return hits;
+  }
+
+  function startSearch(term){
+    term = String(term || "").replace(/\s+/g, " ").trim();
+    if (!term){
+      var mt = document.getElementById("kwMeta");
+      if (mt) mt.innerHTML = '검색어를 한 글자 이상 입력해 주세요.';
+      return;
+    }
+    var inp = document.getElementById("kwInput");
+    if (inp) inp.value = term;
+    SRC.token++; var tok = SRC.token;
+    SRC.term = term; SRC.running = true; SRC.done = 0; SRC.hits = []; SRC.shown = 0;
+    var dates = availExams().map(function(e){ return e.date; });
+    SRC.total = dates.length;
+    var res = document.getElementById("kwRes");
+    if (res) res.innerHTML = "";
+    renderSearchMeta();
+    var i = 0, CONC = 3;
+    function pump(){
+      if (tok !== SRC.token) return;
+      if (i >= dates.length){
+        SRC.running = false;
+        renderSearchMeta();
+        if (!SRC.hits.length){
+          var r2 = document.getElementById("kwRes");
+          if (r2) r2.innerHTML = '<div class="nbempty">‘' + esc(SRC.term) + '’이(가) 들어간 문항을 찾지 못했어요.<br>다른 키워드로 시도해 보세요. (예: 가설통로, 컨베이어, 스크류)</div>';
+        } else if (SRC.hits.length > SEARCH_CAP){
+          var r3 = document.getElementById("kwRes");
+          if (r3) r3.insertAdjacentHTML("beforeend", '<div class="tsmeta" style="text-align:center">전체 ' + SRC.hits.length + '문항 중 ' + SEARCH_CAP + '문항까지 보여드렸어요. 검색어를 좀 더 좁혀 보세요.</div>');
+        }
+        return;
+      }
+      var d = dates[i++];
+      fetchQuestions(d).then(function(qs){
+        if (tok !== SRC.token) return;
+        SRC.done++;
+        var ht = scanExam(qs, d, term);
+        if (ht.length){ SRC.hits = SRC.hits.concat(ht); appendHits(ht); }
+        renderSearchMeta();
+        pump();
+      }).catch(function(){
+        if (tok !== SRC.token) return;
+        SRC.done++; renderSearchMeta(); pump();
+      });
+    }
+    for (var k = 0; k < CONC; k++) pump();
+  }
+
+  function renderSearchMeta(){
+    var el = document.getElementById("kwMeta");
+    if (!el) return;
+    if (!SRC.term){ el.className = "tsmeta"; el.innerHTML = ""; return; }
+    el.className = "tsmeta";
+    el.innerHTML = "‘<b>" + esc(SRC.term) + "</b>’ 검색 · <b>" + SRC.hits.length + "</b>문항"
+      + (SRC.running
+          ? " · " + SRC.done + " / " + SRC.total + "회차 확인 중… <button data-kwstop=\"1\">멈춤</button>"
+          : " · " + SRC.total + "개 회차 모두 확인");
+  }
+
+  function searchCard(it, idx){
+    var q = it.q;
+    var h = '<article class="nbcard" id="kw' + idx + '">'
+      + '<div class="nbtop"><span class="nno">' + q.n + '</span>'
+      + '<span class="ntag">' + esc(fmtDate(it.date)) + ' · ' + esc(sshort(q.s)) + '</span></div>'
+      + '<div class="nbstem">' + hl(q.q, it.term) + '</div>';
+    if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
+    for (var i = 1; i <= 4; i++){
+      var cls = "nbopt" + (i === q.a ? " correct" : "");
+      var body = (q.oi && q.oi[i-1]) ? '<img src="' + imgBase(q) + q.oi[i-1] + '" alt="보기 ' + i + '">' : hl(q.o[i-1], it.term);
+      h += '<div class="' + cls + '"><span class="bub">' + BUB[i] + '</span><span>' + body + '</span>'
+        + (i === q.a ? '<span class="mk">정답</span>' : '') + '</div>';
+    }
+    h += q.e ? '<div class="expl" style="margin-top:8px"><div class="xl">해설</div><div class="body">' + hl(q.e, it.term) + '</div></div>'
+             : '<div class="expl none" style="margin-top:8px"><div class="xl">해설</div><div class="body">해설집이 없는 회차입니다.</div></div>';
+    if (q.m && q.m.length){
+      h += q.m.map(function(t){ return '<div class="note"><b>참고</b>\n' + hl(niceNote(t), it.term) + '</div>'; }).join("");
+    }
+    h += '</article>';
+    return h;
+  }
+
+  function appendHits(ht){
+    var res = document.getElementById("kwRes");
+    if (!res) return;
+    var html = "";
+    for (var i = 0; i < ht.length; i++){
+      if (SRC.shown >= SEARCH_CAP) break;
+      html += searchCard(ht[i], SRC.shown);
+      SRC.shown++;
+    }
+    if (html) res.insertAdjacentHTML("beforeend", html);
+  }
+
+  function renderSearchHits(){
+    var res = document.getElementById("kwRes");
+    if (!res) return;
+    var html = "";
+    SRC.shown = 0;
+    for (var i = 0; i < SRC.hits.length && SRC.shown < SEARCH_CAP; i++){
+      html += searchCard(SRC.hits[i], SRC.shown);
+      SRC.shown++;
+    }
+    res.innerHTML = html;
+  }
+
+  /* ================= 4) 인앱 공학계산기 ================= */
+  var CALC = { open: false };
+
+  function calFabSync(){
+    var f = document.getElementById("calFab");
+    if (!f) return;
+    f.hidden = !(S && (S.view === "quiz" || S.view === "review"));
+  }
+  function calOpen(){
+    CALC.open = true;
+    var p = document.getElementById("calPanel");
+    if (p) p.classList.add("open");
+    calUpdate();
+  }
+  function calClose(){
+    CALC.open = false;
+    var p = document.getElementById("calPanel");
+    if (p) p.classList.remove("open");
+  }
+  function calValue(){
+    var el = document.getElementById("calExpr");
+    return el ? el.value : "";
+  }
+  function calSet(v){
+    var el = document.getElementById("calExpr");
+    if (el) el.value = v;
+    calUpdate();
+  }
+  function calIns(t){
+    var el = document.getElementById("calExpr");
+    if (!el) return;
+    el.value = String(el.value || "") + t;
+    calUpdate();
+  }
+  function calUpdate(){
+    var out = document.getElementById("calOut");
+    if (!out) return;
+    var src = String(calValue() || "").trim();
+    if (!src){ out.className = "calout"; out.textContent = "0"; return; }
+    var r = calEval(src);
+    if (r.ok){ out.className = "calout"; out.textContent = "= " + calFmt(r.value); }
+    else { out.className = "calout err"; out.textContent = r.err; }
+  }
+  function calFmt(x){
+    if (!isFinite(x)) return "계산할 수 없어요";
+    if (x === 0) return "0";
+    var a = Math.abs(x);
+    if (a >= 1e12 || a < 1e-9){
+      return x.toExponential(6).replace(/\.?0+e/, "e").replace("e+", "e");
+    }
+    return String(parseFloat(x.toPrecision(12)));
+  }
+
+  /* eval 없이 직접 파싱하는 사칙연산·괄호·거듭제곱·제곱근·퍼센트 계산기 */
+  function calEval(input){
+    var s = String(input == null ? "" : input)
+      .replace(/×/g, "*").replace(/÷/g, "/").replace(/[−–—]/g, "-")
+      .replace(/\s+/g, "").replace(/,/g, "");
+    var i = 0;
+    function err(msg){ throw new Error(msg || "식을 확인해 주세요"); }
+    function expr(){
+      var v = term();
+      for (;;){
+        var c = s.charAt(i);
+        if (c === "+"){ i++; v = v + term(); }
+        else if (c === "-"){ i++; v = v - term(); }
+        else return v;
+      }
+    }
+    function term(){
+      var v = unary();
+      for (;;){
+        var c = s.charAt(i);
+        if (c === "*"){ i++; v = v * unary(); }
+        else if (c === "/"){ i++; var d = unary(); if (d === 0) err("0으로 나눌 수 없어요"); v = v / d; }
+        else if (c && ("0123456789.(".indexOf(c) >= 0 || c === "√")){ v = v * unary(); }
+        else return v;
+      }
+    }
+    function unary(){
+      var c = s.charAt(i);
+      if (c === "+"){ i++; return unary(); }
+      if (c === "-"){ i++; return -unary(); }
+      return power();
+    }
+    function power(){
+      var base = postfix();
+      if (s.charAt(i) === "^"){ i++; var ex = unary(); var v = Math.pow(base, ex); if (!isFinite(v)) err("계산할 수 없어요"); return v; }
+      return base;
+    }
+    function postfix(){
+      var v = primary();
+      while (s.charAt(i) === "%"){ i++; v = v / 100; }
+      return v;
+    }
+    function primary(){
+      var c = s.charAt(i);
+      if (c === "("){
+        i++;
+        var v = expr();
+        if (s.charAt(i) !== ")") err("괄호가 닫히지 않았어요");
+        i++;
+        return v;
+      }
+      if (c === "√"){ i++; var r = unary(); if (r < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(r); }
+      if (s.substr(i, 4) === "sqrt"){
+        i += 4;
+        if (s.charAt(i) === "("){ i++; var r2 = expr(); if (s.charAt(i) !== ")") err("괄호가 닫히지 않았어요"); i++; if (r2 < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(r2); }
+        var r3 = unary(); if (r3 < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(r3);
+      }
+      var start = i;
+      while (/[0-9.]/.test(s.charAt(i))) i++;
+      if (i === start) err("식을 확인해 주세요");
+      var num = s.slice(start, i);
+      if (!/^\d*\.?\d+$/.test(num) && !/^\d+\.$/.test(num)) err("식을 확인해 주세요");
+      return parseFloat(num);
+    }
+    try{
+      if (!s) return { ok: false, err: "식을 입력해 주세요" };
+      var v = expr();
+      if (i < s.length) return { ok: false, err: "식을 확인해 주세요" };
+      if (!isFinite(v)) return { ok: false, err: "계산할 수 없어요" };
+      return { ok: true, value: v };
+    }catch(e){
+      return { ok: false, err: e.message || "식을 확인해 주세요" };
+    }
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function(e){
     var t = e.target.closest("[data-act]");
@@ -1992,6 +2725,55 @@
     }
   });
 
+  /* ---------- 학습 도구·계산기 events ---------- */
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-tool], [data-rnd], [data-nbf], [data-nbhide], [data-nbpick], [data-kwgo], [data-kw], [data-kwstop], [data-cal]");
+    if (!t) return;
+    if (t.hasAttribute("data-tool")){
+      var k = t.getAttribute("data-tool");
+      if (k === "random"){ openRandomSheet(); return; }
+      if (k === "notebook"){ hggClose(); openNotebook(); return; }
+      if (k === "search"){ hggClose(); openSearch(); return; }
+      return;
+    }
+    if (t.hasAttribute("data-rnd")){ startRandom(t.getAttribute("data-rnd") === "80"); return; }
+    if (t.hasAttribute("data-nbf")){ NB.filter = t.getAttribute("data-nbf"); renderNotebook(); return; }
+    if (t.hasAttribute("data-nbhide")){ NB.hide = t.getAttribute("data-nbhide") === "1"; renderNotebook(); return; }
+    if (t.hasAttribute("data-nbpick")){
+      var p = t.getAttribute("data-nbpick").split(":");
+      nbReveal(+p[0], +p[1]);
+      return;
+    }
+    if (t.hasAttribute("data-kw")){ startSearch(t.getAttribute("data-kw")); return; }
+    if (t.hasAttribute("data-kwgo")){ startSearch(calKwInput()); return; }
+    if (t.hasAttribute("data-kwstop")){ SRC.token++; SRC.running = false; renderSearchMeta(); return; }
+    var cv = t.getAttribute("data-cal");
+    if (cv === "C"){ calSet(""); return; }
+    if (cv === "back"){ calSet(String(calValue() || "").slice(0, -1)); return; }
+    if (cv === "="){
+      var rr = calEval(calValue());
+      if (rr.ok) calSet(calFmt(rr.value)); else calUpdate();
+      return;
+    }
+    calIns(cv);
+  });
+
+  function calKwInput(){
+    var el = document.getElementById("kwInput");
+    return el ? el.value : "";
+  }
+
+  (function bindCalc(){
+    var fab = document.getElementById("calFab");
+    if (fab) fab.addEventListener("click", calOpen);
+    var cl = document.getElementById("calClose");
+    if (cl) cl.addEventListener("click", calClose);
+    var ex = document.getElementById("calExpr");
+    if (ex) ex.addEventListener("input", calUpdate);
+    var tb = document.getElementById("toolBack");
+    if (tb) tb.addEventListener("click", toolClose);
+  })();
+
   document.addEventListener("click", function(e){
     var t = e.target.closest("[data-hggact], [data-hgg]");
     if (!t) return;
@@ -2017,12 +2799,18 @@
   });
 
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape"){ closeSheets(); closeModal();
+    if (e.key === "Escape"){
+      if (CALC.open){ calClose(); return; }
+      if (TOOL.open){ toolClose(); return; }
+      closeSheets(); closeModal();
       var hg = document.getElementById("hgg");
       if (hg && hg.classList.contains("open")) hggClose();
     }
     if (e.key === "Enter" && e.target && e.target.id === "rkNick"){ e.preventDefault(); saveNick(); return; }
+    if (e.key === "Enter" && e.target && e.target.id === "kwInput"){ e.preventDefault(); startSearch(e.target.value); return; }
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (!S || S.view !== "quiz" || document.querySelector(".modal.open")) return;
+    if (TOOL.open || CALC.open) return;
     if (["1","2","3","4"].indexOf(e.key) >= 0){ pick(Q[S.idx].n, +e.key); }
     if (e.key === "ArrowRight" && S.idx < Q.length-1){ S.idx++; sset("idx", String(S.idx)); render(); }
     if (e.key === "ArrowLeft" && S.idx > 0){ S.idx--; sset("idx", String(S.idx)); render(); }
@@ -2038,13 +2826,17 @@
     Q = questions || [];
     META = meta || {};
     NQ = Q.length;
-    PKEY = "cbt:" + (META.date || "") + ":";
+    PKEY = "cbt:" + (META.storeKey || META.date || "") + ":";
     IMGBASE = "exams/" + (META.date || "") + "/";
-    META.dateShort = META.date ? (META.date.slice(0,4) + "." + META.date.slice(4,6) + "." + META.date.slice(6,8)) : "";
-    META.dateNice = META.date ? (META.date.slice(0,4) + ". " + META.date.slice(4,6) + ". " + META.date.slice(6,8) + "." + (META.round ? " " + META.round : "")) : "";
+    NSUBJ = META.random ? (META.nsubj || 5) : 5;
+    SUBJX = (META.random && META.subjects) ? META.subjects : SUBJ;
+    TOTAL = META.random ? (META.totalSec || 150 * 60) : 150 * 60;
+    var isDate = /^\d{8}$/.test(META.date || "");
+    META.dateShort = isDate ? (META.date.slice(0,4) + "." + META.date.slice(4,6) + "." + META.date.slice(6,8)) : (META.dateShort || "랜덤");
+    META.dateNice = isDate ? (META.date.slice(0,4) + ". " + META.date.slice(4,6) + ". " + META.date.slice(6,8) + "." + (META.round ? " " + META.round : "")) : (META.dateNice || "랜덤 모의고사");
     S = freshState();
     loadState();
-    document.title = "합격각 · 산업안전산업기사 " + (META.dateNice || "") + " 기출";
+    document.title = "합격각 · 산업안전산업기사 " + (META.dateNice || "") + (META.random ? "" : " 기출");
     render();
   };
 
