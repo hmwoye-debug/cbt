@@ -540,7 +540,17 @@
   .rk-row .rk-rank{flex:0 0 26px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:16px;color:var(--ink-3)}
   .rk-row.top1 .rk-rank{color:#c8912b;font-size:18px}
   .rk-row .rk-nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .rk-row .rk-tier{font-size:9.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap;flex:0 0 auto}
+  .rk-row .rk-tier{font-size:9.5px;font-weight:800;color:var(--ink-3);border:1px solid transparent;border-radius:999px;padding:2px 7px;white-space:nowrap;flex:0 0 auto;line-height:1.35;letter-spacing:.01em}
+  .tierguide{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 11px}
+  .tierguide summary{cursor:pointer;list-style:none;font-size:12px;font-weight:800;color:var(--ink-2);padding:9px 0;display:flex;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent}
+  .tierguide summary::-webkit-details-marker{display:none}
+  .tierguide summary:after{content:"\25be";margin-left:auto;font-size:11px;color:var(--ink-3);transition:transform .15s}
+  .tierguide[open] summary:after{transform:rotate(180deg)}
+  .tierguide-list{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 9px}
+  .tierchip{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid transparent;line-height:1.4;white-space:nowrap}
+  .tierchip b{font-weight:700;opacity:.8}
+  .tierchip.on{box-shadow:0 0 0 2px var(--accent)}
+  .tierguide-note{font-size:10.5px;color:var(--ink-3);line-height:1.55;padding-bottom:9px}
   .rk-row .rk-v{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600;flex:0 0 auto;text-align:right;min-width:52px}
   .rk-row .rk-v small{font-size:10px;font-family:Pretendard,sans-serif;color:var(--ink-3);margin-left:2px}
   .rk-row.me{background:var(--sel)}
@@ -618,7 +628,7 @@
   .calfab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line-2);box-shadow:0 6px 18px rgba(20,18,10,.18);font-size:20px;display:grid;place-items:center}
   @media (min-width:820px){ .calfab{right:calc(50% - 370px)} }
   .calfab[hidden]{display:none}
-  .calpanel{position:fixed;right:12px;bottom:calc(128px + env(safe-area-inset-bottom));z-index:66;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 18px 44px rgba(10,12,16,.34);padding:10px 10px 11px;display:none}
+  .calpanel{position:fixed;right:12px;bottom:calc(128px + env(safe-area-inset-bottom));z-index:66;width:min(316px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 18px 44px rgba(10,12,16,.34);padding:10px 10px 11px;display:none}
   @media (min-width:820px){ .calpanel{right:calc(50% - 368px)} }
   .calpanel.open{display:block}
   .calhead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
@@ -634,7 +644,13 @@
   .calpad button:active{background:var(--sel)}
   .calpad button.op{color:var(--accent)}
   .calpad button.fn{font-family:Pretendard,sans-serif;font-size:13px;font-weight:700;color:var(--ink-2)}
-  .calpad button.eq{grid-column:span 2;background:var(--accent);border-color:var(--accent);color:#fff}
+  .calpad button.eq{grid-column:span 4;background:var(--accent);border-color:var(--accent);color:#fff}
+  .calsci{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+  .calsci button{height:30px;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:11.5px;font-weight:700;color:var(--ink-2);display:grid;place-items:center;padding:0;letter-spacing:.01em;min-width:0}
+  .calsci button:active{background:var(--sel)}
+  .calsci button.op{color:var(--accent)}
+  .calsci button.ang{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800;font-size:11px}
+  .calsci button.ang.rad{background:var(--paper-2);border-color:var(--accent);color:var(--accent)}
   .skrow{display:flex;align-items:center;gap:9px;padding:12px}
   .skrow + .skrow{border-top:1px dashed var(--line)}
 
@@ -677,7 +693,8 @@
   .pf-nav::-webkit-scrollbar{display:none}
   .pf-navbtn{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;line-height:1.15;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .pf-navbtn:active{background:var(--sel)}
-  .pf-navbtn.pf-nick{color:var(--accent);border-color:var(--line-2);background:var(--card)}
+  .pf-navbtn.pf-nick{color:var(--accent);border-color:var(--line-2);background:var(--card);display:inline-flex;align-items:center;gap:3px}
+  .pf-tier{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;margin-right:2px;line-height:1.4;border:1px solid rgba(0,0,0,.1);letter-spacing:.01em;white-space:nowrap}
   @media (max-width:430px){
     .pf-top-in{padding:8px 10px;gap:5px}
     .pf-nav{gap:3px}
@@ -780,6 +797,7 @@
     <div class="panel-body" id="omrBody"></div>
     <div class="panel-foot">
       <button class="btn primary wide" id="omrSubmit" data-act="askSubmit">채점하기</button>
+      <button class="btn quiet wide" style="margin-top:8px" data-act="resetTimer">⏱️ 타이머 초기화 (0:00)</button>
     </div>
   </div>
 </div>
@@ -838,9 +856,31 @@
 
 <button class="calfab" id="calFab" hidden aria-label="공학용 계산기 열기">🧮</button>
 <div class="calpanel" id="calPanel">
-  <div class="calhead"><b>🧮 계산기</b><span>0.6^5 · √9 · 15%</span><button class="x" id="calClose" aria-label="계산기 닫기">✕</button></div>
-  <input class="calexpr" id="calExpr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 0.6^5" aria-label="계산식 입력">
+  <div class="calhead"><b>🧮 공학용 계산기</b><span id="calHint">DEG · sin·log·π·x²·Ans</span><button class="x" id="calClose" aria-label="계산기 닫기">✕</button></div>
+  <input class="calexpr" id="calExpr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: sin(30)+√9" aria-label="계산식 입력">
   <div class="calout" id="calOut">0</div>
+  <div class="calsci" id="calSci">
+    <button class="ang" data-cal="angle" id="calAngle" title="누르면 DEG/RAD 전환" aria-label="각도 단위 전환">DEG</button>
+    <button data-cal="π" title="원주율 π = 3.14159…">π</button>
+    <button data-cal="e" title="자연상수 e = 2.718…">e</button>
+    <button data-cal="Ans" title="직전 계산 결과">Ans</button>
+    <button data-cal="inv" title="1 ÷ (현재 식)">1/x</button>
+    <button data-cal="sin(" title="사인">sin</button>
+    <button data-cal="cos(" title="코사인">cos</button>
+    <button data-cal="tan(" title="탄젠트">tan</button>
+    <button data-cal="log(" title="상용로그 log₁₀">log</button>
+    <button data-cal="ln(" title="자연로그 ln">ln</button>
+    <button data-cal="^2" title="제곱">x²</button>
+    <button data-cal="^3" title="세제곱">x³</button>
+    <button data-cal="abs(" title="절댓값 |x|">|x|</button>
+    <button data-cal="exp(" title="지수함수 e^x">exp</button>
+    <button data-cal="!" title="팩토리얼">n!</button>
+    <button data-cal="asin(" title="아크사인">asin</button>
+    <button data-cal="acos(" title="아크코사인">acos</button>
+    <button data-cal="atan(" title="아크탄젠트">atan</button>
+    <button class="op" data-cal="^" title="거듭제곱">^</button>
+    <button data-cal="√" title="제곱근">√</button>
+  </div>
   <div class="calpad" id="calPad">
     <button class="fn" data-cal="C">C</button>
     <button class="fn" data-cal="(">(</button>
@@ -862,8 +902,6 @@
     <button data-cal=".">.</button>
     <button class="fn" data-cal="%">%</button>
     <button class="op" data-cal="+">+</button>
-    <button class="fn" data-cal="√">√</button>
-    <button class="fn" data-cal="^">^</button>
     <button class="eq" data-cal="=">=</button>
   </div>
 </div>
@@ -1013,7 +1051,16 @@
       if (get("s"+i, "") === "1") S.star[i] = 1;
     }
     try{ var r = JSON.parse(get("result","")); if (r && typeof r.total === "number") S.res = r; }catch(e){}
-    try{ var t = JSON.parse(get("timer","")); if (t && typeof t.elapsed === "number") S.timer = t; }catch(e){}
+    try{
+      var t = JSON.parse(get("timer",""));
+      if (t && typeof t.elapsed === "number" && isFinite(t.elapsed)){
+        var wasRunning = !!t.running;
+        /* 탭을 닫거나 비정상 종료된 뒤에는 달리던 시간을 이어 붙이지 않는다.
+           마지막 체크포인트(최대 5초 전) 값까지만 인정하고 항상 멈춘 상태로 복구 */
+        S.timer = { elapsed: Math.max(0, t.elapsed), running: false, at: 0 };
+        if (wasRunning) saveTimer();
+      }
+    }catch(e){}
     var ix = parseInt(sget("idx","0"),10);
     if (!isNaN(ix) && ix >= 0 && ix < Q.length) S.idx = ix;
   }
@@ -1027,7 +1074,7 @@
     S.timer.running = true; S.timer.at = Date.now(); saveTimer();
   }
   function pauseTimer(){
-    S.timer.elapsed = elapsedNow(); S.timer.running = false; saveTimer();
+    S.timer.elapsed = elapsedNow(); S.timer.running = false; S.timer.at = 0; saveTimer();
   }
   function fmt(sec){
     sec = Math.round(Math.abs(sec));
@@ -1310,6 +1357,7 @@
        + '<button class="btn ghost" data-hggact="openRank">🏆 랭킹</button></div>'
        + '<div class="row2"><button class="btn ghost" data-act="askReset">\ub2e4\uc2dc \ud480\uae30</button>'
        + '<button class="btn ghost" data-act="goHome">\ud648\uc73c\ub85c</button></div>'
+       + '<button class="btn quiet wide" data-act="resetTimer">\u23f1\ufe0f \ud0c0\uc774\uba38 \ucd08\uae30\ud654 (0:00)</button>'
        + '</div>';
     if (META.random) h += '<div class="stack" style="margin-top:9px"><button class="btn primary wide" data-tool="random">🎲 다른 문제로 다시 뽑기</button></div>';
     h += '</div>';
@@ -1569,9 +1617,25 @@
     if (!(S.view === "quiz" || S.view === "review")) calClose();
   }
 
+  function refreshClockBtn(){
+    var b = document.querySelector("button.clock");
+    if (!b || !S || !S.timer) return;
+    var left = TOTAL - elapsedNow();
+    b.classList.toggle("warn", left < 0);
+    b.classList.toggle("paused", !S.timer.running);
+    var sp = b.querySelector("span");
+    if (sp) sp.textContent = S.timer.running ? "\u23f8" : "\u25b6";
+  }
+
+  var lastCkptAt = 0;
   function startTick(){
     if (ticking) return;
+    lastCkptAt = Date.now();
     ticking = setInterval(function(){
+      /* 풀이 중 5초마다 경과 시간 체크포인트 저장 (비정상 종료 대비) */
+      if (S && S.timer && S.timer.running && Date.now() - lastCkptAt >= 5000){
+        S.timer.elapsed = elapsedNow(); S.timer.at = Date.now(); lastCkptAt = Date.now(); saveTimer();
+      }
       var el = document.querySelector(".clock");
       if (!el) return;
       var left = TOTAL - elapsedNow();
@@ -1582,15 +1646,49 @@
   }
   function stopTick(){ if (ticking){ clearInterval(ticking); ticking = null; } }
 
+  /* 탭 닫기·전환·비정상 종료 때 달리던 타이머가 계속 누적되지 않도록 즉시 멈춰 저장 */
+  function pauseTimerAway(){
+    if (S && S.timer && S.timer.running && !S.res){
+      pauseTimer();
+      refreshClockBtn();
+    }
+  }
+  window.addEventListener("pagehide", pauseTimerAway);
+  window.addEventListener("beforeunload", pauseTimerAway);
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){ pauseTimerAway(); }
+    else if (S && S.view === "quiz" && !S.res){ refreshClockBtn(); }
+  });
+
   function go(view){ S.view = view; render(); }
 
   /* ---------- actions ---------- */
+  var PICK_ADV_MS = 220;          // 보기 선택 하이라이트 후 자동 다음 문항까지
+  var pickT = null, pickGuardUntil = 0;
+  function cancelPickAdvance(){ if (pickT){ clearTimeout(pickT); pickT = null; } }
+
   function pick(n, i){
     if (S.res) return;                    // 채점 후에는 답을 바꾸지 않아요
+    if (Date.now() < pickGuardUntil) return;   // 자동 이동 직후 연속 탭이 다음 문항까지 넘기지 않게
     if (S.ans[n] === i) return;           // 같은 보기를 다시 눌러도 답은 그대로
     S.ans[n] = i; set("a"+n, String(i));
     if (!S.timer.running) startTimer();
+    cancelPickAdvance();
     render();
+    /* 풀이 모드에서는 200ms 정도 선택을 보여준 뒤 다음 문항으로 자동 이동 (마지막 문항은 그대로) */
+    if (S.view === "quiz" && S.idx < Q.length - 1){
+      var from = S.idx, qn = Q[from] && Q[from].n;
+      pickT = setTimeout(function(){
+        pickT = null;
+        if (!S || S.res || S.view !== "quiz" || S.idx !== from) return;
+        if (Q[from] && Q[from].n !== qn) return;
+        if (S.idx < Q.length - 1){
+          S.idx++; sset("idx", String(S.idx));
+          pickGuardUntil = Date.now() + 260;
+          render();
+        }
+      }, PICK_ADV_MS);
+    }
   }
 
   function toggleStar(n){
@@ -1601,6 +1699,7 @@
   }
 
   function jump(n){
+    cancelPickAdvance();
     S.idx = n - 1;
     sset("idx", String(S.idx));
     closeSheets();
@@ -1646,16 +1745,28 @@
   }
 
   function reset(alsoStars){
+    cancelPickAdvance();
     for (var i=1;i<=NQ;i++){
       del("a"+i); delete S.ans[i];
       if (alsoStars){ del("s"+i); delete S.star[i]; }
     }
     del("result"); S.res = null;
     S.timer = { elapsed:0, running:false, at:0 }; saveTimer();
+    stopTick();
     S.idx = 0; sset("idx","0");
     S.filter = "all"; S.fsubj = 0;
     closeModal();
     S.view = "home";
+    render();
+  }
+
+  /* 타이머만 0:00으로 되돌리기 (답안·별표·결과는 그대로) */
+  function resetTimerOnly(){
+    cancelPickAdvance();
+    S.timer = { elapsed:0, running:false, at:0 }; saveTimer();
+    stopTick();
+    closeSheets();
+    if (S.view === "quiz" && !S.res) startTimer();
     render();
   }
 
@@ -1997,6 +2108,29 @@
     { min:3000, name:"전설의 합격각", en:"블랙",   bg:"#141414", fg:"#f5f1e6", bar:"#f2c94c" }
   ];
 
+  /* 등급명으로 TIERS 항목을 찾아 컬러 배지·기준 안내를 그립니다 */
+  function tierByName(nm){
+    for (var i = 0; i < TIERS.length; i++) if (TIERS[i].name === nm) return TIERS[i];
+    return null;
+  }
+  function tierBadgeHTML(name, cls){
+    if (!name) return "";
+    var t = tierByName(String(name).trim());
+    if (!t) return '<span class="' + cls + '">' + esc(name) + '</span>';
+    return '<span class="' + cls + '" style="background:' + t.bg + ';color:' + t.fg + '">' + esc(t.name) + '</span>';
+  }
+  function tierGuideHTML(curName){
+    var h = '<details class="tierguide"><summary>🎨 컬러 등급 기준 · 전체 ' + TIERS.length + '단계 보기</summary><div class="tierguide-list">';
+    TIERS.forEach(function(t){
+      var on = curName && t.name === curName;
+      h += '<span class="tierchip' + (on ? ' on' : '') + '" style="background:' + t.bg + ';color:' + t.fg + '">'
+         + (on ? '✓ ' : '') + esc(t.en) + ' ' + esc(t.name)
+         + ' <b>' + fmtNum(t.min) + '문항~</b></span>';
+    });
+    h += '</div><div class="tierguide-note">내 성적표의 <b>유효 풀이 누적 문항</b> 기준이에요. 5분 이상 · 정답률 25% 초과로 채점한 회차만 등급에 반영됩니다. (100문항 = 1회차)</div></details>';
+    return h;
+  }
+
   function profToken(){
     var t = lsget(TOKEN_KEY, "");
     if (!/^[A-Za-z0-9_-]{8,64}$/.test(t)){ t = cmtUuid(); lsset(TOKEN_KEY, t); }
@@ -2128,6 +2262,7 @@
          + '<div class="muted" style="font-size:13px;line-height:1.7;margin-top:7px">회차를 골라 실전처럼 풀고 <b>채점하기</b>를 누르면<br>여기에 성적표·컬러 등급·합격증이 차곡차곡 쌓입니다.</div>'
          + '<div class="stack" style="margin-top:15px"><button class="btn primary wide" data-hggact="goPortal">회차 목록에서 첫 모의고사 풀기</button></div>'
          + '</div>';
+      h += tierGuideHTML(TIERS[0].name);
     } else {
       var t = g.tier, nx = g.next;
       h += '<div class="tiercard" style="background:' + t.bg + ';color:' + t.fg + '">'
@@ -2139,6 +2274,7 @@
               ? '다음 등급 <b>' + esc(nx.name) + '</b>까지 <b>' + fmtNum(nx.min - g.valid) + '</b>문항 남았어요'
               : '최고 등급이에요. 이 기록 그대로 쭉 가요 🎉')
          + '</div></div>';
+      h += tierGuideHTML(t.name);
       h += '<div class="statrow">'
          + '<div><span>합격증</span><b>' + g.certs.length + '</b></div>'
          + '<div><span>채점한 횟수</span><b>' + g.recs.length + '</b></div>'
@@ -2222,7 +2358,7 @@
 
   /* --- 랭킹 렌더 --- */
   var RK = { tab:"solved", data:null, at:0, loading:false, inflight:false, again:false, busy:false, err:"", msg:"", msgErr:false, fromCache:false };
-  var RKC = "hgg:rankcache";
+  var RKC = "hgg:rankcache:v2";
 
   function rankCacheGet(){
     try{
@@ -2247,6 +2383,7 @@
           ? '‘' + esc(nick) + '’ 닉네임으로 내 유효 기록 <b>' + fmtNum(g.validRounds) + '회</b> · <b>합격증 ' + g.certs.length + '장</b>이 서버에 동기화됩니다.'
           : '닉네임을 정하면 내 유효 기록(' + fmtNum(g.validRounds) + '회 · 합격증 ' + g.certs.length + '장)이 랭킹에 올라가요. 이메일·전화번호 같은 개인정보는 저장하지 않습니다.') + '</div>';
     if (RK.msg) h += '<div class="ackmsg ' + (RK.msgErr ? 'err' : 'ok') + '" style="margin:-4px 0 10px">' + esc(RK.msg) + '</div>';
+    h += tierGuideHTML(g.tier.name);
 
     if (d && d.my){
       h += '<div class="rk-my"><span class="muted">내 순위</span><b>' + (d.my.solved_rank || '-') + '</b><span class="muted">위 · 누적 풀이왕</span>'
@@ -2286,7 +2423,7 @@
           h += '<div class="rk-row' + (r.rank === 1 ? ' top1' : '') + (r.isMe ? ' me' : '') + '">'
              + '<span class="rk-rank">' + medal + '</span>'
              + '<span class="rk-nm">' + esc(r.nickname) + '</span>'
-             + (r.tier_name ? '<span class="rk-tier">' + esc(r.tier_name) + '</span>' : '')
+             + (r.tier_name ? tierBadgeHTML(r.tier_name, "rk-tier") : '')
              + '<span class="rk-v">' + fmtNum(v) + '<small>' + (RK.tab === "solved" ? '회' : '장') + '</small></span></div>';
         });
         h += '</div>';
@@ -2973,17 +3110,29 @@
   }
 
   /* ================= 4) 인앱 공학계산기 ================= */
-  var CALC = { open: false };
+  var CALC = { open: false, angle: "deg" };   /* angle: deg(기본) | rad */
+  var calAns = 0;                                /* 직전 '=' 결과값 */
 
   function calFabSync(){
     var f = document.getElementById("calFab");
     if (!f) return;
     f.hidden = !(S && (S.view === "quiz" || S.view === "review"));
   }
+  function calAngleSync(){
+    var b = document.getElementById("calAngle");
+    if (b){
+      b.textContent = (CALC.angle === "rad") ? "RAD" : "DEG";
+      b.classList.toggle("rad", CALC.angle === "rad");
+      b.setAttribute("aria-label", "각도 단위 " + (CALC.angle === "rad" ? "RAD" : "DEG") + " (누르면 전환)");
+    }
+    var hint = document.getElementById("calHint");
+    if (hint) hint.textContent = ((CALC.angle === "rad") ? "RAD" : "DEG") + " · sin·log·π·x²·Ans";
+  }
   function calOpen(){
     CALC.open = true;
     var p = document.getElementById("calPanel");
     if (p) p.classList.add("open");
+    calAngleSync();
     calUpdate();
   }
   function calClose(){
@@ -3025,13 +3174,47 @@
     return String(parseFloat(x.toPrecision(12)));
   }
 
-  /* eval 없이 직접 파싱하는 사칙연산·괄호·거듭제곱·제곱근·퍼센트 계산기 */
+  /* eval 없이 직접 파싱하는 공학용 계산기
+     사칙연산·괄호·거듭제곱(^)·제곱근(√)·퍼센트(%) + 삼각함수(sin/cos/tan/asin/acos/atan, DEG/RAD)
+     + 로그·지수(log/ln/exp) + 상수(π/e) + 절댓값(abs) + 팩토리얼(!) + 직전 결과(Ans) */
   function calEval(input){
     var s = String(input == null ? "" : input)
       .replace(/×/g, "*").replace(/÷/g, "/").replace(/[−–—]/g, "-")
-      .replace(/\s+/g, "").replace(/,/g, "");
+      .replace(/π/g, "pi").replace(/\s+/g, "").replace(/,/g, "");
     var i = 0;
+    var DEG = (CALC.angle !== "rad");
     function err(msg){ throw new Error(msg || "식을 확인해 주세요"); }
+    function trigOut(v){
+      if (!isFinite(v)) err("계산할 수 없어요");
+      return Math.abs(v) < 1e-12 ? 0 : v;
+    }
+    function toRad(x){ return DEG ? x * Math.PI / 180 : x; }
+    function fromRad(x){ return DEG ? x * 180 / Math.PI : x; }
+    function applyFn(fn, x){
+      switch (fn){
+        case "sin": return trigOut(Math.sin(toRad(x)));
+        case "cos": return trigOut(Math.cos(toRad(x)));
+        case "tan":
+          if (DEG && Math.abs((((x % 180) + 180) % 180) - 90) < 1e-9) err("tan은 이 각도에서 정의되지 않아요");
+          if (!DEG && Math.abs(Math.cos(x)) < 1e-12) err("tan은 이 각도에서 정의되지 않아요");
+          return trigOut(Math.tan(toRad(x)));
+        case "asin": if (x < -1 || x > 1) err("asin은 -1~1 사이 값만 계산할 수 있어요"); return trigOut(fromRad(Math.asin(x)));
+        case "acos": if (x < -1 || x > 1) err("acos는 -1~1 사이 값만 계산할 수 있어요"); return trigOut(fromRad(Math.acos(x)));
+        case "atan": return trigOut(fromRad(Math.atan(x)));
+        case "log": if (x <= 0) err("로그는 0보다 큰 수만 계산할 수 있어요"); return Math.log(x) / Math.LN10;
+        case "ln":  if (x <= 0) err("로그는 0보다 큰 수만 계산할 수 있어요"); return Math.log(x);
+        case "exp": return Math.exp(x);
+        case "abs": return Math.abs(x);
+        case "sqrt": if (x < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(x);
+      }
+      err("식을 확인해 주세요");
+    }
+    var FN = ["asin", "acos", "atan", "sqrt", "sin", "cos", "tan", "log", "ln", "exp", "abs"];
+    function fnAt(pos){
+      var low = s.slice(pos).toLowerCase();
+      for (var k = 0; k < FN.length; k++) if (low.indexOf(FN[k]) === 0) return FN[k];
+      return "";
+    }
     function expr(){
       var v = term();
       for (;;){
@@ -3041,13 +3224,21 @@
         else return v;
       }
     }
+    function startsFactor(){
+      var c = s.charAt(i);
+      if (!c) return false;
+      if (c === "(" || c === "√") return true;
+      if (/[0-9.]/.test(c)) return true;
+      if (/[a-zA-Z]/.test(c)) return true;   /* 2sin(30), 2pi, 2e, 2Ans 같은 암시적 곱셈 */
+      return false;
+    }
     function term(){
       var v = unary();
       for (;;){
         var c = s.charAt(i);
         if (c === "*"){ i++; v = v * unary(); }
         else if (c === "/"){ i++; var d = unary(); if (d === 0) err("0으로 나눌 수 없어요"); v = v / d; }
-        else if (c && ("0123456789.(".indexOf(c) >= 0 || c === "√")){ v = v * unary(); }
+        else if (startsFactor()){ v = v * unary(); }
         else return v;
       }
     }
@@ -3062,10 +3253,34 @@
       if (s.charAt(i) === "^"){ i++; var ex = unary(); var v = Math.pow(base, ex); if (!isFinite(v)) err("계산할 수 없어요"); return v; }
       return base;
     }
+    function factorial(v){
+      if (v < 0 || Math.floor(v) !== v) err("팩토리얼은 0 이상 정수만 계산할 수 있어요");
+      if (v > 170) err("계산할 수 없어요");
+      var r = 1;
+      for (var k = 2; k <= v; k++) r *= k;
+      return r;
+    }
     function postfix(){
       var v = primary();
-      while (s.charAt(i) === "%"){ i++; v = v / 100; }
-      return v;
+      for (;;){
+        var c = s.charAt(i);
+        if (c === "%"){ i++; v = v / 100; }
+        else if (c === "!"){ i++; v = factorial(v); }
+        else return v;
+      }
+    }
+    function readFn(fn){
+      i += fn.length;
+      var v;
+      if (s.charAt(i) === "("){
+        i++;
+        v = expr();
+        if (s.charAt(i) !== ")") err("괄호가 닫히지 않았어요");
+        i++;
+      } else {
+        v = postfix();   /* sin30 처럼 괄호를 생략한 경우 */
+      }
+      return applyFn(fn, v);
     }
     function primary(){
       var c = s.charAt(i);
@@ -3076,18 +3291,18 @@
         i++;
         return v;
       }
-      if (c === "√"){ i++; var r = unary(); if (r < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(r); }
-      if (s.substr(i, 4) === "sqrt"){
-        i += 4;
-        if (s.charAt(i) === "("){ i++; var r2 = expr(); if (s.charAt(i) !== ")") err("괄호가 닫히지 않았어요"); i++; if (r2 < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(r2); }
-        var r3 = unary(); if (r3 < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(r3);
-      }
-      var start = i;
-      while (/[0-9.]/.test(s.charAt(i))) i++;
-      if (i === start) err("식을 확인해 주세요");
-      var num = s.slice(start, i);
-      if (!/^\d*\.?\d+$/.test(num) && !/^\d+\.$/.test(num)) err("식을 확인해 주세요");
-      return parseFloat(num);
+      if (c === "√"){ i++; var r = postfix(); if (r < 0) err("음수의 제곱근은 계산할 수 없어요"); return Math.sqrt(r); }
+      var fn = fnAt(i);
+      if (fn) return readFn(fn);
+      if (s.slice(i, i + 3).toLowerCase() === "ans"){ i += 3; return calAns; }
+      if (s.slice(i, i + 2).toLowerCase() === "pi"){ i += 2; return Math.PI; }
+      if (c === "e" || c === "E"){ i++; return Math.E; }
+      var m = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(s.slice(i));
+      if (!m) err("식을 확인해 주세요");
+      i += m[0].length;
+      var num = parseFloat(m[0]);
+      if (isNaN(num)) err("식을 확인해 주세요");
+      return num;
     }
     try{
       if (!s) return { ok: false, err: "식을 입력해 주세요" };
@@ -3100,6 +3315,15 @@
     }
   }
 
+  function calEquals(){
+    var src = String(calValue() || "");
+    var open = (src.match(/\(/g) || []).length - (src.match(/\)/g) || []).length;
+    if (open > 0 && !/[+\-*/^(]$/.test(src)) src += new Array(open + 1).join(")");
+    var rr = calEval(src);
+    if (rr.ok){ calAns = rr.value; calSet(calFmt(rr.value)); }
+    else calUpdate();
+  }
+
   /* ---------- events ---------- */
   document.addEventListener("click", function(e){
     var t = e.target.closest("[data-act]");
@@ -3109,8 +3333,8 @@
     switch(act){
       case "pick": pick(n, +t.getAttribute("data-i")); break;
       case "star": toggleStar(n); break;
-      case "prev": if (S.idx > 0){ S.idx--; sset("idx", String(S.idx)); render(); } break;
-      case "next": if (S.idx < Q.length-1){ S.idx++; sset("idx", String(S.idx)); render(); } break;
+      case "prev": cancelPickAdvance(); if (S.idx > 0){ S.idx--; sset("idx", String(S.idx)); render(); } break;
+      case "next": cancelPickAdvance(); if (S.idx < Q.length-1){ S.idx++; sset("idx", String(S.idx)); render(); } break;
       case "openOmr": renderOmr(); openSheet(omrSheet); break;
       case "openInfo": renderInfo(); openSheet(infoSheet); break;
       case "closeSheets": closeSheets(); break;
@@ -3124,14 +3348,15 @@
       case "resume": S.view = "quiz"; if (!S.timer.running) startTimer(); render(); break;
       case "toggleTimer":
         if (S.res) break;
-        if (S.timer.running) pauseTimer(); else startTimer();
+        if (S.timer.running){ pauseTimer(); } else { startTimer(); }
         render();
         break;
-      case "goResult": S.view = "result"; render(); break;
+      case "resetTimer": resetTimerOnly(); break;
+      case "goResult": cancelPickAdvance(); S.view = "result"; render(); break;
       case "goReview": S.view = "review"; S.filter = "all"; render(); break;
       case "goHome": S.view = "home"; render(); break;
       case "goPortalGo": goPortalGo(); break;
-      case "replay": S.view = "quiz"; S.idx = 0; sset("idx","0"); render(); break;
+      case "replay": cancelPickAdvance(); S.view = "quiz"; S.idx = 0; sset("idx","0"); render(); break;
       case "jumpReview": S.view = "review"; S.filter = "all"; render();
         var el = document.getElementById("r"+n); if (el) el.scrollIntoView({block:"start"}); break;
       case "filter":
@@ -3196,9 +3421,16 @@
     var cv = t.getAttribute("data-cal");
     if (cv === "C"){ calSet(""); return; }
     if (cv === "back"){ calSet(String(calValue() || "").slice(0, -1)); return; }
-    if (cv === "="){
-      var rr = calEval(calValue());
-      if (rr.ok) calSet(calFmt(rr.value)); else calUpdate();
+    if (cv === "="){ calEquals(); return; }
+    if (cv === "angle"){
+      CALC.angle = (CALC.angle === "rad") ? "deg" : "rad";
+      calAngleSync();
+      calUpdate();
+      return;
+    }
+    if (cv === "inv"){
+      var ex0 = String(calValue() || "").trim();
+      if (ex0) calSet("1/(" + ex0 + ")"); else calIns("1/(");
       return;
     }
     calIns(cv);
@@ -3211,13 +3443,17 @@
 
   (function bindCalc(){
     var fab = document.getElementById("calFab");
-    if (fab) fab.addEventListener("click", calOpen);
+    if (fab) fab.addEventListener("click", function(){ if (CALC.open) calClose(); else calOpen(); });
     var cl = document.getElementById("calClose");
     if (cl) cl.addEventListener("click", calClose);
     var ex = document.getElementById("calExpr");
-    if (ex) ex.addEventListener("input", calUpdate);
+    if (ex){
+      ex.addEventListener("input", calUpdate);
+      ex.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); calEquals(); } });
+    }
     var tb = document.getElementById("toolBack");
     if (tb) tb.addEventListener("click", toolClose);
+    calAngleSync();
   })();
 
   document.addEventListener("click", function(e){
@@ -3269,8 +3505,8 @@
     if (!S || S.view !== "quiz" || document.querySelector(".modal.open")) return;
     if (TOOL.open || CALC.open) return;
     if (["1","2","3","4"].indexOf(e.key) >= 0){ pick(Q[S.idx].n, +e.key); }
-    if (e.key === "ArrowRight" && S.idx < Q.length-1){ S.idx++; sset("idx", String(S.idx)); render(); }
-    if (e.key === "ArrowLeft" && S.idx > 0){ S.idx--; sset("idx", String(S.idx)); render(); }
+    if (e.key === "ArrowRight" && S.idx < Q.length-1){ cancelPickAdvance(); S.idx++; sset("idx", String(S.idx)); render(); }
+    if (e.key === "ArrowLeft" && S.idx > 0){ cancelPickAdvance(); S.idx--; sset("idx", String(S.idx)); render(); }
   });
 
   // 뒤로가기로 시트/모달 닫기 (페이지 이동 없이)
@@ -3414,9 +3650,16 @@
     var b = document.getElementById("pfNickBtn");
     if (!b) return;
     var n = profNick();
-    b.textContent = n ? ("👤 " + n) : "👤 닉네임 설정";
-    b.title = n ? "닉네임 변경" : "닉네임 설정";
-    b.setAttribute("aria-label", n ? ("닉네임 변경 (" + n + ")") : "닉네임 설정");
+    if (n){
+      var t = profAgg().tier;
+      b.innerHTML = '<span class="pf-tier" style="background:' + t.bg + ';color:' + t.fg + '">' + esc(t.name) + '</span>👤 ' + esc(n);
+      b.title = "닉네임 변경 · 내 등급 " + t.en + " " + t.name;
+      b.setAttribute("aria-label", "닉네임 변경 (" + n + ", 등급 " + t.name + ")");
+    } else {
+      b.textContent = "👤 닉네임 설정";
+      b.title = "닉네임 설정";
+      b.setAttribute("aria-label", "닉네임 설정");
+    }
   }
 
   /* 검색어에 따라 ‘문제 내용 검색’ 버튼을 붙입니다 */
