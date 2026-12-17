@@ -1,0 +1,1 @@
+window.EXAMS_NH=[{"date":"20261217","label":"제1회 자체 실전 모의고사","round":"","name":"국민건강보험공단 NCS 제1회 자체 실전 모의고사","title":"국민건강보험공단 NCS 제1회 자체 실전 모의고사 (만점각 자체 출제·3단 해설)","count":80,"explain":true,"restored":false,"available":true,"subj":"nh","selfMade":true}];
