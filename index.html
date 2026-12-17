@@ -1410,7 +1410,7 @@
       var hasPinR = !!profPin();
       h += '<div class="nickbox" id="nickBox">'
          + '<p class="nbtext">🎉 닉네임 + <b>4자리 PIN</b>을 정하면 방금 푼 기록을 <b>랭킹·합격증</b>에 바로 저장할 수 있어요!</p>'
-         + '<div class="nbrow"><input id="resNick" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" aria-label="닉네임">'
+         + '<div class="nbrow"><input id="resNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" aria-label="닉네임">'
          + '<input class="pinin" id="resPin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (hasPinR ? 'PIN✓' : 'PIN') + '" aria-label="4자리 PIN">'
          + '<button type="button" class="nbbtn" data-act="nickSaveResult">저장</button></div>'
          + '<div class="nbstat" id="resNickStat"></div>'
@@ -2620,7 +2620,7 @@
     rankPush(v, pin, function(res){
       RK.busy = false;
       if (res && res.ok){
-        profSetNick(v);
+        profSetNick(res.nickname || v);
         if (pin) profSetPin(pin);
         RK.msgErr = false;
         RK.msg = (res.mode === "claimed")
@@ -2707,7 +2707,7 @@
       + '<p>합격증·랭킹에 표시되는 이름이에요. 1~12자까지, 이메일·전화번호 같은 개인정보는 저장하지 않습니다.</p>'
       + '<p><b>4자리 PIN</b>은 PC와 폰이 같은 기록을 이어 쓰는 열쇠예요. 다른 사람이 쓰는 닉네임은 이 PIN이 맞아야 내 기록으로 불러옵니다.</p>'
       + '<div class="nkinrow"><input class="nkin" id="mkNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" value="' + esc(cur) + '" aria-label="닉네임">'
-      + '<input class="nkin pin" id="mkPin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (hasPin ? 'PIN 설정됨' : '4자리 PIN') + '" aria-label="4자리 PIN"></div>'
+      + '<input class="nkin pin" id="mkPin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (hasPin ? 'PIN ✓' : '4자리 PIN') + '" aria-label="4자리 PIN"></div>'
       + '<div class="nbstat" id="mkNickStat"></div>'
       + '<div class="mbtns"><button class="btn primary wide" data-act="nickSaveModal">' + (cur ? "변경 저장" : "저장") + '</button>'
       + '<button class="btn quiet wide" data-act="closeModal">닫기</button></div>'
@@ -2736,7 +2736,7 @@
     say("", "‘" + v + "’ 닉네임을 확인하는 중…");
     rankPush(v, pin, function(res){
       if (res && res.ok){
-        profSetNick(v);
+        profSetNick(res.nickname || v);
         if (pin) profSetPin(pin);
         renderPfNick();
         var t = (res.mode === "claimed")
@@ -2788,7 +2788,7 @@
       var b = document.getElementById("nickBox");
       if (!b) return;
       if (res && res.ok){
-        profSetNick(v);
+        profSetNick(res.nickname || v);
         if (pin) profSetPin(pin);
         renderPfNick();
         var head = (res.mode === "claimed")
@@ -2819,7 +2819,7 @@
     var hasPin = !!profPin();
     return '<div class="nickbox" id="nickBox">'
       + '<p class="nbtext">🏆 닉네임 + <b>4자리 PIN</b>을 정하면 합격 시 <b>내 이름 합격증</b> 발급 &amp; <b>랭킹 자동 등록</b>!</p>'
-      + '<div class="nbrow"><input id="homeNick" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" aria-label="닉네임">'
+      + '<div class="nbrow"><input id="homeNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" aria-label="닉네임">'
       + '<input class="pinin" id="homePin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (hasPin ? 'PIN✓' : 'PIN') + '" aria-label="4자리 PIN">'
       + '<button type="button" class="nbbtn" data-act="nickSaveHome">저장</button></div>'
       + '<div class="nbstat" id="homeNickStat"></div>'
