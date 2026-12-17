@@ -89,7 +89,7 @@ for chip in chips:
 # 하단 정보
 d.text((110, 476), "산안산기·컴활 1급 2종목 113회차 · 8,980문항 무료",
        font=f(SANS, 24), fill=(108, 122, 113))
-d.text((1090, 476), "hmwoye-debug.github.io/cbt", font=f(SANS, 24),
+d.text((1090, 476), "manjeomgak.com", font=f(SANS, 24),
        fill=(122, 138, 128), anchor="ra")
 
 # 하단 골드 라인

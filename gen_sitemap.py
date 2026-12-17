@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """exam/index.js를 읽어 sitemap.xml을 생성한다.
 
-- 홈(https://hmwoye-debug.github.io/cbt/)은 항상 포함
+- 홈(https://manjeomgak.com/)은 항상 포함
 - available: true 인 회차만 ?exam={date} 형식으로 포함
 """
 import json
 import os
 from datetime import date
 
-BASE = "https://hmwoye-debug.github.io/cbt/"
+BASE = "https://manjeomgak.com/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 INDEX_JS = os.path.join(HERE, "exams", "index.js")
 OUT = os.path.join(HERE, "sitemap.xml")
