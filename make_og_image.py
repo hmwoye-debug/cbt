@@ -14,6 +14,32 @@ SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
 SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
 
 
+def _site_stats():
+    """index.js 들에서 종목·회차·문항 수를 세어 og 하단 문구를 만든다."""
+    import json, os
+    base = os.path.dirname(os.path.abspath(__file__))
+
+    def load(path):
+        src = open(path, encoding="utf-8").read()
+        return json.loads(src[src.index("["):src.rindex("]") + 1])
+
+    codes = ["", "c1", "c2", "sm", "kw", "kr", "kp", "nh"]
+    nsubj = rounds = qs = 0
+    for code in codes:
+        path = os.path.join(base, "exams", code, "index.js") if code else os.path.join(base, "exams", "index.js")
+        if not os.path.exists(path):
+            continue
+        try:
+            arr = [e for e in load(path) if e.get("available")]
+        except Exception:
+            continue
+        if arr:
+            nsubj += 1
+            rounds += len(arr)
+            qs += sum(int(e.get("count") or 0) for e in arr)
+    return f"{nsubj}종목 {rounds:,}회차 · {qs:,}문항 무료"
+
+
 def f(path, size):
     return ImageFont.truetype(path, size)
 
@@ -64,7 +90,7 @@ bold_text(d, (238, 96), "만점각", f(SERIF, 82), EMERALD, weight=2)
 
 # 메인 카피
 bold_text(d, (110, 218), "무료 자격증 기출 · NCS 실전 모의고사", f(SANS, 50), INK, weight=1)
-d.text((112, 300), "산안산기·컴활 1급 기출 + 공기업 NCS 5곳 · 가입 없이 바로 풀기",
+d.text((112, 300), "산안산기·컴활 1·2급 기출 + 공기업 NCS 5곳 · 가입 없이 바로 풀기",
        font=f(SANS, 27), fill=(74, 90, 81))
 
 # 구분선
@@ -87,7 +113,7 @@ for chip in chips:
     x = box[2] + gap
 
 # 하단 정보
-d.text((110, 476), "7종목 122회차 · 9,420문항 무료",
+d.text((110, 476), _site_stats(),
        font=f(SANS, 24), fill=(108, 122, 113))
 d.text((1090, 476), "manjeomgak.com", font=f(SANS, 24),
        fill=(122, 138, 128), anchor="ra")
