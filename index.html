@@ -773,6 +773,18 @@
   .nkmsg{font-size:12.5px;font-weight:700;margin-top:10px;line-height:1.5}
   .nkmsg.ok{color:var(--pass)}
   .nkmsg.err{color:var(--seal)}
+  /* 닉네임 + 4자리 PIN */
+  .nickbox .nbrow .pinin{flex:0 0 88px;text-align:center;letter-spacing:.2em;font-weight:800}
+  .nickbox .nbstat{font-size:11.5px;font-weight:700;margin-top:7px;line-height:1.5;color:var(--ink-3)}
+  .nickbox .nbstat.ok{color:var(--pass)}
+  .nickbox .nbstat.warn{color:var(--seal)}
+  .nickbox .nbpend{font-size:11.5px;font-weight:700;margin-top:7px;color:var(--ink-2)}
+  .nkinrow{display:flex;gap:8px;align-items:flex-start}
+  .nkinrow .nkin{flex:1 1 auto;min-width:0}
+  .nkinrow .nkin.pin{flex:0 0 108px;text-align:center;letter-spacing:.2em;font-weight:800}
+  .pinrow{display:flex;gap:7px;margin-top:7px;align-items:center}
+  .pinrow .rkpin{flex:1 1 auto;min-width:0;height:42px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 11px;font:inherit;font-size:14px;text-align:center;letter-spacing:.2em;font-weight:800}
+  .pinrow .rkpin:focus{outline:2px solid var(--accent);outline-offset:0}
   .modal .mcard.lg{max-width:480px;max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .modal .mhome{margin-bottom:11px}
   .modal .infobody{font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:2px}
@@ -1395,10 +1407,14 @@
     }
 
     if (!META.random && !profNick()){
+      var hasPinR = !!profPin();
       h += '<div class="nickbox" id="nickBox">'
-         + '<p class="nbtext">🎉 닉네임을 입력하면 방금 푼 기록을 <b>랭킹·합격증</b>에 바로 저장할 수 있어요!</p>'
+         + '<p class="nbtext">🎉 닉네임 + <b>4자리 PIN</b>을 정하면 방금 푼 기록을 <b>랭킹·합격증</b>에 바로 저장할 수 있어요!</p>'
          + '<div class="nbrow"><input id="resNick" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" aria-label="닉네임">'
+         + '<input class="pinin" id="resPin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (hasPinR ? 'PIN✓' : 'PIN') + '" aria-label="4자리 PIN">'
          + '<button type="button" class="nbbtn" data-act="nickSaveResult">저장</button></div>'
+         + '<div class="nbstat" id="resNickStat"></div>'
+         + '<div class="nbskip">개인정보 없이 닉네임 + 4자리 PIN으로만 기기를 묶어요. PC에서 쓰던 닉네임이면 같은 PIN을 넣으면 기록이 이어집니다.</div>'
          + '</div>';
     }
 
@@ -1685,10 +1701,12 @@
         + '<div class="k">1. 브라우저에만 저장되는 정보</div>'
         + '<ul><li>회차별 답안·별표·채점 결과·소요 시간</li>'
         + '<li>닉네임(직접 입력한 경우, 최대 12자)</li>'
+        + '<li>닉네임용 4자리 PIN(직접 정한 경우 — 다른 기기에서 같은 기록을 이어 쓰는 열쇠)</li>'
         + '<li>백업 코드용 기기 식별 토큰(무작위 문자열)</li></ul>'
         + '<p class="tiny2">이 정보는 이용자의 기기 안에만 있고 사이트 운영자의 서버로 보내지 않습니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>'
         + '<div class="k">2. 랭킹·질문을 쓸 때 전송되는 정보</div>'
         + '<ul><li><b>랭킹</b>: 닉네임, 유효 풀이 횟수, 합격 수, 등급명. 순위 표시를 위해 랭킹 저장소(Google Apps Script·Google Sheets)로 전송됩니다.</li>'
+        + '<li><b>기기 통합용 4자리 PIN</b>: PC·폰을 같은 사람으로 묶기 위해 전송되며, 서버에는 <b>SHA-256 해시</b>로만 저장합니다(원문 저장 없음). PIN을 정하지 않으면 전송되지 않습니다.</li>'
         + '<li><b>문제 질문·오류 제보</b>: 닉네임(선택), 작성 내용, 삭제용 4자리 숫자. 그 문항의 댓글로 저장됩니다.</li></ul>'
         + '<p class="tiny2">닉네임을 등록해 두면 채점할 때 랭킹 정보가 자동으로 갱신됩니다. 그 전까지 풀이 기록과 점수는 기기 밖으로 나가지 않습니다.</p>'
         + '<div class="k">3. 수집하지 않는 정보</div>'
@@ -1697,7 +1715,7 @@
         + '<p>이 사이트는 GitHub Pages로 제공됩니다. 페이지를 여는 과정에서 호스팅 제공자가 접속 기록(IP 등)을 처리할 수 있고, 운영자는 이를 따로 보관하지 않습니다.</p>'
         + '<div class="k">5. 문의·삭제 요청</div>'
         + '<p>저장된 랭킹·댓글의 삭제를 원하시면 <a href="https://github.com/hmwoye-debug/cbt/issues" target="_blank" rel="noopener">GitHub 이슈</a>로 알려 주세요. 확인 후 지체 없이 처리합니다.</p>'
-        + '<p class="tiny2">시행일 2026년 12월 15일. 내용이 바뀌면 이 화면에 먼저 알립니다.</p>'
+        + '<p class="tiny2">시행일 2026년 12월 17일. 내용이 바뀌면 이 화면에 먼저 알립니다.</p>'
     },
     contact: {
       t: "문의 · 오류 신고",
@@ -2453,7 +2471,7 @@
     }
 
     h += '<div class="hgg-sec"><h3>💾 기기 이동용 백업 코드</h3><div class="card" style="padding:14px">'
-       + '<div class="muted" style="font-size:11.5px;line-height:1.6;margin-bottom:9px">폰을 바꾸거나 브라우저 기록을 지우기 전에 아래 코드를 복사해 두면, 새 기기에서 그대로 되살릴 수 있어요. (닉네임·성적·합격증·풀이 기록과 기기 식별 토큰 포함 — 남에게 공유하지 마세요)</div>'
+       + '<div class="muted" style="font-size:11.5px;line-height:1.6;margin-bottom:9px">폰을 바꾸거나 브라우저 기록을 지우기 전에 아래 코드를 복사해 두면, 새 기기에서 그대로 되살릴 수 있어요. (닉네임·4자리 PIN·성적·합격증·풀이 기록과 기기 식별 토큰 포함 — 남에게 공유하지 마세요)</div>'
        + '<div class="row2" style="margin-bottom:8px"><button class="btn ghost sm" data-hggact="export">내보내기</button><button class="btn ghost sm" data-hggact="importOpen">불러오기</button></div>'
        + '<textarea class="ack" id="ackBox" readonly placeholder="‘내보내기’를 누르면 여기에 백업 코드가 나와요. ‘불러오기’를 누른 뒤 코드를 붙여넣어 주세요."></textarea>'
        + '<div class="row2" style="margin-top:8px"><button class="btn quiet sm" data-hggact="copy">복사</button><button class="btn primary sm" data-hggact="doImport">이 코드로 불러오기</button></div>'
@@ -2493,10 +2511,13 @@
 
     h += '<div class="nickrow"><input id="rkNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자, 개인정보 없음)" value="' + esc(nick) + '" aria-label="랭킹 닉네임">'
        + '<button data-hggact="saveNick">' + (nick ? '변경' : '등록') + '</button></div>';
+    h += '<div class="pinrow"><input class="rkpin" id="rkPin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (profPin() ? 'PIN 설정됨 · 바꿀 때만 입력' : '4자리 PIN (다른 기기와 이어 쓰기)') + '" aria-label="4자리 PIN"></div>';
+    h += '<div class="nbstat" id="rkNickStat"></div>';
     h += '<div class="rk-note">' + (nick
           ? '‘' + esc(nick) + '’ 닉네임으로 내 유효 기록 <b>' + fmtNum(g.validRounds) + '회</b> · <b>합격증 ' + g.certs.length + '장</b>이 서버에 동기화됩니다.'
           : '닉네임을 정하면 내 유효 기록(' + fmtNum(g.validRounds) + '회 · 합격증 ' + g.certs.length + '장)이 랭킹에 올라가요. 이메일·전화번호 같은 개인정보는 저장하지 않습니다.') + '</div>';
     if (RK.msg) h += '<div class="ackmsg ' + (RK.msgErr ? 'err' : 'ok') + '" style="margin:-4px 0 10px">' + esc(RK.msg) + '</div>';
+    if (nick && !profPin()) h += '<div class="rk-note" style="color:var(--seal)">🔐 아직 4자리 PIN이 없어요 · PIN을 정해 두면 폰에서 풀어도 같은 기록으로 이어집니다.</div>';
     h += tierGuideHTML(g.tier.name);
 
     if (d && d.my){
@@ -2567,36 +2588,53 @@
     });
   }
 
-  function rankSync(cb){
-    var g = profAgg(), nick = profNick();
-    if (!nick){ if (cb) cb({ ok:false, error:"닉네임을 먼저 등록해 주세요." }); return; }
-    cmtPost({ action:"syncRank", token: profToken(), nickname: nick,
+  function rankPush(nick, pin, cb){
+    var g = profAgg();
+    cmtPost({ action:"syncRank", token: profToken(), nickname: nick, pin: pin || "",
               validSolved: g.validRounds, passCount: g.certs.length, tierName: g.tier.name }, function(err, res){
-      if (err){ if (cb) cb({ ok:false, error:"네트워크를 확인하고 다시 시도해 주세요." }); return; }
+      if (err){ if (cb) cb({ ok:false, net:true, error:"네트워크를 확인하고 다시 시도해 주세요." }); return; }
       if (cb) cb(res || { ok:false, error:"동기화하지 못했어요." });
     });
+  }
+
+  function rankSync(cb){
+    var nick = profNick();
+    if (!nick){ if (cb) cb({ ok:false, error:"닉네임을 먼저 등록해 주세요." }); return; }
+    rankPush(nick, profPin(), cb);
   }
 
   function rankAutoSync(){ if (profNick()) rankSync(function(){}); }
 
   function saveNick(){
     var el = document.getElementById("rkNick");
+    var pel = document.getElementById("rkPin");
     var v = el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 12) : "";
     if (/^[=+\-@]/.test(v)) v = v.replace(/^[=+\-@\s]+/, "").slice(0, 12);
+    var typed = pel ? pinClean(pel.value) : "";
+    var pin = typed || profPin();
     if (!v){ RK.msgErr = true; RK.msg = "닉네임을 1~12자로 입력해 주세요."; renderRank(); return; }
-    profSetNick(v);
+    if (typed && typed.length !== 4){ RK.msgErr = true; RK.msg = "PIN은 숫자 4자리로 입력해 주세요."; renderRank(); return; }
     RK.busy = true; RK.msgErr = false;
-    RK.msg = "‘" + v + "’ 닉네임으로 반영 완료 · 랭킹에 조용히 올리는 중…";
+    RK.msg = "‘" + v + "’ 닉네임을 확인하는 중…";
     renderRank();
-    rankSync(function(res){
+    rankPush(v, pin, function(res){
       RK.busy = false;
       if (res && res.ok){
+        profSetNick(v);
+        if (pin) profSetPin(pin);
         RK.msgErr = false;
-        RK.msg = "‘" + v + "’ 닉네임으로 랭킹에 반영했어요.";
+        RK.msg = (res.mode === "claimed")
+          ? "🏆 다른 기기 기록을 합쳤어요 · 누적 " + fmtNum(res.valid_solved) + "회 · 합격증 " + fmtNum(res.pass_count) + "장"
+          : "‘" + v + "’ 닉네임으로 랭킹에 반영했어요." + (pin ? " 이 4자리 PIN으로 다른 기기에서도 이어 풀 수 있어요." : "");
         rankLoad(true);
-      } else {
+      } else if (res && res.net){
+        profSetNick(v);
         RK.msgErr = true;
         RK.msg = "닉네임은 이 기기에 저장했어요. 서버 반영은 잠시 후 다시 시도됩니다.";
+        if (hggKind === "rank") renderRank();
+      } else {
+        RK.msgErr = true;
+        RK.msg = (res && res.error) ? res.error : "지금은 반영하지 못했어요. 잠시 후 다시 시도해 주세요.";
         if (hggKind === "rank") renderRank();
       }
     });
@@ -2609,11 +2647,68 @@
     return s;
   }
 
+  /* --- 4자리 PIN: 개인정보 없이 PC·폰 기록을 한 사람으로 묶는 열쇠 --- */
+  function pinClean(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, "").slice(0, 4); }
+  function profPin(){ return String(profLoad().pin || ""); }
+  function profSetPin(p){
+    var q = profLoad();
+    var v = pinClean(p);
+    if (v) q.pin = v; else delete q.pin;
+    profSave(q);
+  }
+
+  function nickCheck(nick, cb){
+    var n = nickClean(nick);
+    if (!n){ cb({ ok:false, error:"닉네임을 1~12자로 입력해 주세요." }); return; }
+    cmtPost({ action:"checkNick", nickname:n, token:profToken() }, function(err, res){
+      if (err){ cb({ ok:false, net:true, error:"네트워크를 확인하고 다시 시도해 주세요." }); return; }
+      cb(res || { ok:false, error:"닉네임을 확인하지 못했어요." });
+    });
+  }
+
+  /* 입력이 멈추면 닉네임 중복만 살짝 확인해 안내한다 (저장은 따로) */
+  var NICK_CHK = { t:null };
+  function nickStatusSoon(inputId, outId){
+    if (NICK_CHK.t) clearTimeout(NICK_CHK.t);
+    NICK_CHK.t = setTimeout(function(){ nickStatusNow(inputId, outId); }, 550);
+  }
+  function nickStatusNow(inputId, outId){
+    var inp = document.getElementById(inputId);
+    if (!inp) return;
+    var v = nickClean(inp.value);
+    var out = null;
+    function say(cls, html){
+      out = out || (outId ? document.getElementById(outId) : null);
+      if (!out) return;
+      out.className = "nbstat" + (cls ? " " + cls : "");
+      out.innerHTML = html || "";
+    }
+    if (!v){ say("", ""); return; }
+    if (v === profNick()){ say("ok", "✓ 지금 쓰고 있는 닉네임이에요."); return; }
+    nickCheck(v, function(res){
+      var i2 = document.getElementById(inputId);
+      if (!i2 || nickClean(i2.value) !== v) return;
+      if (!res || res.ok !== true){ say("", ""); return; }
+      if (!res.exists){
+        say("ok", "✅ 사용할 수 있는 닉네임이에요 · 이 4자리 PIN으로 다른 기기에서도 이어 풀 수 있어요");
+      } else if (res.mine){
+        say("ok", "✅ 이 기기에서 쓰던 닉네임이에요." + (res.pin_set ? "" : " 4자리 PIN을 정해 두면 폰에서도 이어 쓸 수 있어요."));
+      } else if (res.legacy){
+        say("warn", "🔒 아직 PIN이 없는 닉네임이에요 · 원래 쓰던 기기에서 PIN을 먼저 정해 주세요");
+      } else {
+        say("warn", "🔒 이미 사용 중인 닉네임이에요 · 본인 기록을 이어 쓰려면 설정한 4자리 PIN을 입력하세요");
+      }
+    });
+  }
+
   function openNickModal(){
-    var cur = profNick();
-    openModal('<h3>👤 닉네임</h3>'
+    var cur = profNick(), hasPin = !!profPin();
+    openModal('<h3>👤 닉네임 · 4자리 PIN</h3>'
       + '<p>합격증·랭킹에 표시되는 이름이에요. 1~12자까지, 이메일·전화번호 같은 개인정보는 저장하지 않습니다.</p>'
-      + '<input class="nkin" id="mkNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" value="' + esc(cur) + '" aria-label="닉네임">'
+      + '<p><b>4자리 PIN</b>은 PC와 폰이 같은 기록을 이어 쓰는 열쇠예요. 다른 사람이 쓰는 닉네임은 이 PIN이 맞아야 내 기록으로 불러옵니다.</p>'
+      + '<div class="nkinrow"><input class="nkin" id="mkNick" type="text" maxlength="12" placeholder="닉네임 (최대 12자)" value="' + esc(cur) + '" aria-label="닉네임">'
+      + '<input class="nkin pin" id="mkPin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (hasPin ? 'PIN 설정됨' : '4자리 PIN') + '" aria-label="4자리 PIN"></div>'
+      + '<div class="nbstat" id="mkNickStat"></div>'
       + '<div class="mbtns"><button class="btn primary wide" data-act="nickSaveModal">' + (cur ? "변경 저장" : "저장") + '</button>'
       + '<button class="btn quiet wide" data-act="closeModal">닫기</button></div>'
       + '<div class="nkmsg" id="mkNickMsg"></div>');
@@ -2625,55 +2720,110 @@
 
   function saveNickModal(){
     var el = document.getElementById("mkNick");
+    var pel = document.getElementById("mkPin");
     var msg = document.getElementById("mkNickMsg");
     var v = nickClean(el ? el.value : "");
-    if (!v){
-      if (msg){ msg.className = "nkmsg err"; msg.textContent = "닉네임을 1~12자로 입력해 주세요."; }
-      return;
-    }
-    profSetNick(v);
-    renderPfNick();
-    if (msg){ msg.className = "nkmsg ok"; msg.textContent = "‘" + v + "’ 닉네임으로 저장했어요 · 랭킹에 조용히 올리는 중…"; }
-    rankSync(function(res){
+    var typed = pel ? pinClean(pel.value) : "";
+    var pin = typed || profPin();
+    function say(cls, text){
       var m = document.getElementById("mkNickMsg");
       if (!m) return;
-      if (res && res.ok){ m.className = "nkmsg ok"; m.textContent = "🏆 ‘" + v + "’ 닉네임으로 랭킹에 반영했어요."; }
-      else { m.className = "nkmsg err"; m.textContent = "닉네임은 이 기기에 저장했어요. 랭킹 반영은 잠시 후 다시 시도됩니다."; }
+      m.className = "nkmsg " + cls;
+      m.textContent = text;
+    }
+    if (!v){ say("err", "닉네임을 1~12자로 입력해 주세요."); return; }
+    if (typed && typed.length !== 4){ say("err", "PIN은 숫자 4자리로 입력해 주세요."); return; }
+    say("", "‘" + v + "’ 닉네임을 확인하는 중…");
+    rankPush(v, pin, function(res){
+      if (res && res.ok){
+        profSetNick(v);
+        if (pin) profSetPin(pin);
+        renderPfNick();
+        var t = (res.mode === "claimed")
+          ? "🏆 다른 기기 기록을 합쳤어요 · 누적 " + fmtNum(res.valid_solved) + "회 · 합격증 " + fmtNum(res.pass_count) + "장"
+          : "🏆 ‘" + v + "’ 닉네임으로 랭킹에 반영했어요.";
+        if (pin) t += " 다른 기기에서는 같은 닉네임 + 이 4자리 PIN을 입력하면 이어집니다.";
+        say("ok", t);
+        rankLoad(true);
+        return;
+      }
+      if (res && res.net){
+        profSetNick(v);
+        renderPfNick();
+        say("ok", "닉네임은 이 기기에 저장했어요. 서버 반영은 잠시 후 다시 시도됩니다.");
+        return;
+      }
+      say("err", (res && res.error) ? res.error : "지금은 반영하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      if (pel && !typed){ try{ pel.focus(); }catch(e){} }
     });
   }
 
   /* 표지·결과 화면 안의 인라인 닉네임 박스 저장 (이미 채점된 기록도 함께 소급 반영) */
-  function saveNickInline(inputId){
+  function saveNickInline(inputId, pinId){
     var box = document.getElementById("nickBox");
     if (!box) return;
     var el = document.getElementById(inputId);
+    var pe = pinId ? document.getElementById(pinId) : null;
     var v = nickClean(el ? el.value : "");
-    if (!v){
-      var e0 = box.querySelector(".nberr");
-      if (e0){ e0.textContent = "닉네임을 1~12자로 입력해 주세요."; }
-      else { box.insertAdjacentHTML("beforeend", '<div class="nberr">닉네임을 1~12자로 입력해 주세요.</div>'); }
-      return;
+    var typed = pe ? pinClean(pe.value) : "";
+    var pin = typed || profPin();
+    var boxMsg = box.querySelector(".nberr");
+    function err(msg){
+      if (boxMsg){ boxMsg.textContent = msg; }
+      else {
+        box.insertAdjacentHTML("beforeend", '<div class="nberr"></div>');
+        boxMsg = box.querySelector(".nberr");
+        if (boxMsg) boxMsg.textContent = msg;
+      }
+      var fade = box.querySelector(".nbpend");
+      if (fade) fade.parentNode.removeChild(fade);
     }
-    profSetNick(v);
-    renderPfNick();
-    box.innerHTML = '<p class="nbsaved pending">‘' + esc(v) + '’ 닉네임으로 저장했어요 · 내 기록을 랭킹에 올리는 중…</p>';
-    rankSync(function(res){
+    if (!v){ err("닉네임을 1~12자로 입력해 주세요."); return; }
+    if (typed && typed.length !== 4){ err("PIN은 숫자 4자리로 입력해 주세요."); if (pe){ try{ pe.focus(); }catch(e){} } return; }
+    if (boxMsg) boxMsg.textContent = "";
+    var pend = box.querySelector(".nbpend");
+    if (!pend){ box.insertAdjacentHTML("beforeend", '<div class="nbpend"></div>'); pend = box.querySelector(".nbpend"); }
+    pend.textContent = "‘" + v + "’ 닉네임을 확인하는 중…";
+    rankPush(v, pin, function(res){
       var b = document.getElementById("nickBox");
       if (!b) return;
-      b.innerHTML = (res && res.ok)
-        ? '<p class="nbsaved">🏆 ‘' + esc(v) + '’ 닉네임으로 랭킹에 반영했어요 · 합격증은 <b>내 성적표</b>에서 볼 수 있어요.</p>'
-        : '<p class="nbsaved pending">‘' + esc(v) + '’ 닉네임은 이 기기에 저장했어요. 랭킹 반영은 잠시 후 다시 시도됩니다.</p>';
+      if (res && res.ok){
+        profSetNick(v);
+        if (pin) profSetPin(pin);
+        renderPfNick();
+        var head = (res.mode === "claimed")
+          ? "🏆 다른 기기 기록을 합쳤어요 · 누적 <b>" + fmtNum(res.valid_solved) + "회</b> · <b>합격증 " + fmtNum(res.pass_count) + "장</b>"
+          : "🏆 ‘" + esc(v) + "’ 닉네임으로 랭킹에 반영했어요";
+        b.innerHTML = '<p class="nbsaved">' + head + (pin ? ' · 이 4자리 PIN으로 다른 기기에서도 이어 풀 수 있어요' : '')
+          + ' · 합격증은 <b>내 성적표</b>에서 볼 수 있어요.</p>';
+        rankLoad(true);
+        return;
+      }
+      if (res && res.net){
+        profSetNick(v);
+        renderPfNick();
+        b.innerHTML = '<p class="nbsaved pending">‘' + esc(v) + '’ 닉네임은 이 기기에 저장했어요. 랭킹 반영은 잠시 후 다시 시도됩니다.</p>';
+        return;
+      }
+      var msg = (res && res.error) ? res.error : "지금은 반영하지 못했어요. 잠시 후 다시 시도해 주세요.";
+      var pd = b.querySelector(".nbpend");
+      if (pd) pd.parentNode.removeChild(pd);
+      err(msg);
+      if (pe && !typed){ try{ pe.focus(); }catch(e){} }
     });
   }
 
-  /* 시험 표지 위 선택 안내 (강제 아님) */
+  /* 표지 위 선택 안내 (강제 아님) */
   function nickPromptHTML(){
     if (META.random || profNick()) return "";
+    var hasPin = !!profPin();
     return '<div class="nickbox" id="nickBox">'
-      + '<p class="nbtext">🏆 닉네임을 적고 풀면 합격 시 <b>내 이름 합격증</b> 발급 &amp; <b>랭킹 자동 등록</b>!</p>'
+      + '<p class="nbtext">🏆 닉네임 + <b>4자리 PIN</b>을 정하면 합격 시 <b>내 이름 합격증</b> 발급 &amp; <b>랭킹 자동 등록</b>!</p>'
       + '<div class="nbrow"><input id="homeNick" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" aria-label="닉네임">'
+      + '<input class="pinin" id="homePin" type="tel" inputmode="numeric" maxlength="4" placeholder="' + (hasPin ? 'PIN✓' : 'PIN') + '" aria-label="4자리 PIN">'
       + '<button type="button" class="nbbtn" data-act="nickSaveHome">저장</button></div>'
-      + '<div class="nbskip">안 적어도 바로 풀 수 있어요. 결과를 본 뒤에 정해도 그때까지 기록이 그대로 반영됩니다.</div>'
+      + '<div class="nbstat" id="homeNickStat"></div>'
+      + '<div class="nbskip">개인정보 없이 닉네임 + 4자리 PIN으로만 기기를 묶어요. 폰에서도 같은 닉네임과 PIN을 넣으면 기록이 이어집니다. 안 적어도 바로 풀 수 있어요.</div>'
       + '</div>';
   }
 
@@ -3539,10 +3689,24 @@
       case "cmtDelGo": cmtDelGo(n, t.getAttribute("data-id")); break;
       case "openNick": openNickModal(); break;
       case "nickSaveModal": saveNickModal(); break;
-      case "nickSaveHome": saveNickInline("homeNick"); break;
-      case "nickSaveResult": saveNickInline("resNick"); break;
+      case "nickSaveHome": saveNickInline("homeNick", "homePin"); break;
+      case "nickSaveResult": saveNickInline("resNick", "resPin"); break;
       case "pfKwGo": pfKeywordGo(); break;
       case "pfSearchGo": pfSearchGo(); break;
+    }
+  });
+
+  /* ---------- 닉네임 입력 → 중복 안내 / PIN은 숫자만 ---------- */
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === "homeNick"){ nickStatusSoon("homeNick", "homeNickStat"); return; }
+    if (t.id === "resNick"){ nickStatusSoon("resNick", "resNickStat"); return; }
+    if (t.id === "mkNick"){ nickStatusSoon("mkNick", "mkNickStat"); return; }
+    if (t.id === "rkNick"){ nickStatusSoon("rkNick", "rkNickStat"); return; }
+    if (t.id === "homePin" || t.id === "resPin" || t.id === "mkPin" || t.id === "rkPin"){
+      var v = pinClean(t.value);
+      if (t.value !== v) t.value = v;
     }
   });
 
@@ -3659,17 +3823,20 @@
       if (hg && hg.classList.contains("open")) hggClose();
     }
     if (e.key === "Enter" && e.target && e.target.id === "rkNick"){ e.preventDefault(); saveNick(); return; }
+    if (e.key === "Enter" && e.target && e.target.id === "rkPin"){ e.preventDefault(); saveNick(); return; }
     if (e.key === "Enter" && e.target && e.target.id === "pfQ"){
       e.preventDefault();
       if (!pfTermIsRound(PF.q)) pfKeywordGo();   /* 연도·회차 같으면 목록 필터만 */
       return;
     }
-    if (e.key === "Enter" && e.target && (e.target.id === "homeNick" || e.target.id === "resNick")){
+    if (e.key === "Enter" && e.target && /^(homeNick|homePin|resNick|resPin)$/.test(e.target.id || "")){
       e.preventDefault();
-      saveNickInline(e.target.id);
+      var isHomeBox = (e.target.id || "").indexOf("home") === 0;
+      saveNickInline(isHomeBox ? "homeNick" : "resNick", isHomeBox ? "homePin" : "resPin");
       return;
     }
     if (e.key === "Enter" && e.target && e.target.id === "mkNick"){ e.preventDefault(); saveNickModal(); return; }
+    if (e.key === "Enter" && e.target && e.target.id === "mkPin"){ e.preventDefault(); saveNickModal(); return; }
     if (e.key === "Enter" && e.target && e.target.id === "kwInput"){ e.preventDefault(); startSearch(e.target.value); return; }
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (!S || S.view !== "quiz" || document.querySelector(".modal.open")) return;
