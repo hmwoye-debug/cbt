@@ -787,6 +787,7 @@
   .nkout-st b{color:var(--ink);font-weight:700}
   .nkout-btn{height:44px;font-size:14px;color:var(--ink-2);border:1px solid var(--line-2);background:var(--card)}
   .nkout-note{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin-top:9px}
+  .nkout-warn{font-size:11.5px;font-weight:600;color:var(--seal);line-height:1.55;text-align:left;background:rgba(176,52,42,.07);border:1px solid rgba(176,52,42,.3);border-radius:9px;padding:8px 10px;margin-bottom:10px}
   .nkout-confirm{font-size:13px;color:var(--ink);line-height:1.55}
   .nkout-confirm span{font-size:11.5px;color:var(--ink-3)}
   .nkout-row{display:flex;gap:8px;justify-content:center;margin-top:11px}
@@ -2727,11 +2728,7 @@
       + '<div class="mbtns"><button class="btn primary wide" data-act="nickSaveModal">' + (cur ? "변경 저장" : "저장") + '</button>'
       + '<button class="btn quiet wide" data-act="closeModal">닫기</button></div>'
       + '<div class="nkmsg" id="mkNickMsg"></div>'
-      + (cur ? '<div class="nkout" id="nkOutBox">'
-          + '<div class="nkout-st">지금 이 기기는 <b>' + esc(cur) + '</b> 닉네임에 연결되어 있어요.</div>'
-          + '<button class="btn wide nkout-btn" data-act="nickLogoutAsk">🔓 로그아웃 · 이 기기 연결 해제</button>'
-          + '<div class="nkout-note">로그아웃은 이 기기의 연결만 끊는 것이에요. 서버 랭킹·합격증 기록은 지워지지 않고, 같은 닉네임 + PIN을 넣으면 그대로 이어집니다.</div>'
-        + '</div>' : '')
+      + (cur ? '<div class="nkout" id="nkOutBox">' + nickOutHTML(cur) + '</div>' : '')
       , "lg");
     setTimeout(function(){
       var el = document.getElementById("mkNick");
@@ -2742,17 +2739,25 @@
   /* 로그아웃(이 기기 연결 해제): 닉네임·PIN·댓글 닉네임만 지우고 성적·풀이 기록은 이 기기에 남긴다.
      기기 식별 토큰(hgg:token)은 일부러 남긴다 — 지우면 서버가 같은 사람을 새 기기로 보고
      랭킹에 중복 행을 만들 수 있기 때문(같은 닉네임 + PIN으로 다시 들어오면 기존 기록 그대로 이어짐). */
+  /* 로그아웃 영역 HTML — PIN이 없으면 “로그아웃 전에 PIN부터” 경고를 같이 보여 준다 */
+  function nickOutHTML(cur){
+    var hasPin = !!profPin();
+    return '<div class="nkout-st">지금 이 기기는 <b>' + esc(cur) + '</b> 닉네임에 연결되어 있어요.</div>'
+      + (hasPin ? '' : '<div class="nkout-warn">⚠️ 아직 4자리 PIN이 없어요. 이 상태로 로그아웃하면 같은 닉네임으로 다시 들어올 수 없으니, 먼저 위 칸에 4자리 PIN을 넣어 저장해 두세요.</div>')
+      + '<button class="btn wide nkout-btn" data-act="nickLogoutAsk">🔓 로그아웃 · 이 기기 연결 해제</button>'
+      + '<div class="nkout-note">로그아웃은 이 기기의 연결만 끊는 것이에요. 서버 랭킹·합격증 기록은 지워지지 않고, 같은 닉네임 + PIN을 넣으면 그대로 이어집니다.'
+      + (hasPin ? ' 다시 들어올 때 쓸 PIN을 꼭 기억해 두세요.' : '') + '</div>';
+  }
+
   function nickLogoutAsk(show){
     var box = document.getElementById("nkOutBox");
     if (!box) return;
     if (show === false){
-      box.innerHTML = '<div class="nkout-st">지금 이 기기는 <b>' + esc(profNick()) + '</b> 닉네임에 연결되어 있어요.</div>'
-        + '<button class="btn wide nkout-btn" data-act="nickLogoutAsk">🔓 로그아웃 · 이 기기 연결 해제</button>'
-        + '<div class="nkout-note">로그아웃은 이 기기의 연결만 끊는 것이에요. 서버 랭킹·합격증 기록은 지워지지 않고, 같은 닉네임 + PIN을 넣으면 그대로 이어집니다.</div>';
+      box.innerHTML = nickOutHTML(profNick());
       return;
     }
     box.innerHTML = '<div class="nkout-confirm">정말 이 기기에서 로그아웃할까요?<br>'
-      + '<span>서버 랭킹·합격증은 그대로 남습니다. 다시 들어오려면 같은 닉네임 + PIN을 넣으면 돼요.</span></div>'
+      + '<span>서버 랭킹·합격증은 그대로 남습니다. 다시 들어올 때는 같은 닉네임 + 그때 정한 4자리 PIN을 넣으면 돼요.</span></div>'
       + '<div class="nkout-row"><button class="btn quiet sm" data-act="nickLogoutCancel">취소</button>'
       + '<button class="btn primary sm" data-act="nickLogoutDo">로그아웃</button></div>';
   }
