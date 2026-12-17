@@ -1193,7 +1193,7 @@
   function sshort(s){ return (SUBJX[s] && SUBJX[s].s) || (SUBJ[s] && SUBJ[s].s) || ""; }
   function subjectIds(){ var a = []; for (var s = 1; s <= NSUBJ; s++) a.push(s); return a; }
   function imgBase(q){ return (q && q._ib) || IMGBASE; }
-  function srcLabel(q){ var pre = META.selfMade ? "자체 출제 " : "기출 "; return (q && q._src) ? (pre + fmtDate(q._src)) : (pre + (META.dateShort || "")); }
+  function srcLabel(q){ var pre = META.selfMade ? "자체 출제" : "기출 "; if (META.selfMade) return pre; return (q && q._src) ? (pre + fmtDate(q._src)) : (pre + (META.dateShort || "")); }
   var app = document.getElementById("app");
   var modal = document.getElementById("modal");
   var mcard = document.getElementById("mcard");
@@ -1289,13 +1289,14 @@
   }
 
   function masthead(){
-    var kick = META.kick || ("만점각 · " + esc(META.dateNice || "") + (META.selfMade ? " 자체 출제 모의고사" : " 필기 기출"));
+    var nm = META.name || META.headTitle || "산업안전산업기사";
+    var kick = META.kick || (META.selfMade ? ("만점각 · 자체 실전 모의고사") : ("만점각 · " + esc(META.dateNice || "") + " 필기 기출"));
     return '<div class="mast">'
       + '<div class="mast-top">' + brandHome()
       + '<a class="backlink" href="./">↩ 전체 회차 목록</a>'
       + '</div>'
       + '<div class="kick">' + kick + '</div>'
-      + '<h1>' + esc(META.headTitle || "산업안전산업기사") + '</h1>'
+      + '<h1>' + esc(nm) + '</h1>'
       + '<div class="sub">' + NSUBJ + '과목 ' + NQ + '문항 · ' + Math.round(TOTAL/60) + '분 · ' + esc(META.modeLabel || "실전 모의고사")
       + (META.restored ? ' · <b>복원중</b>' : '') + '</div>'
       + '</div>';
@@ -1366,9 +1367,9 @@
     if (META.random) h += '<button class="btn quiet wide" data-tool="random" data-subj="' + esc(META.subj || "") + '">🎲 다른 문제로 다시 뽑기</button>';
     h += '</div>';
 
-    h += '<div class="credit">만점각 🎯 · ' + esc(META.headTitle || "산업안전산업기사")
-       + (META.selfMade ? ' 자체 출제 모의고사·해설 (' : ' 기출문제·해설 (')
-       + esc(META.random ? (META.selfMade ? "전 회차 자체 출제 문항 무작위 출제" : "전 회차 기출 무작위 출제") : (META.selfMade ? (META.dateShort || "") + " 공개" : (META.dateShort || "") + " 시행")) + ')<br>'
+    h += '<div class="credit">만점각 🎯 · ' + (META.selfMade
+       ? esc(META.name || META.headTitle || "") + ' · 자체 출제·3단 해설<br>'
+       : esc(META.headTitle || "산업안전산업기사") + ' 기출문제·해설 (' + esc(META.random ? "전 회차 기출 무작위 출제" : (META.dateShort || "") + " 시행") + ')<br>')
        + (META.selfMade
            ? '공기업 NCS는 기출문제가 공개되지 않아 만점각이 직무기초 중심으로 직접 출제했습니다. 모든 문항은 정답 포인트·핵심 개념·오답 함정 3단 해설로 정리했어요.'
            : '모든 문항은 정답 포인트·핵심 개념·오답 함정 3단 해설로 정리되어 있어요. 법령이 바뀐 문항은 각 문제의 ‘개정 안내’를 함께 보세요.')
@@ -1468,7 +1469,7 @@
     var correct = (typeof r.correct === "number") ? r.correct : r.total;
     var sc = (typeof r.score === "number") ? r.score : r.total;
     var perQ = NSUBJ ? NQ / NSUBJ : 20;
-    var h = '<header class="rhead">' + brandHome() + '<div class="kick">' + (META.resultKick || (esc(META.dateNice || "") + ' 필기 · 채점 결과')) + '</div><h1>성적표</h1></header>';
+    var h = '<header class="rhead">' + brandHome() + '<div class="kick">' + (META.resultKick || (META.selfMade ? esc(META.name || META.headTitle || "") + ' · 채점 결과' : (esc(META.dateNice || "") + ' 필기 · 채점 결과'))) + '</div><h1>성적표</h1></header>';
     h += '<div class="wrap" style="padding-top:0">';
     h += '<div class="stampwrap"><div class="stamp' + (r.pass ? " pass" : "") + '"><i></i>' + (r.pass ? "\ud569\uaca9" : "\ubd88\ud569\uaca9") + '</div></div>';
     h += '<div class="scoreline"><b class="num">' + sc + '</b><span>점</span></div>';
@@ -1575,7 +1576,7 @@
       var ok = mine === q.a;
       h += '<article class="rcard" id="r' + q.n + '">'
         + '<div class="rtop"><span class="rno">' + q.n + '</span>'
-        + '<span class="rtag">' + q.s + '과목 · ' + esc(sshort(q.s)) + (q._src ? ' · ' + esc(fmtDate(q._src)) : '') + '</span>'
+        + '<span class="rtag">' + q.s + '과목 · ' + esc(sshort(q.s)) + (META.selfMade ? '' : (q._src ? ' · ' + esc(fmtDate(q._src)) : '')) + '</span>'
         + '<span class="verdict ' + (ok ? "o" : "x") + '">' + (ok ? "\uc815\ub2f5" : (mine ? "\uc624\ub2f5" : "\ubbf8\uc751\uc2dc")) + '</span>'
         + '<button class="rstar' + (S.star[q.n] ? " on" : "") + '" data-act="star" data-n="' + q.n + '">' + (S.star[q.n] ? "\u2605" : "\u2606") + '</button></div>'
         + '<h2 class="stem">' + esc(q.q) + '</h2>';
@@ -4032,7 +4033,7 @@
     META.dateNice = isDate ? (META.date.slice(0,4) + ". " + META.date.slice(4,6) + ". " + META.date.slice(6,8) + "." + (META.round ? " " + META.round : "")) : (META.dateNice || "랜덤 모의고사");
     S = freshState();
     loadState();
-    document.title = "만점각 · " + (META.headTitle || "산업안전산업기사") + " " + (META.dateNice || "") + (META.random ? "" : (META.selfMade ? " 자체 출제 모의고사" : " 기출"));
+    document.title = "만점각 · " + (META.selfMade ? (META.name || META.headTitle || "") : ((META.headTitle || "산업안전산업기사") + " " + (META.dateNice || "") + (META.random ? "" : " 기출")));
     render();
   };
 
@@ -4121,6 +4122,16 @@
 
   function renderYears(){
     var el = document.getElementById("pfYears");
+    /* 자체 출제 종목(공기업 NCS)은 연도 필터가 맞지 않으므로 바를 숨깁니다 */
+    var sj = PF.exam ? subjOfExamName(PF.exam) : null;
+    var cfgSel = (sj === null || sj === undefined) ? null : randomCfg(sj);
+    if (cfgSel && cfgSel.selfMade){
+      PF.range = "all";
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    el.hidden = false;
     el.innerHTML = RANGES.map(function(r){
       return '<button class="pf-y' + (PF.range === r.k ? " on" : "") + '" data-pf-range="' + r.k + '">' + r.label + '</button>';
     }).join("");
@@ -4255,8 +4266,10 @@
         + (e.restored ? '<span class="pf-chip res">복원중</span>' : '')
         + (e.selfMade ? '<span class="pf-chip">자체 출제</span>' : '')
         + (profPass(e.date) ? '<span class="pf-chip pass">🏅 합격</span>' : '');
-      var inner = '<div class="pf-card-h"><span class="pf-date">' + fmtDate(e.date) + '</span>'
-        + '<span class="pf-round">' + esc(e.round || "") + '</span></div>'
+      var inner = (e.name
+          ? '<div class="pf-card-h"><span class="pf-date">' + esc(e.name) + '</span></div>'
+          : '<div class="pf-card-h"><span class="pf-date">' + fmtDate(e.date) + '</span>'
+            + '<span class="pf-round">' + esc(e.round || "") + '</span></div>')
         + '<div class="pf-card-m">' + badges + '</div>'
         + '<div class="pf-card-b">'
         + (avail ? '<span class="pf-go">실전 풀기</span><span class="pf-arrow">→</span>'
@@ -4347,6 +4360,7 @@
     var nm = t.getAttribute("data-pf-exam") || "";
     PF.exam = (PF.exam === nm) ? "" : nm;
     renderExamChips();
+    renderYears();          /* 자체 출제 종목이면 연도 필터 바를 숨긴다 */
     renderGrid();
   });
 
