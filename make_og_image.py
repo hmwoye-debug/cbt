@@ -64,25 +64,30 @@ bold_text(d, (238, 96), "만점각", f(SERIF, 82), EMERALD, weight=2)
 
 # 메인 카피
 bold_text(d, (110, 218), "무료 자격증 기출 실전 모의고사", f(SANS, 52), INK, weight=1)
-d.text((112, 300), "회원가입·결제 없이 바로 푸는 산업안전산업기사 필기 CBT",
+d.text((112, 300), "회원가입·결제 없이 바로 푸는 자격증 필기 CBT",
        font=f(SANS, 27), fill=(74, 90, 81))
 
 # 구분선
 d.line([(110, 362), (1090, 362)], fill=(214, 205, 182), width=2)
 
-# 특징 칩
-chips = ["150분 타이머", "OMR 답안지", "과락 자동 판정", "해설 복습"]
+# 특징 칩 (폭이 넘치면 글자 크기를 줄여 한 줄에 맞춘다)
+chips = ["실전 타이머", "OMR 답안지", "과락 자동 판정", "3단 해설·오답노트"]
+CHIP_MAX = 1090 - 110
+for size, pad, gap in ((26, 40, 14), (24, 34, 12), (22, 30, 10)):
+    font = f(SANS, size)
+    need = sum(d.textlength(c, font=font) + pad for c in chips) + gap * (len(chips) - 1)
+    if need <= CHIP_MAX:
+        break
 x = 110
 for chip in chips:
-    font = f(SANS, 26)
     tw = d.textlength(chip, font=font)
-    box = (x, 386, x + tw + 40, 442)
+    box = (x, 386, x + tw + pad, 442)
     d.rounded_rectangle(box, radius=28, fill=(233, 242, 236), outline=(196, 216, 203), width=2)
-    d.text((x + 20, 400), chip, font=font, fill=EMERALD)
-    x = box[2] + 14
+    d.text((x + pad / 2, 400 + (26 - size) / 2), chip, font=font, fill=EMERALD)
+    x = box[2] + gap
 
 # 하단 정보
-d.text((110, 476), "2002~2020년 45회차 · 100문항 · 과목 40점 미만 과락",
+d.text((110, 476), "산안산기·컴활 1급 2종목 113회차 · 8,980문항 무료",
        font=f(SANS, 24), fill=(108, 122, 113))
 d.text((1090, 476), "hmwoye-debug.github.io/cbt", font=f(SANS, 24),
        fill=(122, 138, 128), anchor="ra")
