@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 합격각 🎯 대표 공유 이미지(og-image.png, 1200x630) 생성
+# 만점각 🎯 대표 공유 이미지(og-image.png, 1200x630) 생성
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
@@ -60,7 +60,7 @@ img.paste(logo, (120, 110), logo)
 d = ImageDraw.Draw(img)
 
 # 브랜드명
-bold_text(d, (238, 96), "합격각", f(SERIF, 82), EMERALD, weight=2)
+bold_text(d, (238, 96), "만점각", f(SERIF, 82), EMERALD, weight=2)
 
 # 메인 카피
 bold_text(d, (110, 218), "무료 자격증 기출 실전 모의고사", f(SANS, 52), INK, weight=1)

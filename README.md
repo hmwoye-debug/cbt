@@ -1,4 +1,4 @@
-합격각 🎯 · 산업안전산업기사 필기 기출 실전 모의고사
+만점각 🎯 · 산업안전산업기사 필기 기출 실전 모의고사
 
 - 포털: https://hmwoye-debug.github.io/cbt/
 - 회차 바로 열기: https://hmwoye-debug.github.io/cbt/?exam=YYYYMMDD (예: ?exam=20200822)
