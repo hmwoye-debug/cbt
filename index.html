@@ -1279,7 +1279,7 @@
   }
 
   function masthead(){
-    var kick = META.kick || ("만점각 · " + esc(META.dateNice || "") + " 필기 기출");
+    var kick = META.kick || ("만점각 · " + esc(META.dateNice || "") + (META.selfMade ? " 자체 출제 모의고사" : " 필기 기출"));
     return '<div class="mast">'
       + '<div class="mast-top">' + brandHome()
       + '<a class="backlink" href="./">↩ 전체 회차 목록</a>'
