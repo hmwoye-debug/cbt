@@ -1121,7 +1121,12 @@
       passScore: 60,
       minExams: 1,
       selfMade: true,
-      mix: "PSAT형(자료해석·추리) 50% + 모듈형(직무 상황·지식) 50%"
+      mix: "PSAT형(자료해석·추리) 50% + 모듈형(직무 상황·지식) 50%",
+      modes: [
+        { key: "std", rk: "실전 모의고사", subjects: SUBJ_SM, perSubj: 10, totalSec: 60 * 60,
+          note: "5과목 × 10문항 · 과목당 40점(4문항) 과락 · 평균 60점 합격",
+          dateNice: "실전 랜덤 50문항", resultKick: "서울교통공사 NCS · 자체 출제 랜덤 50문항 채점 결과", modeLabel: "실전 모의고사" }
+      ]
     },
     kw: {                       /* 한국수자원공사 NCS : 5과목 50문항 60분 · 자체 출제 */
       label: "한국수자원공사 NCS",
@@ -1133,7 +1138,12 @@
       passScore: 60,
       minExams: 1,
       selfMade: true,
-      mix: "PSAT형(자료해석·추리) 50% + 모듈형(직무 상황·지식) 50%"
+      mix: "PSAT형(자료해석·추리) 50% + 모듈형(직무 상황·지식) 50%",
+      modes: [
+        { key: "std", rk: "실전 모의고사", subjects: SUBJ_KW, perSubj: 10, totalSec: 60 * 60,
+          note: "5과목 × 10문항 · 과목당 40점(4문항) 과락 · 평균 60점 합격",
+          dateNice: "실전 랜덤 50문항", resultKick: "한국수자원공사 NCS · 자체 출제 랜덤 50문항 채점 결과", modeLabel: "실전 모의고사" }
+      ]
     }
   };
   var SUBJ_LABEL = {}, SUBJ_SHORT = {};   /* RANDOM_CFG 에서 파생 */
@@ -1298,7 +1308,7 @@
 
     h += '<div class="homehead"><div class="h">' + (META.random ? "🎲 랜덤 모의고사" : "실전 모의고사") + '</div></div>';
     if (META.random){
-      h += '<div class="hint1" style="margin-bottom:11px"><span>🎲</span><span>전 회차 기출에서 무작위로 뽑은 <b>' + NQ + '문항</b>이에요. 새로 뽑으면 문제가 바뀌고, 결과는 성적표·합격증·랭킹에 반영되지 않아요.</span></div>';
+      h += '<div class="hint1" style="margin-bottom:11px"><span>🎲</span><span>' + (META.selfMade ? "자체 출제 문항에서" : "전 회차 기출에서") + ' 무작위로 뽑은 <b>' + NQ + '문항</b>이에요. 새로 뽑으면 문제가 바뀌고, 결과는 성적표·합격증·랭킹에 반영되지 않아요.</span></div>';
     }
     h += '<div class="card">'
        + '<div class="specs">'
@@ -1700,7 +1710,7 @@
     var cut = (cfg.passCut != null) ? cfg.passCut : Math.round(per * 0.4);
     var passScore = cfg.passScore || 60;
     var h = '<div class="k">현행 기준</div>'
-      + '<p>' + esc(cfg.label) + ' 필기는 <b>' + nsubj + '과목 ' + nq + '문항 · ' + mins + '분</b>이에요. 과목마다 ' + per + '문항입니다.</p>'
+      + '<p>' + esc(cfg.label) + (cfg.selfMade ? ' 직무능력검사는 <b>' : ' 필기는 <b>') + nsubj + '과목 ' + nq + '문항 · ' + mins + '분</b>이에요. 과목마다 ' + per + '문항입니다.</p>'
       + '<ul>';
     for (var s = 1; s <= nsubj; s++){
       var a = subs[s] || {};
@@ -3172,7 +3182,7 @@
     var perKeys = Object.keys(pers);
     var perTxt = (perKeys.length === 1) ? ("과목별 " + perKeys[0] + "문항씩 ") : "과목별로 ";
     var h = '<div style="font-size:13px;line-height:1.7;color:var(--ink-2);margin-bottom:12px">'
-      + esc(cfg.label) + ' <b>' + list.length + '개 회차</b> 기출에서 ' + perTxt + '무작위로 뽑아 새 모의고사를 만듭니다. 뽑을 때마다 문제가 달라져요.</div>';
+      + esc(cfg.label) + ' <b>' + list.length + '개 회차</b> ' + (cfg.selfMade ? '자체 출제 문항에서 ' : '기출에서 ') + perTxt + '무작위로 뽑아 새 모의고사를 만듭니다. 뽑을 때마다 문제가 달라져요.</div>';
     modes.forEach(function(m){
       var subs = m.subjects || cfg.subjects || [];
       var per = m.perSubj || cfg.perSubj || 20;
