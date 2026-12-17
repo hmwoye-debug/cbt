@@ -87,7 +87,7 @@ for chip in chips:
     x = box[2] + gap
 
 # 하단 정보
-d.text((110, 476), "7종목 120회차 · 9,340문항 무료",
+d.text((110, 476), "7종목 121회차 · 9,370문항 무료",
        font=f(SANS, 24), fill=(108, 122, 113))
 d.text((1090, 476), "manjeomgak.com", font=f(SANS, 24),
        fill=(122, 138, 128), anchor="ra")
