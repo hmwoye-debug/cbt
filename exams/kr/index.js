@@ -1,0 +1,1 @@
+window.EXAMS_KR=[{"date":"20261217","label":"제1회 자체 실전 모의고사","round":"","name":"코레일 NCS 제1회 자체 실전 모의고사","title":"코레일 NCS 제1회 자체 실전 모의고사 (만점각 자체 출제·3단 해설)","count":50,"explain":true,"restored":false,"available":true,"subj":"kr","selfMade":true}];

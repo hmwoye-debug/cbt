@@ -63,8 +63,8 @@ d = ImageDraw.Draw(img)
 bold_text(d, (238, 96), "만점각", f(SERIF, 82), EMERALD, weight=2)
 
 # 메인 카피
-bold_text(d, (110, 218), "무료 자격증 기출 실전 모의고사", f(SANS, 52), INK, weight=1)
-d.text((112, 300), "회원가입·결제 없이 바로 푸는 자격증 필기 CBT",
+bold_text(d, (110, 218), "무료 자격증 기출 · NCS 실전 모의고사", f(SANS, 50), INK, weight=1)
+d.text((112, 300), "산안산기·컴활 1급 기출 + 공기업 NCS 4곳 · 가입 없이 바로 풀기",
        font=f(SANS, 27), fill=(74, 90, 81))
 
 # 구분선
@@ -87,7 +87,7 @@ for chip in chips:
     x = box[2] + gap
 
 # 하단 정보
-d.text((110, 476), "산안산기·컴활 1급 2종목 113회차 · 8,980문항 무료",
+d.text((110, 476), "6종목 117회차 · 9,180문항 무료",
        font=f(SANS, 24), fill=(108, 122, 113))
 d.text((1090, 476), "manjeomgak.com", font=f(SANS, 24),
        fill=(122, 138, 128), anchor="ra")
