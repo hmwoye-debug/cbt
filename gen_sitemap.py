@@ -22,9 +22,9 @@ def load_exams(path=INDEX_JS):
 
 
 def load_other_subjects():
-    """다른 종목(컴활 1급 등) 회차 목록. 없으면 빈 목록."""
+    """다른 종목(컴활 1급·공기업 NCS 등) 회차 목록. 없으면 빈 목록."""
     out = []
-    for subj in ("c1",):
+    for subj in ("c1", "sm", "kw"):
         p = os.path.join(HERE, "exams", subj, "index.js")
         if not os.path.exists(p):
             continue

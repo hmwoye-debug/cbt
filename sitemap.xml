@@ -337,6 +337,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20261217&amp;subject=sm</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20261217&amp;subject=kw</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20200704&amp;subject=c1</loc>
     <lastmod>2020-07-04</lastmod>
     <changefreq>monthly</changefreq>

@@ -1,0 +1,1 @@
+window.EXAMS_KW=[{"date":"20261217","label":"2026년 12월 17일","round":"1회차 자체 출제","title":"한국수자원공사(K-water) NCS 직무능력검사 실전 모의고사 1회차 (만점각 자체 출제·3단 해설)","count":50,"explain":true,"restored":false,"available":true,"subj":"kw","selfMade":true}];
