@@ -392,15 +392,16 @@
   .portal.home .pf-brand{display:none}
   .portal.home .pf-top{background:transparent;border-bottom:0}
   .portal.home .pf-top-in{justify-content:flex-end;padding-top:14px}
-  /* 첫 화면에서는 상단 바·푸터를 흐름에서 빼고, 남은 화면 정중앙에 로고+검색창을 둡니다 */
+  /* 첫 화면: 상단 바·푸터는 모두 흐름 안에 두고, 그 사이 남은 공간의 정중앙에 로고+검색창을 둡니다.
+     (예전에는 상단·푸터를 position:absolute 로 띄웠는데, 아이폰처럼 화면이 낮은 기기에서
+      푸터가 본문·종목 칩 위로 겹쳐 그려지는 문제가 있어 흐름 배치로 바꿨습니다 — 절대 겹치지 않습니다) */
   .portal.home{position:relative}
-  .portal.home .pf-top{position:absolute;top:0;left:0;right:0;z-index:30}
-  .portal.home .pf-foot{position:absolute;bottom:0;left:0;right:0;margin-top:0}
-  .portal.home .pf-main{padding:clamp(8px,8vh,76px) 16px}
+  .portal.home .pf-top{position:static;z-index:30}
+  .portal.home .pf-foot{position:static;margin-top:0;flex:0 0 auto}
+  .portal.home .pf-main{padding:clamp(8px,3vh,40px) 16px clamp(6px,2vh,24px)}
+  /* 화면이 아주 낮을 때는 가운데 정렬 대신 위에서부터 차곡차곡 쌓아 스크롤로 읽습니다 */
   @media (max-height:640px){
-    .portal.home .pf-top{position:static}
-    .portal.home .pf-foot{position:static;margin-top:auto}
-    .portal.home .pf-main{flex:1 1 auto;justify-content:flex-start;padding:10px 16px 26px}
+    .portal.home .pf-main{justify-content:flex-start;padding:10px 16px 18px}
   }
   .pf-head{background:linear-gradient(180deg,var(--card),var(--paper-2));border-bottom:3px double var(--ink);padding:26px 18px 18px}
   .pf-head .inner{max-width:960px;margin:0 auto}
@@ -781,6 +782,15 @@
   .nickbox .nbstat.ok{color:var(--pass)}
   .nickbox .nbstat.warn{color:var(--seal)}
   .nickbox .nbpend{font-size:11.5px;font-weight:700;margin-top:7px;color:var(--ink-2)}
+  .nkout{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);text-align:center}
+  .nkout-st{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin-bottom:9px}
+  .nkout-st b{color:var(--ink);font-weight:700}
+  .nkout-btn{height:44px;font-size:14px;color:var(--ink-2);border:1px solid var(--line-2);background:var(--card)}
+  .nkout-note{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin-top:9px}
+  .nkout-confirm{font-size:13px;color:var(--ink);line-height:1.55}
+  .nkout-confirm span{font-size:11.5px;color:var(--ink-3)}
+  .nkout-row{display:flex;gap:8px;justify-content:center;margin-top:11px}
+  .nkout-row .btn{flex:1 1 0;min-width:0}
   .nkinrow{display:flex;gap:8px;align-items:flex-start}
   .nkinrow .nkin{flex:1 1 auto;min-width:0}
   .nkinrow .nkin.pin{flex:0 0 108px;text-align:center;letter-spacing:.2em;font-weight:800}
@@ -2716,11 +2726,56 @@
       + '<div class="nbstat" id="mkNickStat"></div>'
       + '<div class="mbtns"><button class="btn primary wide" data-act="nickSaveModal">' + (cur ? "변경 저장" : "저장") + '</button>'
       + '<button class="btn quiet wide" data-act="closeModal">닫기</button></div>'
-      + '<div class="nkmsg" id="mkNickMsg"></div>');
+      + '<div class="nkmsg" id="mkNickMsg"></div>'
+      + (cur ? '<div class="nkout" id="nkOutBox">'
+          + '<div class="nkout-st">지금 이 기기는 <b>' + esc(cur) + '</b> 닉네임에 연결되어 있어요.</div>'
+          + '<button class="btn wide nkout-btn" data-act="nickLogoutAsk">🔓 로그아웃 · 이 기기 연결 해제</button>'
+          + '<div class="nkout-note">로그아웃은 이 기기의 연결만 끊는 것이에요. 서버 랭킹·합격증 기록은 지워지지 않고, 같은 닉네임 + PIN을 넣으면 그대로 이어집니다.</div>'
+        + '</div>' : '')
+      , "lg");
     setTimeout(function(){
       var el = document.getElementById("mkNick");
       if (el){ try{ el.focus(); el.select(); }catch(e){} }
     }, 60);
+  }
+
+  /* 로그아웃(이 기기 연결 해제): 닉네임·PIN·댓글 닉네임만 지우고 성적·풀이 기록은 이 기기에 남긴다.
+     기기 식별 토큰(hgg:token)은 일부러 남긴다 — 지우면 서버가 같은 사람을 새 기기로 보고
+     랭킹에 중복 행을 만들 수 있기 때문(같은 닉네임 + PIN으로 다시 들어오면 기존 기록 그대로 이어짐). */
+  function nickLogoutAsk(show){
+    var box = document.getElementById("nkOutBox");
+    if (!box) return;
+    if (show === false){
+      box.innerHTML = '<div class="nkout-st">지금 이 기기는 <b>' + esc(profNick()) + '</b> 닉네임에 연결되어 있어요.</div>'
+        + '<button class="btn wide nkout-btn" data-act="nickLogoutAsk">🔓 로그아웃 · 이 기기 연결 해제</button>'
+        + '<div class="nkout-note">로그아웃은 이 기기의 연결만 끊는 것이에요. 서버 랭킹·합격증 기록은 지워지지 않고, 같은 닉네임 + PIN을 넣으면 그대로 이어집니다.</div>';
+      return;
+    }
+    box.innerHTML = '<div class="nkout-confirm">정말 이 기기에서 로그아웃할까요?<br>'
+      + '<span>서버 랭킹·합격증은 그대로 남습니다. 다시 들어오려면 같은 닉네임 + PIN을 넣으면 돼요.</span></div>'
+      + '<div class="nkout-row"><button class="btn quiet sm" data-act="nickLogoutCancel">취소</button>'
+      + '<button class="btn primary sm" data-act="nickLogoutDo">로그아웃</button></div>';
+  }
+  function nickLogoutCancel(){ nickLogoutAsk(false); }
+
+  function nickLogoutDo(){
+    var old = profNick();
+    if (!old){ nickLogoutAsk(false); return; }
+    var p = profLoad();
+    delete p.nick;
+    delete p.pin;
+    profSave(p);                       /* 풀이 기록(attempts)은 이 기기에 그대로 남긴다 */
+    try{ localStorage.removeItem("cmt:nick"); }catch(e){}
+    try{ localStorage.removeItem(RKC); }catch(e){}  /* 내 순위·isMe 표시가 남지 않게 랭킹 캐시도 비운다 */
+    renderPfNick();
+    /* 모달은 그 자리에서 ‘로그아웃 된 상태’로 바꿔 다시 그린다 (입력창 자동 포커스·키보드가 올라오지 않게) */
+    var el = document.getElementById("mkNick"); if (el) el.value = "";
+    var pe = document.getElementById("mkPin"); if (pe){ pe.value = ""; pe.placeholder = "4자리 PIN"; }
+    var sb = document.querySelector('.mcard [data-act="nickSaveModal"]'); if (sb) sb.textContent = "저장";
+    var st = document.getElementById("mkNickStat"); if (st) st.textContent = "";
+    var box = document.getElementById("nkOutBox"); if (box && box.parentNode) box.parentNode.removeChild(box);
+    var m = document.getElementById("mkNickMsg");
+    if (m){ m.className = "nkmsg ok"; m.textContent = "이 기기에서 로그아웃했어요. 서버 기록은 그대로 있고, 같은 닉네임 + PIN으로 다시 들어올 수 있어요."; }
   }
 
   function saveNickModal(){
@@ -3694,6 +3749,9 @@
       case "cmtDelGo": cmtDelGo(n, t.getAttribute("data-id")); break;
       case "openNick": openNickModal(); break;
       case "nickSaveModal": saveNickModal(); break;
+      case "nickLogoutAsk": nickLogoutAsk(true); break;
+      case "nickLogoutCancel": nickLogoutCancel(); break;
+      case "nickLogoutDo": nickLogoutDo(); break;
       case "nickSaveHome": saveNickInline("homeNick", "homePin"); break;
       case "nickSaveResult": saveNickInline("resNick", "resPin"); break;
       case "pfKwGo": pfKeywordGo(); break;
