@@ -4402,7 +4402,9 @@
       meta();
       var box = document.getElementById("pfSrQ");
       if (box && !PSR.hits.length){
-        box.innerHTML = '<div class="pf-sr-empty">‘' + esc(term) + '’이(가) 들어간 문항을 찾지 못했어요.<br>다른 키워드로 시도해 보세요. (예: 가설통로, 컨베이어, 스크류)</div>';
+        box.innerHTML = PSR.exams.length
+          ? '<div class="pf-sr-empty">문제 본문에는 ‘' + esc(term) + '’이(가) 들어간 문항이 없어요.<br>위의 <b>기출 · 실전 모의고사</b>에서 바로 풀어 보세요.</div>'
+          : '<div class="pf-sr-empty">‘' + esc(term) + '’이(가) 들어간 문항을 찾지 못했어요.<br>다른 키워드로 시도해 보세요. (예: 가설통로, 컨베이어, 스크류)</div>';
       }
       psrSyncQMore();
     }
