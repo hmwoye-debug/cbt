@@ -23,7 +23,7 @@ def _site_stats():
         src = open(path, encoding="utf-8").read()
         return json.loads(src[src.index("["):src.rindex("]") + 1])
 
-    codes = ["", "c1", "c2", "sm", "kw", "kr", "kp", "nh", "ex"]
+    codes = ["", "c1", "c2", "sm", "kw", "kr", "kp", "nh", "ex", "np"]
     nsubj = rounds = qs = 0
     for code in codes:
         path = os.path.join(base, "exams", code, "index.js") if code else os.path.join(base, "exams", "index.js")
@@ -90,7 +90,7 @@ bold_text(d, (238, 96), "만점각", f(SERIF, 82), EMERALD, weight=2)
 
 # 메인 카피
 bold_text(d, (110, 218), "무료 자격증 기출 · NCS 실전 모의고사", f(SANS, 50), INK, weight=1)
-d.text((112, 300), "산안산기·컴활 1·2급 기출 + 공기업 NCS 6곳 · 가입 없이 바로 풀기",
+d.text((112, 300), "산안산기·컴활 1·2급 기출 + 공기업 NCS 7곳 · 가입 없이 바로 풀기",
        font=f(SANS, 27), fill=(74, 90, 81))
 
 # 구분선
