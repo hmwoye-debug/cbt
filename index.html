@@ -163,6 +163,7 @@
   .lvpill.lv1{color:var(--pass);border-color:rgba(27,106,74,.4);background:rgba(27,106,74,.07)}
   .lvpill.lv2{color:#8a6b1f;border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.35)}
   .lvpill.lv3{color:var(--seal);border-color:rgba(176,52,42,.5);background:rgba(176,52,42,.09)}
+  .lvpill.legacy{color:#8a6b1f;border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.35)}
   .mast h1{font-family:Hahmlet,"Pretendard",serif;font-weight:700;font-size:27px;line-height:1.25;margin:5px 0 3px;letter-spacing:-.01em}
   .mast .sub{font-size:12.5px;color:var(--ink-2)}
   .mast .sub b{color:var(--ink);font-weight:600}
@@ -1662,7 +1663,7 @@
       + '<div class="mast-top">' + brandHome()
       + '<a class="backlink" href="./">↩ 전체 회차 목록</a>'
       + '</div>'
-      + '<div class="kick">' + kick + (META.level ? ' <span class="lvpill ' + levelCls(META.level) + '">' + esc(META.level) + '</span>' : '') + '</div>'
+      + '<div class="kick">' + kick + (META.level ? ' <span class="lvpill ' + (META.legacy ? 'legacy' : levelCls(META.level)) + '">' + esc(META.level) + '</span>' : '') + '</div>'
       + '<h1>' + esc(nm) + '</h1>'
       + '<div class="sub">' + NSUBJ + '과목 ' + NQ + '문항 · ' + Math.round(TOTAL/60) + '분 · ' + esc(META.modeLabel || "실전 모의고사")
       + (META.restored ? ' · <b>복원중</b>' : '') + '</div>'
@@ -4475,6 +4476,7 @@
   window.__startApp = function(questions, meta){
     Q = questions || [];
     META = meta || {};
+    if (META.legacy && !META.level) META.level = "구과목";   /* 개편 전 구과목 회차는 표지에 구과목 배지를 붙입니다 */
     NQ = Q.length;
     var subj = examSubjOf(META);
     var cfg = randomCfg(subj);
