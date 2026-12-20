@@ -23,7 +23,7 @@ def _site_stats():
         src = open(path, encoding="utf-8").read()
         return json.loads(src[src.index("["):src.rindex("]") + 1])
 
-    codes = ["", "c1", "c2", "iz", "sm", "kw", "kr", "kp", "nh", "ex", "np", "lh", "ic", "kh", "kg", "cw", "ka", "hi"]
+    codes = ["", "c1", "c2", "iz", "sm", "kw", "kr", "kp", "nh", "ex", "np", "lh", "ic", "kh", "kg", "cw", "ka", "hi", "ko"]
     nsubj = rounds = qs = 0
     for code in codes:
         path = os.path.join(base, "exams", code, "index.js") if code else os.path.join(base, "exams", "index.js")
