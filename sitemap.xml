@@ -1423,6 +1423,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20060514&amp;subject=iz</loc>
+    <lastmod>2006-05-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20060305&amp;subject=iz</loc>
+    <lastmod>2006-03-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20060219&amp;subject=c1</loc>
     <lastmod>2006-02-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -1447,6 +1459,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20050904&amp;subject=iz</loc>
+    <lastmod>2005-09-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20050724&amp;subject=c1</loc>
     <lastmod>2005-07-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -1459,6 +1477,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20050529&amp;subject=iz</loc>
+    <lastmod>2005-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20050515&amp;subject=c1</loc>
     <lastmod>2005-05-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -1467,6 +1491,18 @@
   <url>
     <loc>https://manjeomgak.com/?exam=20050515&amp;subject=c2</loc>
     <lastmod>2005-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20050320&amp;subject=iz</loc>
+    <lastmod>2005-03-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20050306&amp;subject=iz</loc>
+    <lastmod>2005-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1495,6 +1531,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20040905&amp;subject=iz</loc>
+    <lastmod>2004-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20040801&amp;subject=c1</loc>
     <lastmod>2004-08-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1507,6 +1549,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20040523&amp;subject=iz</loc>
+    <lastmod>2004-05-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20040502&amp;subject=c1</loc>
     <lastmod>2004-05-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -1515,6 +1563,12 @@
   <url>
     <loc>https://manjeomgak.com/?exam=20040502&amp;subject=c2</loc>
     <lastmod>2004-05-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20040307&amp;subject=iz</loc>
+    <lastmod>2004-03-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1543,6 +1597,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20030831&amp;subject=iz</loc>
+    <lastmod>2003-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20030713&amp;subject=c1</loc>
     <lastmod>2003-07-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -1555,6 +1615,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20030525&amp;subject=iz</loc>
+    <lastmod>2003-05-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20030504&amp;subject=c1</loc>
     <lastmod>2003-05-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -1563,6 +1629,12 @@
   <url>
     <loc>https://manjeomgak.com/?exam=20030504&amp;subject=c2</loc>
     <lastmod>2003-05-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20030316&amp;subject=iz</loc>
+    <lastmod>2003-03-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1591,8 +1663,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20020908&amp;subject=iz</loc>
+    <lastmod>2002-09-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20020609&amp;subject=c2</loc>
     <lastmod>2002-06-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20020526&amp;subject=iz</loc>
+    <lastmod>2002-05-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1603,8 +1687,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20020310&amp;subject=iz</loc>
+    <lastmod>2002-03-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20011007&amp;subject=c2</loc>
     <lastmod>2001-10-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20010923&amp;subject=iz</loc>
+    <lastmod>2001-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1615,8 +1711,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20010603&amp;subject=iz</loc>
+    <lastmod>2001-06-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20010318&amp;subject=c2</loc>
     <lastmod>2001-03-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20010304&amp;subject=iz</loc>
+    <lastmod>2001-03-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
