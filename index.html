@@ -1711,6 +1711,7 @@
 
   var S = null;
   var store = null;
+  var EXAM_LOADED = false, EXAM_TITLE = "";   /* 회차 화면을 한 번이라도 연 경우: 뒤로가기(popstate)로 다시 그릴 수 있게 */
 
   function freshState(){
     return { ans:{}, star:{}, idx:0, view:"home", res:null,
@@ -1794,7 +1795,7 @@
     var kick = META.kick || (META.selfMade ? ("만점각 · 자체 실전 모의고사") : ("만점각 · " + esc(META.dateNice || "") + " 필기 기출"));
     return '<div class="mast">'
       + '<div class="mast-top">' + brandHome()
-      + '<a class="backlink" href="./">↩ 전체 회차 목록</a>'
+      + '<a class="backlink" href="./?subject=' + encodeURIComponent(subjUrlCode(examSubjOf(META))) + '">↩ 전체 회차 목록</a>'
       + '</div>'
       + '<div class="kick">' + kick + (META.level ? ' <span class="lvpill ' + (META.legacy ? 'legacy' : levelCls(META.level)) + '">' + esc(META.level) + '</span>' : '') + '</div>'
       + '<h1>' + esc(nm) + '</h1>'
@@ -4721,6 +4722,7 @@
     S = freshState();
     loadState();
     document.title = "만점각 · " + (META.selfMade ? (META.name || META.headTitle || "") : ((META.headTitle || "산업안전산업기사") + " " + (META.dateNice || "") + (META.random ? "" : " 기출")));
+    EXAM_LOADED = true; EXAM_TITLE = document.title;
     render();
   };
 
@@ -4759,6 +4761,68 @@
       if (examNameOf(list[j]) === nm) return examSubjOf(list[j]);
     }
     return null;
+  }
+
+  /* ---------- 종목·회차 화면 주소(history) ----------
+     종목 화면: /?subject=sm  (산업안전산업기사는 기본 종목이라 /?subject=san)
+     회차 화면: /?exam=YYYYMMDD&subject=sm  (산업안전산업기사는 /?exam=YYYYMMDD)
+     화면 이동 때마다 pushState/replaceState로 주소를 맞추고 popstate(뒤로가기)를 받습니다. */
+  function subjUrlCode(subj){ return subj ? String(subj) : "san"; }
+  function subjFromUrlCode(code){
+    code = String(code == null ? "" : code);
+    if (code === "san") return "";
+    if (Object.prototype.hasOwnProperty.call(RANDOM_CFG, code)) return code;
+    return null;
+  }
+  function examNameForSubj(subj){
+    if (subj === null || subj === undefined) return "";
+    var l = availExams();
+    for (var i = 0; i < l.length; i++){ if (examSubjOf(l[i]) === subj) return examNameOf(l[i]); }
+    return "";
+  }
+  function pfUrlForState(){
+    if (!PF.exam) return location.pathname;
+    var sj = subjOfExamName(PF.exam);
+    if (sj === null || sj === undefined) return location.pathname;
+    return location.pathname + "?subject=" + encodeURIComponent(subjUrlCode(sj));
+  }
+  function pfSyncUrl(mode){
+    if (!onPortal()) return;
+    var want = pfUrlForState();
+    var cur = location.pathname + location.search;
+    if (want === cur) return;
+    try{
+      if (mode === "replace") history.replaceState({ pf: 1 }, "", want);
+      else history.pushState({ pf: 1 }, "", want);
+    }catch(e){}
+  }
+  /* 주소창(?subject=...)에 맞춰 종목 목록 화면을 그립니다 (첫 진입 딥링크·뒤로가기 공용) */
+  function pfApplyUrl(){
+    var m = /[?&]subject=([^&]*)/.exec(location.search);
+    var subj = null;
+    if (m){
+      var code = "";
+      try{ code = decodeURIComponent(String(m[1] || "").replace(/\+/g, " ")); }catch(e){ code = String(m[1] || ""); }
+      subj = subjFromUrlCode(code);
+    }
+    PF.exam = (subj === null) ? "" : examNameForSubj(subj);
+    PF.q = ""; PF.draft = ""; PF.range = "all";
+    var qi = document.getElementById("pfQ"); if (qi) qi.value = "";
+    var sr = document.getElementById("pfSR"); if (sr && !sr.hidden){ sr.hidden = true; PSR.token++; PSR.running = false; }
+    pfCatClose();
+    renderExamChips(); renderYears(); renderGrid(); pfKwSync(); pfSyncList();
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  /* 회차 화면에서 pushState로 포털에 돌아온 뒤 뒤로가기를 누르면, 메모리에 남은 문항·상태로 회차 화면을 다시 그립니다 */
+  function restoreExamFromHistory(){
+    var portal = document.getElementById("portal");
+    if (portal) portal.hidden = true;
+    var ld = document.getElementById("loading"); if (ld) ld.hidden = true;
+    var appEl = document.getElementById("app");
+    if (appEl) appEl.style.display = "";
+    if (EXAM_TITLE) document.title = EXAM_TITLE;
+    if (S) render();
+    try{ window.scrollTo(0, 0); }catch(e){}
   }
 
   /* 상단 대분류: 종목 코드 → 대분류.
@@ -4992,6 +5056,7 @@
     renderExamChips();
     renderYears();          /* 자체 출제 종목이면 연도 필터 바를 숨긴다 */
     renderGrid();
+    pfSyncUrl("push");
     try{ window.scrollTo({ top:0, behavior:"smooth" }); }catch(e){ window.scrollTo(0, 0); }
   }
 
@@ -5032,6 +5097,7 @@
     renderGrid();
     pfKwSync();
     pfSyncList();
+    pfSyncUrl("push");
   }
 
   /* 헤더 닉네임 버튼 라벨 */
@@ -5366,7 +5432,10 @@
     document.body.style.overflow = "";
     var fab = document.getElementById("calFab");
     if (fab) fab.hidden = true;
-    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    /* 회차 화면은 history에 남겨 두고 포털 홈(/)을 새 항목으로 엽니다 — 뒤로가기로 회차 화면에 돌아올 수 있어요 */
+    try{
+      if ((location.pathname + location.search) !== location.pathname) history.pushState({ pf: 1 }, "", location.pathname);
+    }catch(e){}
     pfResetHome();
     showPortal();
   }
@@ -5417,6 +5486,7 @@
     renderExamChips();
     renderYears();          /* 자체 출제 종목이면 연도 필터 바를 숨긴다 */
     renderGrid();
+    pfSyncUrl("push");
   });
 
   /* ---------- 상단 대분류: 클릭·탭으로 펼치고, 종목을 고르면 회차 목록을 연다 ---------- */
@@ -5480,12 +5550,29 @@
     document.head.appendChild(s);
   }
 
+  /* 브라우저 뒤로가기/앞으로가기: 주소에 맞는 화면(포털 홈·종목 목록·회차 화면)으로 돌아갑니다 */
+  window.addEventListener("popstate", function(){
+    var hasExam = /[?&]exam=\d{8}/.test(location.search);
+    if (hasExam){
+      if (EXAM_LOADED && Q && Q.length) restoreExamFromHistory();
+      else location.reload();
+      return;
+    }
+    if (!onPortal()) showPortal();
+    pfApplyUrl();
+  });
+
   function boot(){
     var m = /[?&]exam=(\d{8})/.exec(location.search);
     var sm = /[?&]subject=([A-Za-z0-9_-]{1,16})/.exec(location.search);
     var subj = sm ? sm[1] : "";
+    if (subj === "san") subj = "";          /* 산업안전산업기사는 기본 종목(코드 "") — 주소에서는 san */
     var list = allExams();
-    if (!m){ showPortal(); return; }
+    if (!m){
+      showPortal();
+      if (sm || /[?&]subject=/.test(location.search)) pfApplyUrl();   /* ?subject=sm 딥링크 → 그 종목 화면 */
+      return;
+    }
     var date = m[1];
     var meta = null;
     for (var i = 0; i < list.length; i++){
