@@ -108,6 +108,14 @@ def main():
     print(f"sitemap.xml: {total} URLs (exams available={len(exams)}, other subjects={len(others)}, "
           f"lastmod={lastmod})")
 
+    # 문제 키워드 검색 인덱스도 이어서 갱신한다 (04:10 자동 구축이 이 스크립트를 실행하므로 새 회차까지 자동 반영).
+    # 인덱스만 다시 만들 때는 python3 gen_search_index.py 를 따로 실행하면 된다.
+    try:
+        import gen_search_index
+        gen_search_index.build()
+    except Exception as e:
+        raise SystemExit(f"search-index.json 생성 실패: {e}")
+
 
 if __name__ == "__main__":
     main()

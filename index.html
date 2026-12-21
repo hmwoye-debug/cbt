@@ -4169,7 +4169,7 @@
 
   /* ================= 3) 기출 키워드 검색 ================= */
   var SEARCH_CAP = 200;
-  var SRC = { term: "", running: false, done: 0, total: 0, hits: [], token: 0, shown: 0 };
+  var SRC = { term: "", running: false, done: 0, total: 0, totalHits: null, hits: [], token: 0, shown: 0 };
 
   function openSearch(){
     toolOpen("search", "🔎 문제 키워드 검색");
@@ -4213,33 +4213,65 @@
     if (inp) inp.value = term;
     SRC.token++; var tok = SRC.token;
     SRC.term = term; SRC.running = true; SRC.done = 0; SRC.hits = []; SRC.shown = 0;
-    var items = availExams().map(function(e){ return { date: e.date, subj: examSubjOf(e) }; });
-    SRC.total = items.length;
+    SRC.totalHits = null; SRC.total = availExams().length;
     var res = document.getElementById("kwRes");
     if (res) res.innerHTML = "";
     renderSearchMeta();
-    var i = 0, CONC = 3;
+    loadSearchIndex().then(function(idx){
+      if (tok !== SRC.token) return;
+      var m = sidxMatch(idx, term);
+      SRC.total = idx.exams.length; SRC.totalHits = m.qids.length;
+      renderSearchMeta();
+      if (m.kind === "none" || !m.qids.length){ finishSearch([], 0); return; }
+      if (m.kind === "single"){
+        sidxHitsByQids(idx, m.qids, SEARCH_CAP, term).then(function(hits){
+          if (tok !== SRC.token) return;
+          finishSearch(hits, m.qids.length);
+        }).catch(function(){ if (tok === SRC.token) finishSearch([], 0); });
+      } else {
+        sidxPhraseHits(idx, m.qids, term).then(function(all){
+          if (tok !== SRC.token) return;
+          finishSearch(all.slice(0, SEARCH_CAP), all.length);
+        }).catch(function(){ if (tok === SRC.token) finishSearch([], 0); });
+      }
+    }).catch(function(){
+      if (tok !== SRC.token) return;
+      startSearchLegacy(term, tok);   /* 인덱스 파일을 못 받으면 예전 순차 검색으로 대체 */
+    });
+  }
+
+  function finishSearch(hits, totalHits){
+    SRC.running = false; SRC.hits = hits; SRC.totalHits = totalHits; SRC.shown = 0;
+    renderSearchMeta();
+    var res = document.getElementById("kwRes");
+    if (res) res.innerHTML = "";
+    if (!hits.length){
+      if (res) res.innerHTML = '<div class="nbempty">‘' + esc(SRC.term) + '’이(가) 들어간 문항을 찾지 못했어요.<br>다른 키워드로 시도해 보세요. (예: 가설통로, 컨베이어, 스크류)</div>';
+      return;
+    }
+    renderSearchHits();
+    if (totalHits > SEARCH_CAP && res){
+      res.insertAdjacentHTML("beforeend", '<div class="tsmeta" style="text-align:center">전체 ' + totalHits + '문항 중 ' + SEARCH_CAP + '문항까지 보여드렸어요. 검색어를 좀 더 좁혀 보세요.</div>');
+    }
+  }
+
+  /* 예전 방식(318개 회차 순차 fetch) — 검색 인덱스를 못 받았을 때의 대체 경로 */
+  function startSearchLegacy(term, tok){
+    var items = availExams().map(function(e){ return { date: e.date, subj: examSubjOf(e) }; });
+    SRC.total = items.length; SRC.totalHits = null;
+    renderSearchMeta();
+    var res = document.getElementById("kwRes");
+    if (res) res.innerHTML = "";
+    var i = 0, CONC = 3, found = [];
     function pump(){
       if (tok !== SRC.token) return;
-      if (i >= items.length){
-        SRC.running = false;
-        renderSearchMeta();
-        if (!SRC.hits.length){
-          var r2 = document.getElementById("kwRes");
-          if (r2) r2.innerHTML = '<div class="nbempty">‘' + esc(SRC.term) + '’이(가) 들어간 문항을 찾지 못했어요.<br>다른 키워드로 시도해 보세요. (예: 가설통로, 컨베이어, 스크류)</div>';
-        } else if (SRC.hits.length > SEARCH_CAP){
-          var r3 = document.getElementById("kwRes");
-          if (r3) r3.insertAdjacentHTML("beforeend", '<div class="tsmeta" style="text-align:center">전체 ' + SRC.hits.length + '문항 중 ' + SEARCH_CAP + '문항까지 보여드렸어요. 검색어를 좀 더 좁혀 보세요.</div>');
-        }
-        return;
-      }
+      if (i >= items.length){ finishSearch(found.slice(0, SEARCH_CAP), found.length); return; }
       var it = items[i++];
-      var d = it.date, sj = it.subj;
-      fetchQuestions(d, sj).then(function(qs){
+      fetchQuestions(it.date, it.subj).then(function(qs){
         if (tok !== SRC.token) return;
         SRC.done++;
-        var ht = scanExam(qs, d, term, sj);
-        if (ht.length){ SRC.hits = SRC.hits.concat(ht); appendHits(ht); }
+        var ht = scanExam(qs, it.date, term, it.subj);
+        if (ht.length){ found = found.concat(ht); SRC.hits = found; }
         renderSearchMeta();
         pump();
       }).catch(function(){
@@ -4255,10 +4287,182 @@
     if (!el) return;
     if (!SRC.term){ el.className = "tsmeta"; el.innerHTML = ""; return; }
     el.className = "tsmeta";
-    el.innerHTML = "‘<b>" + esc(SRC.term) + "</b>’ 검색 · <b>" + SRC.hits.length + "</b>문항"
+    var n = (SRC.totalHits == null) ? "…" : SRC.totalHits;
+    el.innerHTML = "‘<b>" + esc(SRC.term) + "</b>’ 검색 · <b>" + n + "</b>문항"
       + (SRC.running
-          ? " · " + SRC.done + " / " + SRC.total + "회차 확인 중… <button data-kwstop=\"1\">멈춤</button>"
-          : " · " + SRC.total + "개 회차 모두 확인");
+          ? " · 문제 검색 중… <button data-kwstop=\"1\">멈춤</button>"
+          : " · 전체 " + SRC.total + "개 회차 검색");
+  }
+
+  /* ---------- 검색 인덱스(search-index.json) ----------
+     gen_search_index.py 가 전 회차 questions.js 를 미리 단어 토큰으로 색인해 둔 정적 파일 하나를 읽어
+     검색어가 들어간 문항(qid)을 한 번에 찾는다. 화면에 그릴 때만 그 회차의 questions.js 를 받는다.
+     - 검색어에 띄어쓰기가 없으면(가설통로·3.5·A/S …) 토큰 부분문자열로 기존 scanExam 과 같은 기준으로 찾는다.
+     - 띄어쓰기가 있으면 모든 낱말이 든 후보 회차만 골라 그 회차 questions.js 로 scanExam 정확 검사를 한다.
+     - 인덱스 파일을 못 받으면 예전처럼 318개 회차를 순차로 훑는 방식으로 넘어간다. */
+  var SIDX = { p: null, data: null };
+  var SIDX_CORE = /[0-9a-z가-힣%/+\-]/;
+
+  function loadSearchIndex(){
+    if (SIDX.data) return Promise.resolve(SIDX.data);
+    if (SIDX.p) return SIDX.p;
+    SIDX.p = fetch("search-index.json").then(function(r){
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function(j){ SIDX.data = decodeSearchIndex(j); return SIDX.data; });
+    SIDX.p.catch(function(){ SIDX.p = null; });
+    return SIDX.p;
+  }
+
+  function decodeSearchIndex(j){
+    var exams = j.exams || [], start = new Int32Array(exams.length), total = 0, i;
+    for (i = 0; i < exams.length; i++){ start[i] = total; total += exams[i][2] | 0; }
+    var lines = String(j.vocab || "").split("\n"), nTok = lines.length, vocab = new Array(nTok), prev = "";
+    for (i = 0; i < nTok; i++){
+      var ln = lines[i];
+      if (!ln){ vocab[i] = ""; continue; }
+      var t = prev.slice(0, ln.charCodeAt(0) - 65) + ln.slice(1);
+      vocab[i] = t; prev = t;
+    }
+    var bin = atob(String(j.postings || "")), bl = bin.length, bytes = new Uint8Array(bl);
+    for (i = 0; i < bl; i++) bytes[i] = bin.charCodeAt(i);
+    var tokStart = new Int32Array(nTok + 1);
+    var occ = j.occ | 0; if (!(occ > 0)) occ = 1;
+    var qids = new Int32Array(occ), pos = 0, qi = 0;
+    for (i = 0; i < nTok; i++){
+      tokStart[i] = qi;
+      var cur = -1;                 /* 첫 delta 는 qid+1 — 0(터미네이터)과 겹치지 않게 */
+      while (pos < bl){
+        if (bytes[pos] === 0){ pos++; break; }
+        var val = 0, shift = 0, c;
+        do {
+          c = bytes[pos++];
+          val |= (c & 0x7f) << shift;
+          shift += 7;
+        } while ((c & 0x80) && pos < bl);
+        cur += val;
+        if (qi < occ) qids[qi++] = cur;
+      }
+    }
+    tokStart[nTok] = qi;
+    return { exams: exams, start: start, total: total, vocab: vocab, tokStart: tokStart, qids: qids,
+             nq: j.n | 0, generated: j.generated || "" };
+  }
+
+  function sidxTrim(s){
+    var i = 0, j = s.length;
+    while (i < j && !SIDX_CORE.test(s.charAt(i))) i++;
+    while (j > i && !SIDX_CORE.test(s.charAt(j - 1))) j--;
+    return s.slice(i, j);
+  }
+
+  /* 낱말 하나가 들어간 문항 qid를 모은다 (토큰 부분문자열) */
+  function sidxUnion(idx, piece){
+    var seen = new Uint8Array(idx.total), out = [];
+    var V = idx.vocab, TS = idx.tokStart, QI = idx.qids, nTok = V.length, plen = piece.length;
+    for (var i = 0; i < nTok; i++){
+      var t = V[i];
+      if (t.length >= plen && t.indexOf(piece) >= 0){
+        for (var k = TS[i], ke = TS[i + 1]; k < ke; k++){
+          var q = QI[k];
+          if (!seen[q]){ seen[q] = 1; out.push(q); }
+        }
+      }
+    }
+    out.sort(function(a, b){ return a - b; });
+    return out;
+  }
+
+  /* 띄어쓰기 있는 검색어: 모든 낱말이 든 문항 후보 (정확한 구문은 sidxPhraseHits 가 scanExam 으로 확인) */
+  function sidxIntersect(idx, pieces){
+    var cnt = new Uint8Array(idx.total), V = idx.vocab, TS = idx.tokStart, QI = idx.qids, nTok = V.length, n = 0;
+    for (var p = 0; p < pieces.length; p++){
+      var pc = pieces[p];
+      if (!pc) continue;
+      n++;
+      var seen = new Uint8Array(idx.total), hit = false, plen = pc.length;
+      for (var i = 0; i < nTok; i++){
+        var t = V[i];
+        if (t.length >= plen && t.indexOf(pc) >= 0){
+          hit = true;
+          for (var k = TS[i], ke = TS[i + 1]; k < ke; k++){
+            var q = QI[k];
+            if (!seen[q]){ seen[q] = 1; cnt[q]++; }
+          }
+        }
+      }
+      if (!hit) return [];
+    }
+    var out = [];
+    for (var q2 = 0; q2 < idx.total; q2++) if (n > 0 && cnt[q2] === n) out.push(q2);
+    return out;
+  }
+
+  function sidxMatch(idx, term){
+    var t = String(term || "").toLowerCase().replace(/\s+/g, " ").trim();
+    var raw = t.split(" "), pieces = [];
+    for (var i = 0; i < raw.length; i++){
+      var pc = sidxTrim(raw[i]);
+      if (pc) pieces.push(pc);
+    }
+    if (!pieces.length) return { kind: "none", qids: [], pieces: pieces };
+    if (pieces.length === 1) return { kind: "single", qids: sidxUnion(idx, pieces[0]), pieces: pieces };
+    return { kind: "phrase", qids: sidxIntersect(idx, pieces), pieces: pieces };
+  }
+
+  /* qid → 회차 인덱스 (exams 는 qid 순서대로 쌓여 있다) */
+  function sidxExamOf(idx, qid){
+    var lo = 0, hi = idx.exams.length - 1;
+    while (lo < hi){
+      var mid = (lo + hi + 1) >> 1;
+      if (idx.start[mid] <= qid) lo = mid; else hi = mid - 1;
+    }
+    return lo;
+  }
+
+  /* qid 목록(앞에서 limit개)을 화면에 그릴 hit({q,date,subj,term,ib})로 만든다 — 필요한 회차 questions.js 만 받는다 */
+  function sidxHitsByQids(idx, qids, limit, term){
+    var upto = Math.min(qids.length, limit), need = [], seen = {}, i;
+    for (i = 0; i < upto; i++){
+      var ei0 = sidxExamOf(idx, qids[i]);
+      if (!seen[ei0]){ seen[ei0] = 1; need.push(ei0); }
+    }
+    return Promise.all(need.map(function(e){
+      var ex = idx.exams[e];
+      return fetchQuestions(ex[0], ex[1]).then(function(qs){ return { ei: e, qs: qs }; }, function(){ return { ei: e, qs: null }; });
+    })).then(function(arr){
+      var map = {};
+      arr.forEach(function(o){ map[o.ei] = o.qs; });
+      var hits = [];
+      for (var j = 0; j < upto; j++){
+        var ei = sidxExamOf(idx, qids[j]), ex = idx.exams[ei], qs = map[ei];
+        var q = qs && qs[qids[j] - idx.start[ei]];
+        if (q) hits.push({ q: q, date: ex[0], term: term, subj: ex[1], ib: qbase(ex[0], ex[1]) });
+      }
+      return hits;
+    });
+  }
+
+  /* 띄어쓰기 있는 검색어: 후보 회차만 questions.js 로 정확 검사(scanExam)해 hit 를 만든다 */
+  function sidxPhraseHits(idx, qids, term){
+    var seen = {}, eis = [], i;
+    for (i = 0; i < qids.length; i++){
+      var e0 = sidxExamOf(idx, qids[i]);
+      if (!seen[e0]){ seen[e0] = 1; eis.push(e0); }
+    }
+    eis.sort(function(a, b){ return a - b; });
+    return Promise.all(eis.map(function(e){
+      var ex = idx.exams[e];
+      return fetchQuestions(ex[0], ex[1]).then(function(qs){
+        var ht = scanExam(qs, ex[0], term, ex[1]);
+        for (var k = 0; k < ht.length; k++) ht[k].ib = qbase(ex[0], ex[1]);
+        return { ei: e, hits: ht };
+      }, function(){ return { ei: e, hits: [] }; });
+    })).then(function(arr){
+      var out = [];
+      arr.forEach(function(o){ out = out.concat(o.hits); });
+      return out;
+    });
   }
 
   function searchCard(it, idx, pre){
@@ -5200,7 +5404,7 @@
   }
 
   /* 검색(엔터·돋보기 버튼): 종목·회차와 문제를 함께 찾아 통합 결과를 보여 줍니다 */
-  var PSR = { term: "", exams: [], exShown: 0, hits: [], rendered: 0, limit: 0, running: false, done: 0, total: 0, token: 0 };
+  var PSR = { term: "", exams: [], exShown: 0, hits: [], rendered: 0, limit: 0, running: false, done: 0, total: 0, token: 0, idx: null, qids: null, single: true, totalHits: null };
   var PSR_EX_FIRST = 6, PSR_Q_FIRST = 10, PSR_Q_STEP = 20;
 
   function psrExamMatches(term){
@@ -5223,6 +5427,7 @@
     PSR.exams = psrExamMatches(term);
     PSR.exShown = 0;
     PSR.hits = []; PSR.rendered = 0; PSR.limit = PSR_Q_FIRST;
+    PSR.idx = null; PSR.qids = null; PSR.single = true; PSR.totalHits = null;
     PSR.running = true; PSR.done = 0; PSR.token++;
     var ttl = document.getElementById("pfSrTerm");
     if (ttl) ttl.innerHTML = '‘<b>' + esc(term) + '</b>’ 검색 결과';
@@ -5266,14 +5471,24 @@
     psrRenderExams();
   }
 
+  function psrEmpty(term){
+    var box = document.getElementById("pfSrQ");
+    if (box && !PSR.hits.length){
+      box.innerHTML = PSR.exams.length
+        ? '<div class="pf-sr-empty">문제 본문에는 ‘' + esc(term) + '’이(가) 들어간 문항이 없어요.<br>위의 <b>기출 · 실전 모의고사</b>에서 바로 풀어 보세요.</div>'
+        : '<div class="pf-sr-empty">‘' + esc(term) + '’이(가) 들어간 문항을 찾지 못했어요.<br>다른 키워드로 시도해 보세요. (예: 가설통로, 컨베이어, 스크류)</div>';
+    }
+    psrSyncQMore();
+  }
+
   function psrScan(term){
     var tok = PSR.token;
     var qn = document.getElementById("pfSrQN");
     function meta(){
       if (!qn) return;
       qn.textContent = PSR.running
-        ? (PSR.hits.length + "문항 · " + PSR.done + "/" + PSR.total + "회차 확인 중")
-        : (PSR.hits.length ? PSR.hits.length + "문항" : "");
+        ? ((PSR.totalHits != null ? PSR.totalHits + "문항 · " : "") + "문제 검색 중…")
+        : (PSR.totalHits ? PSR.totalHits + "문항" : "");
     }
     if (pfTermIsRound(term)){
       PSR.running = false;
@@ -5282,19 +5497,85 @@
       if (b0) b0.innerHTML = '<div class="pf-sr-empty">회차·연도로 찾았어요. 문제 내용까지 찾으려면 ‘가설통로’처럼 키워드를 넣어 보세요.</div>';
       return;
     }
+    meta();
+    loadSearchIndex().then(function(idx){
+      if (tok !== PSR.token) return;
+      var m = sidxMatch(idx, term);
+      PSR.idx = idx; PSR.qids = m.qids; PSR.single = (m.kind === "single"); PSR.total = idx.exams.length;
+      PSR.totalHits = (m.kind === "none") ? 0 : m.qids.length;
+      if (m.kind === "none" || !m.qids.length){
+        PSR.running = false; meta(); psrEmpty(term); return;
+      }
+      meta();
+      if (m.kind === "single"){
+        psrLoadSingle(tok, term);
+      } else {
+        sidxPhraseHits(idx, m.qids, term).then(function(hits){
+          if (tok !== PSR.token) return;
+          PSR.hits = hits; PSR.running = false; PSR.rendered = 0; PSR.totalHits = hits.length;
+          meta();
+          if (!hits.length){ psrEmpty(term); return; }
+          psrAppendQ();
+        }).catch(function(){
+          if (tok !== PSR.token) return;
+          PSR.running = false; meta(); psrEmpty(term);
+        });
+      }
+    }).catch(function(){
+      if (tok !== PSR.token) return;
+      psrScanLegacy(term, tok);   /* 인덱스 파일을 못 받으면 예전 순차 검색으로 대체 */
+    });
+  }
+
+  /* 띄어쓰기 없는 검색어: PSR.limit 개까지 qid 에 해당하는 회차 questions.js 를 받아 hit 로 만들어 append */
+  function psrLoadSingle(tok, term){
+    var idx = PSR.idx, qids = PSR.qids;
+    if (!idx || !qids) return;
+    var upto = Math.min(PSR.limit, qids.length);
+    var need = [], seen = {}, i;
+    for (i = 0; i < upto; i++){
+      var e0 = sidxExamOf(idx, qids[i]);
+      if (!seen[e0]){ seen[e0] = 1; need.push(e0); }
+    }
+    Promise.all(need.map(function(e){
+      var ex = idx.exams[e];
+      return fetchQuestions(ex[0], ex[1]).then(function(qs){ return { ei: e, qs: qs }; }, function(){ return { ei: e, qs: null }; });
+    })).then(function(arr){
+      if (tok !== PSR.token) return;
+      var map = {};
+      arr.forEach(function(o){ map[o.ei] = o.qs; });
+      var hits = [];
+      for (var j = 0; j < upto; j++){
+        var ei = sidxExamOf(idx, qids[j]), ex = idx.exams[ei], qs = map[ei];
+        var q = qs && qs[qids[j] - idx.start[ei]];
+        if (q) hits.push({ q: q, date: ex[0], term: term, subj: ex[1], ib: qbase(ex[0], ex[1]) });
+      }
+      PSR.hits = hits; PSR.running = false;
+      var qn = document.getElementById("pfSrQN");
+      if (qn) qn.textContent = PSR.totalHits + "문항";
+      psrAppendQ();
+    }).catch(function(){
+      if (tok !== PSR.token) return;
+      PSR.running = false; psrEmpty(term);
+    });
+  }
+
+  /* 예전 방식(318개 회차 순차 fetch) — 검색 인덱스를 못 받았을 때의 대체 경로 */
+  function psrScanLegacy(term, tok){
+    var qn = document.getElementById("pfSrQN");
+    function meta(){
+      if (!qn) return;
+      qn.textContent = PSR.running
+        ? (PSR.hits.length + "문항 · " + PSR.done + "/" + PSR.total + "회차 확인 중")
+        : (PSR.hits.length ? PSR.hits.length + "문항" : "");
+    }
     var items = availExams().map(function(e){ return { date: e.date, subj: examSubjOf(e) }; });
-    PSR.total = items.length;
+    PSR.total = items.length; PSR.totalHits = null; PSR.running = true; PSR.single = false;
     meta();
     function finish(){
-      PSR.running = false;
+      PSR.running = false; PSR.totalHits = PSR.hits.length;
       meta();
-      var box = document.getElementById("pfSrQ");
-      if (box && !PSR.hits.length){
-        box.innerHTML = PSR.exams.length
-          ? '<div class="pf-sr-empty">문제 본문에는 ‘' + esc(term) + '’이(가) 들어간 문항이 없어요.<br>위의 <b>기출 · 실전 모의고사</b>에서 바로 풀어 보세요.</div>'
-          : '<div class="pf-sr-empty">‘' + esc(term) + '’이(가) 들어간 문항을 찾지 못했어요.<br>다른 키워드로 시도해 보세요. (예: 가설통로, 컨베이어, 스크류)</div>';
-      }
-      psrSyncQMore();
+      if (!PSR.hits.length) psrEmpty(term); else psrSyncQMore();
     }
     var i = 0, CONC = 3;
     function pump(){
@@ -5335,13 +5616,18 @@
   function psrSyncQMore(){
     var more = document.getElementById("pfSrQMore");
     if (!more) return;
-    var rest = Math.max(0, PSR.hits.length - PSR.rendered);
+    var total = (PSR.single && PSR.qids) ? PSR.qids.length : ((PSR.totalHits != null) ? PSR.totalHits : PSR.hits.length);
+    var rest = Math.max(0, total - PSR.rendered);
     more.hidden = rest <= 0;
     if (rest > 0) more.textContent = "더보기 (+" + rest + "개)";
   }
 
   function psrMoreQ(){
     PSR.limit = PSR.rendered + PSR_Q_STEP;
+    if (PSR.single && PSR.idx && PSR.qids){
+      psrLoadSingle(PSR.token, PSR.term);
+      return;
+    }
     psrAppendQ();
   }
 
