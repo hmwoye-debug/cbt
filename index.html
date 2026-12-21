@@ -450,6 +450,9 @@
   .pf-search:before{content:"⌕";position:absolute;left:11px;top:7px;font-size:15px;color:var(--ink-3)}
   .pf-count{font-size:12px;color:var(--ink-3);margin:0 0 10px}
   .pf-count b{color:var(--ink);font-weight:700}
+  .pf-guide{font-size:12px;line-height:1.6;color:var(--ink-2);background:var(--card);border:1px dashed var(--line-2);border-radius:10px;padding:9px 11px;margin:0 0 11px}
+  .pf-guide b{color:var(--ink);font-weight:700}
+  .pf-guide[hidden]{display:none}
   .pf-grid{display:grid;grid-template-columns:1fr;gap:9px}
   @media (min-width:640px){ .pf-grid{grid-template-columns:repeat(2,1fr)} }
   @media (min-width:900px){ .pf-grid{grid-template-columns:repeat(3,1fr)} }
@@ -1057,6 +1060,7 @@
         <div class="pf-years" id="pfYears"></div>
       </div>
       <div class="pf-count" id="pfCount"></div>
+      <div class="pf-guide" id="pfGuide" hidden></div>
       <div class="pf-grid" id="pfGrid"></div>
     </div>
   </div>
@@ -4718,7 +4722,7 @@
 
   function examNames(){
     var seen = {}, out = [];
-    allExams().forEach(function(e){
+    availExams().forEach(function(e){
       var n = examNameOf(e);
       if (!seen[n]){ seen[n] = 1; out.push(n); }
     });
@@ -4780,7 +4784,7 @@
   }
 
   function pfExamRoundCount(nm){
-    return allExams().filter(function(e){ return examNameOf(e) === nm; }).length;
+    return availExams().filter(function(e){ return examNameOf(e) === nm; }).length;
   }
 
   /* 회차 목록 상단의 종목별 랜덤 모의고사 버튼 */
@@ -4795,22 +4799,33 @@
     el.innerHTML = '<button type="button" class="pf-rnd" data-tool="random" data-subj="' + esc(sj) + '">🎲 ' + esc(cfg.label) + ' 랜덤 모의고사</button>';
   }
 
-  var RANGES = [
-    { k: "all", label: "전체" },
-    { k: "2026", label: "2026~2021", from: 2021, to: 2026 },
-    { k: "2020", label: "2020~2018", from: 2018, to: 2020 },
-    { k: "2017", label: "2017~2014", from: 2014, to: 2017 },
-    { k: "2013", label: "2013~2002", from: 2002, to: 2013 }
-  ];
-
   function examYear(e){ return parseInt(e.date.slice(0, 4), 10); }
 
+  /* 연도 필터: 현재 보고 있는 범위(종목 또는 전체)에 실제 회차가 있는 연도만 묶어서 만듭니다.
+     비어 있는 연도는 버튼에 나오지 않고, 해가 이어지지 않으면 별도 구간으로 나눕니다. */
+  function pfRanges(){
+    var base = availExams();
+    if (PF.exam) base = base.filter(function(e){ return examNameOf(e) === PF.exam; });
+    var seen = {}, years = [];
+    base.forEach(function(e){ var y = examYear(e); if (!seen[y]){ seen[y] = 1; years.push(y); } });
+    years.sort(function(a, b){ return b - a; });
+    var out = [], MAXSPAN = 4, i = 0;
+    while (i < years.length){
+      var hi = years[i], lo = hi, n = 1;
+      i++;
+      while (i < years.length && n < MAXSPAN && years[i] === lo - 1){ lo = years[i]; n++; i++; }
+      out.push({ k: "y" + hi + "_" + lo, label: (hi === lo ? String(hi) : (hi + "~" + lo)), from: lo, to: hi });
+    }
+    return out;
+  }
+
   function portalList(){
-    var list = allExams();
+    var list = availExams();
     var out = list.filter(function(e){
       if (PF.exam && examNameOf(e) !== PF.exam) return false;
       if (PF.range === "all") return true;
-      var r = RANGES.filter(function(x){ return x.k === PF.range; })[0];
+      var r = pfRanges().filter(function(x){ return x.k === PF.range; })[0];
+      if (!r) return true;
       var y = examYear(e);
       return y >= r.from && y <= r.to;
     });
@@ -4840,10 +4855,15 @@
       el.innerHTML = "";
       return;
     }
+    var rngs = pfRanges();
+    var ok = false;
+    for (var i = 0; i < rngs.length; i++){ if (rngs[i].k === PF.range) ok = true; }
+    if (!ok) PF.range = "all";
     el.hidden = false;
-    el.innerHTML = RANGES.map(function(r){
-      return '<button class="pf-y' + (PF.range === r.k ? " on" : "") + '" data-pf-range="' + r.k + '">' + r.label + '</button>';
-    }).join("");
+    el.innerHTML = '<button class="pf-y' + (PF.range === "all" ? " on" : "") + '" data-pf-range="all">전체</button>'
+      + rngs.map(function(r){
+          return '<button class="pf-y' + (PF.range === r.k ? " on" : "") + '" data-pf-range="' + r.k + '">' + r.label + '</button>';
+        }).join("");
   }
 
   /* 상단 대분류 바를 그립니다 (함수명은 기존 호출부와 맞추기 위해 그대로 둡니다) */
@@ -5242,15 +5262,45 @@
       : '<div class="pf-card off">' + inner + '</div>';
   }
 
+  /* 종목을 골랐을 때 종목 안내 한 줄: 최신 수록 회차, 제외한 회차, 자체 출제 안내 */
+  function pfGuidePrint(){
+    var el = document.getElementById("pfGuide");
+    if (!el) return;
+    var txt = "";
+    if (PF.exam){
+      var list = availExams().filter(function(e){ return examNameOf(e) === PF.exam; });
+      if (list.length){
+        var newest = list.slice().sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); })[0];
+        var cfg = randomCfg(subjOfExamName(PF.exam));
+        if (cfg && cfg.selfMade){
+          var mm = /제\s*(\d+)\s*회/.exec(newest.name || newest.title || "");
+          var rn = mm ? ("제" + mm[1] + "회" + (newest.level ? "(" + newest.level + ")" : "")) : (newest.label || "");
+          txt = '<b>자체 출제 모의고사</b> · 실제 기출이 공개되지 않아 만점각이 실제 공고 기준으로 직접 출제했어요 · 최신 회차 ' + esc(rn) + ' · ' + list.length + '회차';
+        } else {
+          var latest = '<b>' + esc(fmtDate(newest.date)) + (newest.round ? ' (' + esc(newest.round) + ')' : '') + '</b>';
+          var gone = allExams().filter(function(e){ return examNameOf(e) === PF.exam && !(e.available !== false && (e.count || 0) > 0); });
+          var extra = "";
+          if (gone.length){
+            extra = ' · ' + gone.map(function(e){ return esc(fmtDate(e.date)) + (e.round ? ' (' + esc(e.round) + ')' : ''); }).join(', ') + ' 회차는 원본이 아직 복원되지 않아 제외했어요';
+          }
+          txt = '최신 수록 회차 ' + latest + ' · 이후 회차는 아직 수록되지 않았어요' + extra;
+        }
+      }
+    }
+    el.innerHTML = txt;
+    el.hidden = !txt;
+  }
+
   function renderGrid(){
     pfSyncList();
     renderPfRandom();
     var list = portalList();
     var grid = document.getElementById("pfGrid");
-    var all = allExams();
+    var all = availExams();
     document.getElementById("pfCount").innerHTML =
       '<b>' + list.length + '</b>개 회차' + ((PF.range !== "all" || PF.q || PF.exam) ? ' / 전체 ' + all.length + '개' : '')
       + ' · 문항 ' + list.reduce(function(a, e){ return a + (e.count || 0); }, 0).toLocaleString() + '개';
+    pfGuidePrint();
     if (!list.length){
       var qq = String(PF.q || "").replace(/\s+/g, " ").trim();
       grid.innerHTML = '<div class="pf-empty">조건에 맞는 회차가 없습니다.<br>'
