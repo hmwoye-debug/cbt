@@ -113,6 +113,10 @@
     --seal:#b0342a;
     --pass:#1b6a4a;
     --accent:#1d3f68;
+    --catbar:#1d3f68;
+    --catbar-ink:#ffffff;
+    --catbar-on:#ffffff;
+    --catbar-onink:#1d3f68;
     --sel:#e8eef7;
     --mark:#ffe27a;
     --shadow:0 1px 2px rgba(40,35,20,.06),0 8px 24px rgba(40,35,20,.06);
@@ -130,10 +134,20 @@
       --seal:#e0675a;
       --pass:#4bb387;
       --accent:#8fb4e0;
+      --catbar:#183154;
+      --catbar-ink:#f2f6fc;
+      --catbar-on:#ffffff;
+      --catbar-onink:#1d3f68;
       --sel:#22303f;
       --mark:#6b5518;
       --shadow:0 1px 2px rgba(0,0,0,.3);
     }
+  }
+  :root[data-theme="dark"]{
+    --catbar:#183154;
+    --catbar-ink:#f2f6fc;
+    --catbar-on:#ffffff;
+    --catbar-onink:#1d3f68;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -476,19 +490,9 @@
   .pf-foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
   .portal.home .pf-foot{border-top:0;padding-top:8px}
   .pf-note{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.7}
-  /* ---------- 홈 첫 화면: 규모 지표 · 바로 풀기 · 인기 종목 ---------- */
+  /* ---------- 홈 첫 화면: 인기 종목 바로가기 ---------- */
   .portal:not(.home) .pf-home-extra{display:none}
-  .pf-home-extra{width:100%;max-width:620px;margin:18px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
-  .pf-stats{display:flex;width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-  .pf-stat{flex:1 1 0;min-width:0;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:1px}
-  .pf-stat+.pf-stat{border-left:1px solid var(--line)}
-  .pf-stat b{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:600;line-height:1.05;color:var(--ink);letter-spacing:.01em}
-  .pf-stat span{font-size:11px;font-weight:600;color:var(--ink-3)}
-  .pf-cta{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:430px}
-  .pf-cta-main{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;letter-spacing:-.01em;cursor:pointer;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
-  .pf-cta-main:active{transform:scale(.99);opacity:.94}
-  .pf-cta-sub{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;padding:2px 4px;text-align:center;line-height:1.4}
-  .pf-cta-sub:hover{border-bottom-color:var(--accent)}
+  .pf-home-extra{width:100%;max-width:620px;margin:22px auto 0;display:flex;flex-direction:column;align-items:center}
   .pf-quick{width:100%}
   .pf-quick-h{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);text-align:left;margin:0 2px 7px}
   .pf-quick-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -507,8 +511,7 @@
   .pf-sort select{font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 8px;line-height:1.2}
   .pf-sort select:focus{outline:2px solid var(--accent);outline-offset:1px}
   @media (max-width:430px){
-    .pf-home-extra{margin-top:14px;gap:12px}
-    .pf-stat b{font-size:22px}
+    .pf-home-extra{margin-top:16px}
     .pf-qlink{padding:9px 8px 8px;gap:4px}
     .pf-qname{font-size:11.5px}
   }
@@ -808,19 +811,24 @@
   .portal:not(.home) .pf-kwgo{margin-left:0;margin-right:auto}
   .pf-kwgo[hidden]{display:none}
   .pf-kwgo:active{opacity:.8}
-  /* ---------- 상단 한 줄 대분류 · 하위 종목 드롭다운 ---------- */
-  .pf-catbar{background:var(--paper);border-top:1px solid var(--line)}
+  /* ---------- 상단 한 줄 대분류 · 하위 종목 드롭다운 ----------
+     만점각 시그니처 색(--catbar: 라이트 #1d3f68 네이비) 풀-와이드 바로 배경을 깝니다.
+     네이비 위에서 알약 버튼은 반투명 흰색, 호버는 더 밝게, 열림/선택 상태는 흰 바탕+네이비 글자로 뒤집습니다. */
+  .pf-catbar{background:var(--catbar);border-top:0;color:var(--catbar-ink)}
   .pf-catbar-in{position:relative;max-width:960px;margin:0 auto;padding:0 14px}
-  .pf-cats{display:flex;align-items:center;justify-content:center;justify-content:safe center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:7px 0 8px;scrollbar-width:none;-ms-overflow-style:none}
+  .pf-cats{display:flex;align-items:center;justify-content:center;justify-content:safe center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 0 9px;scrollbar-width:none;-ms-overflow-style:none}
   .pf-cats::-webkit-scrollbar{display:none}
   .pf-cat{flex:0 0 auto;display:flex}
-  .pf-catbtn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.015em;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;line-height:1.15;white-space:nowrap;cursor:pointer;box-shadow:0 1px 1px rgba(30,45,35,.04);transition:border-color .12s,background .12s,color .12s}
-  .pf-catbtn .pf-chev{flex:0 0 auto;color:var(--ink-3);transition:transform .16s}
-  .pf-catbtn:hover{border-color:var(--accent);color:var(--ink)}
-  .pf-catbtn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
-  .pf-catbtn[aria-expanded="true"] .pf-chev{transform:rotate(180deg)}
-  .pf-catbtn.on{background:var(--pass);border-color:var(--pass);color:var(--card)}
-  .pf-catbtn.on .pf-chev{color:var(--card);opacity:.85}
+  .pf-catbtn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.015em;color:var(--catbar-ink);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:7px 13px;line-height:1.15;white-space:nowrap;cursor:pointer;box-shadow:none;transition:border-color .12s,background .12s,color .12s}
+  .pf-catbtn .pf-chev{flex:0 0 auto;color:rgba(255,255,255,.82);transition:transform .16s}
+  .pf-catbtn:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.62);color:var(--catbar-ink)}
+  .pf-catbtn:hover .pf-chev{color:var(--catbar-ink)}
+  .pf-catbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .pf-catbtn[aria-expanded="true"]{background:var(--catbar-on);border-color:var(--catbar-on);color:var(--catbar-onink)}
+  .pf-catbtn[aria-expanded="true"] .pf-chev{color:var(--catbar-onink);transform:rotate(180deg)}
+  .pf-catbtn.on{background:var(--catbar-on);border-color:var(--catbar-on);color:var(--catbar-onink)}
+  .pf-catbtn.on .pf-chev{color:var(--catbar-onink);opacity:1}
+  .pf-catbtn.on[aria-expanded="true"] .pf-chev{transform:rotate(180deg)}
   .pf-catdrop{position:absolute;top:100%;left:0;z-index:30;min-width:238px;max-width:min(320px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-2);border-radius:15px;padding:6px;box-shadow:0 16px 38px rgba(16,46,33,.16),0 2px 6px rgba(16,46,33,.06)}
   .pf-catdrop[hidden]{display:none}
   .pf-catdrop-t{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--ink-3);padding:6px 9px 4px}
@@ -841,7 +849,7 @@
     .pf-sicon{left:16px}
     .pf-searchgo{width:40px;height:40px;right:6px}
     .pf-catbar-in{padding:0 10px}
-    .pf-cats{gap:5px;padding:6px 0 7px}
+    .pf-cats{gap:5px;padding:7px 0 8px}
     .pf-catbtn{font-size:12px;padding:6px 11px}
     .pf-catdrop{min-width:218px}
     .portal:not(.home) .pf-searchbox input{height:48px;font-size:13.5px;padding:0 54px 0 42px}
@@ -1068,15 +1076,6 @@
           <button type="button" class="pf-kwgo" id="pfKwGo" data-act="pfKwGo" hidden>🔎 문제 내용 검색하기 →</button>
         </div>
         <div class="pf-home-extra" id="pfHomeExtra">
-          <div class="pf-stats" id="pfStats" role="group" aria-label="만점각 수록 규모">
-            <div class="pf-stat"><b id="pfStatExams">–</b><span>회차</span></div>
-            <div class="pf-stat"><b id="pfStatQs">–</b><span>문항</span></div>
-            <div class="pf-stat"><b id="pfStatSubj">–</b><span>종목</span></div>
-          </div>
-          <div class="pf-cta">
-            <button type="button" class="pf-cta-main" id="pfCtaRandom" data-tool="random" data-subj="">🎲 랜덤 모의고사 바로 풀기</button>
-            <a class="pf-cta-sub" id="pfLatest" href="./">최신 회차 풀기 →</a>
-          </div>
           <nav class="pf-quick" aria-label="인기 종목 바로가기">
             <div class="pf-quick-h">인기 종목 바로가기</div>
             <div class="pf-quick-list" id="pfQuickList"></div>
@@ -5813,47 +5812,24 @@
     showPortal();
   }
 
-  /* ---------- 홈 첫 화면: 규모 지표 · 최신 회차 · 인기 종목 바로가기 ----------
-     숫자는 모두 availExams() 의 실제 데이터에서 계산한다. 포털은 hidden 상태로 시작해
-     showPortal() 에서 값이 채워진 뒤 한 번에 보이므로 잘못된 숫자가 잠깐 보이지 않는다. */
+  /* ---------- 홈 첫 화면: 인기 종목 바로가기 ----------
+     회차 수는 availExams(subj) 의 실제 데이터에서 계산한다. */
   var PF_QUICK = ["sm", "kw", "kr", "kp", "nh", "", "c1", "iz"];
   function renderHomeExtras(){
-    var ax = availExams();
-    if (!ax.length) return;
-    var qsum = 0, seenSubj = {}, nSubj = 0;
-    ax.forEach(function(e){
-      qsum += (e.count || 0);
-      var sj = examSubjOf(e);
-      if (!seenSubj[sj]){ seenSubj[sj] = 1; nSubj++; }
-    });
-    var se = document.getElementById("pfStatExams"); if (se) se.textContent = ax.length.toLocaleString();
-    var sq = document.getElementById("pfStatQs"); if (sq) sq.textContent = qsum.toLocaleString();
-    var ss = document.getElementById("pfStatSubj"); if (ss) ss.textContent = nSubj.toLocaleString();
-    var latest = null;
-    ax.forEach(function(e){ if (!latest || String(e.date) > String(latest.date)) latest = e; });
-    var la = document.getElementById("pfLatest");
-    if (la && latest){
-      la.href = pingURL(latest.date, examSubjOf(latest));
-      var mm = /제\s*\d+\s*회/.exec(latest.name || latest.label || "");
-      var tag = examNameOf(latest) + (mm ? " " + mm[0].replace(/\s+/g, "") : (latest.round ? " " + latest.round : ""));
-      la.textContent = "최신 회차 풀기 · " + tag + " →";
-      la.title = (latest.name || latest.title || tag) + " 바로 풀기";
-    }
     var ql = document.getElementById("pfQuickList");
-    if (ql){
-      var html = "";
-      PF_QUICK.forEach(function(code){
-        var subj = subjFromUrlCode(code);
-        if (subj === null || subj === undefined) return;
-        var cfg = randomCfg(subj);
-        var n = availExams(subj).length;
-        if (!cfg || !n) return;
-        var uc = subjUrlCode(subj);
-        html += '<a class="pf-qlink" href="?subject=' + encodeURIComponent(uc) + '" data-pf-jump="' + esc(uc) + '">'
-          + '<span class="pf-qname">' + esc(cfg.label) + '</span><span class="pf-qn">' + n + '회</span></a>';
-      });
-      ql.innerHTML = html;
-    }
+    if (!ql) return;
+    var html = "";
+    PF_QUICK.forEach(function(code){
+      var subj = subjFromUrlCode(code);
+      if (subj === null || subj === undefined) return;
+      var cfg = randomCfg(subj);
+      var n = availExams(subj).length;
+      if (!cfg || !n) return;
+      var uc = subjUrlCode(subj);
+      html += '<a class="pf-qlink" href="?subject=' + encodeURIComponent(uc) + '" data-pf-jump="' + esc(uc) + '">'
+        + '<span class="pf-qname">' + esc(cfg.label) + '</span><span class="pf-qn">' + n + '회</span></a>';
+    });
+    ql.innerHTML = html;
   }
 
   function showPortal(msg){
