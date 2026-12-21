@@ -219,7 +219,7 @@
   .qtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
   .qtop .crumb{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
   .qtop .pts{font-size:11px;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
-  .stem{font-size:16.5px;line-height:1.6;font-weight:600;letter-spacing:-.01em;padding-bottom:12px}
+  .stem{font-size:16.5px;line-height:1.6;font-weight:600;letter-spacing:-.01em;padding-bottom:12px;white-space:pre-line}
   .stem .qn{font-family:"Barlow Condensed",sans-serif;font-size:19px;color:var(--seal);margin-right:6px;font-weight:600}
   figure.fig{margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;overflow:hidden}
   figure.fig img{margin:0 auto;max-height:280px;width:auto;object-fit:contain}
@@ -228,7 +228,7 @@
   .opts{margin-bottom:6px}
   .opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px;transition:background .12s,border-color .12s}
   .opt .bub{flex:0 0 25px;height:25px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:13px;font-family:"Barlow Condensed",sans-serif;color:var(--ink-2)}
-  .opt .txt{flex:1;font-size:15px;line-height:1.5}
+  .opt .txt{flex:1;font-size:15px;line-height:1.5;white-space:pre-line}
   .opt .txt img{max-height:104px;width:auto;margin:2px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px}
   .opt.on{border-color:var(--accent);background:var(--sel)}
   .opt.on .bub{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -337,7 +337,7 @@
   .rstar.on{color:#c8912b}
   .rcard .stem{font-size:15.5px;padding-bottom:10px}
   .ropts{margin:0 0 10px}
-  .ropt{display:flex;gap:9px;padding:7px 10px;border-radius:9px;font-size:14px;line-height:1.5;margin-bottom:4px;border:1px solid transparent}
+  .ropt{display:flex;gap:9px;padding:7px 10px;border-radius:9px;font-size:14px;line-height:1.5;margin-bottom:4px;border:1px solid transparent;white-space:pre-line}
   .ropt .bub{flex:0 0 20px;font-family:"Barlow Condensed",sans-serif;color:var(--ink-3)}
   .ropt.correct{background:rgba(27,106,74,.1);border-color:rgba(27,106,74,.35)}
   .ropt.correct .bub{color:var(--pass)}
@@ -652,8 +652,8 @@
   .nbtop .nbv{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid}
   .nbtop .nbv.x{color:var(--seal);border-color:var(--seal)}
   .nbtop .nbv.st{color:#c8912b;border-color:#c8912b}
-  .nbstem{font-size:15px;font-weight:600;line-height:1.55;margin-bottom:9px}
-  .nbopt{display:flex;gap:9px;padding:7px 10px;border-radius:9px;font-size:13.5px;line-height:1.5;margin-bottom:4px;border:1px solid transparent;width:100%;text-align:left;color:inherit;background:transparent}
+  .nbstem{font-size:15px;font-weight:600;line-height:1.55;margin-bottom:9px;white-space:pre-line}
+  .nbopt{display:flex;gap:9px;padding:7px 10px;border-radius:9px;font-size:13.5px;line-height:1.5;margin-bottom:4px;border:1px solid transparent;width:100%;text-align:left;color:inherit;background:transparent;white-space:pre-line}
   .nbopt.pick:active{background:var(--sel)}
   .nbopt.correct{background:rgba(27,106,74,.1);border-color:rgba(27,106,74,.35)}
   .nbopt.correct .bub{color:var(--pass)}
@@ -1107,7 +1107,7 @@
   var PKEY = "";
   var NQ = 0;
   var IMGBASE = "";
-  var BUB = ["", "\u2460", "\u2461", "\u2462", "\u2463"];
+  var BUB = ["", "\u2460", "\u2461", "\u2462", "\u2463", "\u2464"];
   var SUBJ = [null,
     {n:"산업안전관리론", s:"산업안전관리론"},
     {n:"인간공학 및 시스템안전공학", s:"인간공학"},
@@ -1934,7 +1934,7 @@
     if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
 
     h += '<div class="opts">';
-    for (var i=1;i<=4;i++) h += optionHTML(q, i, "quiz");
+    for (var i=1;i<=q.o.length;i++) h += optionHTML(q, i, "quiz");
     h += '</div>';
 
     if (S.res){
@@ -2082,7 +2082,7 @@
       if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
 
       h += '<ul class="ropts">';
-      for (var i=1;i<=4;i++){
+      for (var i=1;i<=q.o.length;i++){
         var cls = "ropt", mark = "";
         if (i === q.a){ cls += " correct"; mark = '<span class="mark">\uc815\ub2f5</span>'; }
         if (i === mine && mine !== q.a){ cls += " mine"; mark = '<span class="mark">\ub0b4 \ub2f5</span>'; }
@@ -4047,7 +4047,7 @@
     if (picked) h += '<span class="nbv ' + (picked === q.a ? "" : "x") + '" style="' + (picked === q.a ? "color:var(--pass);border-color:var(--pass)" : "") + '">' + (picked === q.a ? "정답" : "오답") + '</span>';
     h += '</div><div class="nbstem">' + esc(q.q) + '</div>';
     if (q.f) h += '<figure class="fig"><img src="' + imgBase(q) + q.f + '" alt="문제 자료"></figure>';
-    for (var i = 1; i <= 4; i++){
+    for (var i = 1; i <= q.o.length; i++){
       var cls = "nbopt", mk = "";
       if (open){
         if (i === q.a){ cls += " correct"; mk = '<span class="mk">정답</span>'; }
@@ -4179,7 +4179,7 @@
       + '<span class="ntag">' + esc(fmtDate(it.date)) + ' · ' + esc(subjName(it.subj, q.s)) + '</span></div>'
       + '<div class="nbstem">' + hl(q.q, it.term) + '</div>';
     if (q.f) h += '<figure class="fig"><img src="' + base + q.f + '" alt="문제 자료"></figure>';
-    for (var i = 1; i <= 4; i++){
+    for (var i = 1; i <= q.o.length; i++){
       var cls = "nbopt" + (i === q.a ? " correct" : "");
       var body = (q.oi && q.oi[i-1]) ? '<img src="' + base + q.oi[i-1] + '" alt="보기 ' + i + '">' : hl(q.o[i-1], it.term);
       h += '<div class="' + cls + '"><span class="bub">' + BUB[i] + '</span><span>' + body + '</span>'
