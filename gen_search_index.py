@@ -21,7 +21,6 @@ questions.js 를 하나씩(동시 3개) 내려받아 훑느라 15~30초 이상 �
   이어서 실행하므로 04:10 자동 구축에서도 함께 갱신된다.
 """
 import base64
-import glob
 import json
 import os
 import re
@@ -113,7 +112,6 @@ def build(out_path=OUT, verbose=True):
     exams = available_exams()
     vocab = {}
     qid = 0
-    files = []
     for date, subj, count in exams:
         p = questions_path(date, subj)
         if not os.path.exists(p):
@@ -121,7 +119,6 @@ def build(out_path=OUT, verbose=True):
         qs = load_exams(p)
         if len(qs) != count:
             raise SystemExit("문항 수 불일치: %s (%d != %d)" % (p, len(qs), count))
-        files.append(p)
         for q in qs:
             toks = set()
             for w in haystack(q).split():

@@ -9,7 +9,10 @@
 """
 import json
 import os
+import sys
 from datetime import datetime, timezone, timedelta
+
+sys.dont_write_bytecode = True   # gen_search_index import 시 __pycache__ 를 남기지 않는다
 
 BASE = "https://manjeomgak.com/"
 HERE = os.path.dirname(os.path.abspath(__file__))
