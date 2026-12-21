@@ -402,23 +402,18 @@
   /* ---------- portal ---------- */
   .portal{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper)}
   .portal[hidden]{display:none}
-  /* 첫 화면: 세로·가로 중앙에 로고+검색창, 목록이 열리면 위로 올라감 */
-  .pf-main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(6px,2.4vh,26px) 16px clamp(10px,3vh,34px);transition:padding .34s cubic-bezier(.2,.7,.2,1)}
+  /* 첫 화면: 위에서부터 차곡차곡 — 로고+검색창을 첫 화면 위쪽에 두고 그 아래에 규모 지표·바로 풀기·인기 종목.
+     목록이 열리면(portal:not(.home)) 로고와 홈 전용 블록이 접히고 검색창만 위에 남습니다 */
+  .pf-main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:clamp(8px,2.2vh,22px) 16px clamp(10px,2.4vh,22px);transition:padding .34s cubic-bezier(.2,.7,.2,1)}
   .portal:not(.home) .pf-main{flex:0 0 auto;justify-content:flex-start;padding:14px 16px 4px}
   .portal.home .pf-brand{display:none}
   .portal.home .pf-top{background:transparent;border-bottom:0}
   .portal.home .pf-top-in{justify-content:flex-end;padding-top:14px}
-  /* 첫 화면: 상단 바·푸터는 모두 흐름 안에 두고, 그 사이 남은 공간의 정중앙에 로고+검색창을 둡니다.
-     (예전에는 상단·푸터를 position:absolute 로 띄웠는데, 아이폰처럼 화면이 낮은 기기에서
-      푸터가 본문·종목 칩 위로 겹쳐 그려지는 문제가 있어 흐름 배치로 바꿨습니다 — 절대 겹치지 않습니다) */
+  /* 첫 화면: 상단 바·푸터는 모두 흐름 안에 둡니다 (position:absolute 로 띄우지 않아 겹치지 않습니다) */
   .portal.home{position:relative}
   .portal.home .pf-top{position:static;z-index:30}
-  .portal.home .pf-foot{position:static;margin-top:0;flex:0 0 auto}
-  .portal.home .pf-main{padding:clamp(8px,3vh,40px) 16px clamp(6px,2vh,24px)}
-  /* 화면이 아주 낮을 때는 가운데 정렬 대신 위에서부터 차곡차곡 쌓아 스크롤로 읽습니다 */
-  @media (max-height:640px){
-    .portal.home .pf-main{justify-content:flex-start;padding:10px 16px 18px}
-  }
+  .portal.home .pf-foot{position:static;margin-top:auto;flex:0 0 auto}
+  .portal.home .pf-main{padding:clamp(10px,2.2vh,20px) 16px clamp(12px,2.4vh,20px)}
   .pf-head{background:linear-gradient(180deg,var(--card),var(--paper-2));border-bottom:3px double var(--ink);padding:26px 18px 18px}
   .pf-head .inner{max-width:960px;margin:0 auto}
   .pf-brand{display:flex;align-items:center;gap:13px}
@@ -481,6 +476,42 @@
   .pf-foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
   .portal.home .pf-foot{border-top:0;padding-top:8px}
   .pf-note{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.7}
+  /* ---------- 홈 첫 화면: 규모 지표 · 바로 풀기 · 인기 종목 ---------- */
+  .portal:not(.home) .pf-home-extra{display:none}
+  .pf-home-extra{width:100%;max-width:620px;margin:18px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .pf-stats{display:flex;width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .pf-stat{flex:1 1 0;min-width:0;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:1px}
+  .pf-stat+.pf-stat{border-left:1px solid var(--line)}
+  .pf-stat b{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:600;line-height:1.05;color:var(--ink);letter-spacing:.01em}
+  .pf-stat span{font-size:11px;font-weight:600;color:var(--ink-3)}
+  .pf-cta{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:430px}
+  .pf-cta-main{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;letter-spacing:-.01em;cursor:pointer;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
+  .pf-cta-main:active{transform:scale(.99);opacity:.94}
+  .pf-cta-sub{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;padding:2px 4px;text-align:center;line-height:1.4}
+  .pf-cta-sub:hover{border-bottom-color:var(--accent)}
+  .pf-quick{width:100%}
+  .pf-quick-h{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);text-align:left;margin:0 2px 7px}
+  .pf-quick-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  @media (min-width:640px){ .pf-quick-list{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .pf-qlink{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 10px 9px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);line-height:1.25;transition:border-color .12s,transform .1s;-webkit-tap-highlight-color:transparent}
+  .pf-qlink:hover{border-color:var(--line-2)}
+  .pf-qlink:active{transform:scale(.99);background:var(--paper-2)}
+  .pf-qname{font-size:12.5px;font-weight:800;letter-spacing:-.02em;word-break:keep-all;text-align:left}
+  .pf-qn{flex:0 0 auto;font-family:"Barlow Condensed",sans-serif;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+  /* ---------- 회차 카드 보강: 난이도 칩 · 시험 구성 한 줄 · 정렬 ---------- */
+  .pf-card-info{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.45;letter-spacing:-.01em}
+  .pf-card-info .pf-ci{white-space:nowrap}
+  .pf-listbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+  .pf-listbar .pf-count{margin:0}
+  .pf-sort{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-3);flex:0 0 auto}
+  .pf-sort select{font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 8px;line-height:1.2}
+  .pf-sort select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  @media (max-width:430px){
+    .pf-home-extra{margin-top:14px;gap:12px}
+    .pf-stat b{font-size:22px}
+    .pf-qlink{padding:9px 8px 8px;gap:4px}
+    .pf-qname{font-size:11.5px}
+  }
   /* 목록이 열렸을 때만 연도 필터·회차 수·회차 카드를 보입니다 */
   .pf-list[hidden]{display:none}
   .pf-list{padding:14px 0 34px}
@@ -759,7 +790,7 @@
   .pf-wordmark .pf-tgt{font-size:28px;letter-spacing:0;transform:translateY(1px)}
   .pf-tagline{font-size:14.5px;color:var(--ink-2);margin-top:9px;letter-spacing:-.01em}
   .portal:not(.home) .pf-logo{max-height:0;opacity:0;transform:translateY(-12px);pointer-events:none}
-  .pf-searchform{width:100%;max-width:600px;margin:34px auto 0}
+  .pf-searchform{width:100%;max-width:600px;margin:20px auto 0}
   .portal:not(.home) .pf-searchform{max-width:100%;margin:0}
   .pf-searchbox{position:relative;width:100%}
   .pf-searchbox input{-webkit-appearance:none;appearance:none;width:100%;height:58px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 64px 0 52px;font-size:15.5px;font-family:inherit;box-shadow:0 1px 2px rgba(30,45,35,.05),0 10px 26px rgba(30,45,35,.07);transition:height .3s,box-shadow .15s,border-color .15s}
@@ -805,7 +836,7 @@
     .pf-wordmark{font-size:35px}
     .pf-wordmark .pf-tgt{font-size:23px}
     .pf-tagline{font-size:13px;margin-top:7px}
-    .pf-searchform{margin-top:26px}
+    .pf-searchform{margin-top:16px}
     .pf-searchbox input{height:52px;font-size:14px;padding:0 58px 0 44px}
     .pf-sicon{left:16px}
     .pf-searchgo{width:40px;height:40px;right:6px}
@@ -1036,6 +1067,21 @@
           </div>
           <button type="button" class="pf-kwgo" id="pfKwGo" data-act="pfKwGo" hidden>🔎 문제 내용 검색하기 →</button>
         </div>
+        <div class="pf-home-extra" id="pfHomeExtra">
+          <div class="pf-stats" id="pfStats" role="group" aria-label="만점각 수록 규모">
+            <div class="pf-stat"><b id="pfStatExams">–</b><span>회차</span></div>
+            <div class="pf-stat"><b id="pfStatQs">–</b><span>문항</span></div>
+            <div class="pf-stat"><b id="pfStatSubj">–</b><span>종목</span></div>
+          </div>
+          <div class="pf-cta">
+            <button type="button" class="pf-cta-main" id="pfCtaRandom" data-tool="random" data-subj="">🎲 랜덤 모의고사 바로 풀기</button>
+            <a class="pf-cta-sub" id="pfLatest" href="./">최신 회차 풀기 →</a>
+          </div>
+          <nav class="pf-quick" aria-label="인기 종목 바로가기">
+            <div class="pf-quick-h">인기 종목 바로가기</div>
+            <div class="pf-quick-list" id="pfQuickList"></div>
+          </nav>
+        </div>
       </div>
     </section>
   </main>
@@ -1061,7 +1107,16 @@
         <div class="pf-rndwrap" id="pfRnd" hidden></div>
         <div class="pf-years" id="pfYears"></div>
       </div>
-      <div class="pf-count" id="pfCount"></div>
+      <div class="pf-listbar">
+        <div class="pf-count" id="pfCount"></div>
+        <label class="pf-sort" for="pfSort">정렬
+          <select id="pfSort" aria-label="회차 정렬">
+            <option value="default">기본순</option>
+            <option value="new">최신순</option>
+            <option value="old">오래된순</option>
+          </select>
+        </label>
+      </div>
       <div class="pf-guide" id="pfGuide" hidden></div>
       <div class="pf-grid" id="pfGrid"></div>
     </div>
@@ -5445,6 +5500,49 @@
     showPortal();
   }
 
+  /* ---------- 홈 첫 화면: 규모 지표 · 최신 회차 · 인기 종목 바로가기 ----------
+     숫자는 모두 availExams() 의 실제 데이터에서 계산한다. 포털은 hidden 상태로 시작해
+     showPortal() 에서 값이 채워진 뒤 한 번에 보이므로 잘못된 숫자가 잠깐 보이지 않는다. */
+  var PF_QUICK = ["sm", "kw", "kr", "kp", "nh", "", "c1", "iz"];
+  function renderHomeExtras(){
+    var ax = availExams();
+    if (!ax.length) return;
+    var qsum = 0, seenSubj = {}, nSubj = 0;
+    ax.forEach(function(e){
+      qsum += (e.count || 0);
+      var sj = examSubjOf(e);
+      if (!seenSubj[sj]){ seenSubj[sj] = 1; nSubj++; }
+    });
+    var se = document.getElementById("pfStatExams"); if (se) se.textContent = ax.length.toLocaleString();
+    var sq = document.getElementById("pfStatQs"); if (sq) sq.textContent = qsum.toLocaleString();
+    var ss = document.getElementById("pfStatSubj"); if (ss) ss.textContent = nSubj.toLocaleString();
+    var latest = null;
+    ax.forEach(function(e){ if (!latest || String(e.date) > String(latest.date)) latest = e; });
+    var la = document.getElementById("pfLatest");
+    if (la && latest){
+      la.href = pingURL(latest.date, examSubjOf(latest));
+      var mm = /제\s*\d+\s*회/.exec(latest.name || latest.label || "");
+      var tag = examNameOf(latest) + (mm ? " " + mm[0].replace(/\s+/g, "") : (latest.round ? " " + latest.round : ""));
+      la.textContent = "최신 회차 풀기 · " + tag + " →";
+      la.title = (latest.name || latest.title || tag) + " 바로 풀기";
+    }
+    var ql = document.getElementById("pfQuickList");
+    if (ql){
+      var html = "";
+      PF_QUICK.forEach(function(code){
+        var subj = subjFromUrlCode(code);
+        if (subj === null || subj === undefined) return;
+        var cfg = randomCfg(subj);
+        var n = availExams(subj).length;
+        if (!cfg || !n) return;
+        var uc = subjUrlCode(subj);
+        html += '<a class="pf-qlink" href="?subject=' + encodeURIComponent(uc) + '" data-pf-jump="' + esc(uc) + '">'
+          + '<span class="pf-qname">' + esc(cfg.label) + '</span><span class="pf-qn">' + n + '회</span></a>';
+      });
+      ql.innerHTML = html;
+    }
+  }
+
   function showPortal(msg){
     var portal = document.getElementById("portal");
     portal.hidden = false;
@@ -5453,7 +5551,7 @@
     app.innerHTML = "";
     app.style.display = "none";
     if (allExams().length){
-      renderExamChips(); renderYears(); renderGrid();
+      renderExamChips(); renderYears(); renderGrid(); renderHomeExtras();
     } else {
       document.getElementById("pfGrid").innerHTML =
         '<div class="pf-empty">회차 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';
@@ -5470,11 +5568,24 @@
   }
 
   document.addEventListener("click", function(e){
-    var t = e.target.closest("[data-pf-range]");
+    var t = e.target.closest ? e.target.closest("[data-pf-range]") : null;
     if (!t) return;
     PF.range = t.getAttribute("data-pf-range");
     renderYears();
     renderGrid();
+  });
+
+  /* 홈 인기 종목 바로가기: 링크는 ?subject= 주소를 갖고, 일반 클릭은 페이지를 다시 읽지 않고
+     기존 종목 화면 열기(pfPickExam)를 그대로 쓴다 (새 탭·우클릭은 링크 그대로 동작) */
+  document.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-pf-jump]") : null;
+    if (!t) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button != null && e.button !== 0)) return;
+    var subj = subjFromUrlCode(t.getAttribute("data-pf-jump") || "");
+    var nm = (subj === null) ? "" : examNameForSubj(subj);
+    if (!nm) return;
+    e.preventDefault();
+    pfPickExam(nm);
   });
 
   document.addEventListener("click", function(e){
