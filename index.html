@@ -4787,7 +4787,7 @@
   };
 
   /* ---------------- portal ---------------- */
-  var PF = { range: "all", q: "", exam: "", draft: "", catOpen: "" };
+  var PF = { range: "all", q: "", exam: "", draft: "", catOpen: "", sort: "default" };
 
   function fmtDate(d){ return d.slice(0, 4) + "." + d.slice(4, 6) + "." + d.slice(6, 8); }
 
@@ -4982,6 +4982,10 @@
         var hay = (e.date + e.label + fmtDate(e.date) + (e.round || "") + (e.title || "")).replace(/\s+/g, "").toLowerCase();
         return hay.indexOf(q) >= 0;
       });
+    }
+    if (PF.sort === "new" || PF.sort === "old"){
+      var dir = (PF.sort === "new") ? -1 : 1;
+      out = out.slice().sort(function(a, b){ return String(a.date).localeCompare(String(b.date)) * dir; });
     }
     return out;
   }
@@ -5380,16 +5384,38 @@
 
   function levelCls(lv){ return lv === "기본" ? "lv1" : (lv === "실전" ? "lv2" : (lv === "심화" ? "lv3" : "")); }
 
+  /* 회차 카드에 붙는 시험 구성 — 회차 메타(e.perSubj·totalSec·subjects) → 종목 설정(RANDOM_CFG) 순으로 계산 */
+  function examCardMeta(e){
+    var cfg = randomCfg(examSubjOf(e)) || {};
+    var per = (e.perSubj != null) ? e.perSubj : cfg.perSubj;
+    var nsubj = 0;
+    if (e.subjects && e.subjects.length > 1) nsubj = e.subjects.length - 1;
+    else if (Array.isArray(per)) nsubj = per.length - 1;
+    else if (per > 0 && e.count > 0) nsubj = Math.round(e.count / per);
+    else if (cfg.subjects && cfg.subjects.length > 1) nsubj = cfg.subjects.length - 1;
+    var sec = (e.totalSec != null) ? e.totalSec : cfg.totalSec;
+    var min = (sec > 0) ? Math.round(sec / 60) : 0;
+    var parts = [];
+    if (nsubj > 0) parts.push(nsubj + "과목");
+    if (e.count > 0) parts.push(e.count + "문항");
+    if (min > 0) parts.push(min + "분");
+    return { text: parts.join(" · "), nsubj: nsubj, min: min };
+  }
+
   function examCardHTML(e){
     var avail = e.available !== false;
     var multi = examNames().length > 1;
+    var meta = examCardMeta(e);
+    var lvChip = avail
+      ? (e.level ? '<span class="pf-chip ' + levelCls(e.level) + '">난이도 ' + esc(e.level) + '</span>'
+                 : '<span class="pf-chip">실제 기출</span>')
+      : '';
     var badges = (multi ? '<span class="pf-chip">' + esc(examNameOf(e)) + '</span>' : '')
-      + (avail ? '<span class="pf-chip">' + (e.count || 100) + '문항</span>' : '')
+      + lvChip
       + (e.explain ? '<span class="pf-chip exp">해설집</span>'
                    : (avail ? '<span class="pf-chip noexp">해설 없음</span>' : ''))
       + (e.restored ? '<span class="pf-chip res">복원중</span>' : '')
       + (e.legacy ? '<span class="pf-chip legacy">구과목</span>' : '')
-      + (e.level ? '<span class="pf-chip ' + levelCls(e.level) + '">' + esc(e.level) + '</span>' : '')
       + (e.selfMade ? '<span class="pf-chip">자체 출제</span>' : '')
       + (profPass(e.date) ? '<span class="pf-chip pass">🏅 합격</span>' : '');
     var inner = (e.name
@@ -5397,6 +5423,7 @@
         : '<div class="pf-card-h"><span class="pf-date">' + fmtDate(e.date) + '</span>'
           + '<span class="pf-round">' + esc(e.round || "") + '</span></div>')
       + '<div class="pf-card-m">' + badges + '</div>'
+      + (avail && meta.text ? '<div class="pf-card-info"><span class="pf-ci">' + esc(meta.text) + '</span></div>' : '')
       + '<div class="pf-card-b">'
       + (avail ? '<span class="pf-go">실전 풀기</span><span class="pf-arrow">→</span>'
                : '<span class="pf-go">자료 준비 중</span><span class="pf-arrow">·</span>')
@@ -5552,6 +5579,7 @@
     app.style.display = "none";
     if (allExams().length){
       renderExamChips(); renderYears(); renderGrid(); renderHomeExtras();
+      var ssel = document.getElementById("pfSort"); if (ssel) ssel.value = PF.sort;
     } else {
       document.getElementById("pfGrid").innerHTML =
         '<div class="pf-empty">회차 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';
@@ -5572,6 +5600,13 @@
     if (!t) return;
     PF.range = t.getAttribute("data-pf-range");
     renderYears();
+    renderGrid();
+  });
+
+  /* 회차 목록 정렬: 기본순(수록 순서) · 최신순 · 오래된순 */
+  document.addEventListener("change", function(e){
+    if (!e.target || e.target.id !== "pfSort") return;
+    PF.sort = e.target.value || "default";
     renderGrid();
   });
 
