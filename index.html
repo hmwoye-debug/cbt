@@ -721,8 +721,9 @@
 
   /* ---------- 푸터 필수 안내 링크 ---------- */
   .pf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 7px;margin:11px 0 9px}
-  .pf-links button{font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:7px 11px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .pf-links button:active{background:var(--sel)}
+  .pf-links button,.pf-links a{font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:7px 11px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;display:inline-block}
+  .pf-links button:active,.pf-links a:active{background:var(--sel)}
+  .modal .mbtns a.btn{text-decoration:none}
   .pf-foot-line{font-size:12px;color:var(--ink-3)}
   .pf-copy{font-size:11px;color:var(--ink-3);letter-spacing:.01em;margin-top:2px}
   .pf-mail{font-size:11.5px;color:var(--ink-3);margin-top:2px}
@@ -1068,10 +1069,11 @@
   <footer class="pf-foot">
     <div class="pf-foot-line">만점각 🎯 · 무료 자격증 기출 · NCS 실전 모의고사</div>
     <nav class="pf-links" aria-label="사이트 안내">
-      <button type="button" data-info="about">사이트 소개</button>
-      <button type="button" data-info="rights">저작권 및 삭제 요청</button>
-      <button type="button" data-info="privacy">개인정보처리방침</button>
-      <button type="button" data-info="contact">문의 · 오류 신고</button>
+      <a href="about.html">사이트 소개</a>
+      <a href="terms.html">이용약관</a>
+      <a href="terms.html#rights">저작권 및 삭제 요청</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의 · 오류 신고</a>
     </nav>
     <div class="pf-copy">© 2026 만점각 · 누구나 무료로 이용할 수 있는 자격증 · NCS 학습 서비스입니다.</div>
     <div class="pf-mail">문의: <a href="mailto:hmwoye@gmail.com">hmwoye@gmail.com</a></div>
@@ -2450,7 +2452,7 @@
         + '<div class="k">6. 문의·삭제 요청</div>'
         + '<p>저장된 랭킹·댓글의 삭제를 원하시면 <a href="https://github.com/hmwoye-debug/cbt/issues" target="_blank" rel="noopener">GitHub 이슈</a> 또는 <a href="mailto:hmwoye@gmail.com">hmwoye@gmail.com</a>으로 알려 주세요. 확인 후 지체 없이 처리합니다.</p>'
         + '<p class="tiny2">이메일로 문의하실 때는 보내신 메일 주소가 함께 전달되며, 문의 응대 목적에만 사용합니다.</p>'
-        + '<p class="tiny2">시행일 2026년 12월 17일. 내용이 바뀌면 이 화면에 먼저 알립니다.</p>'
+        + '<p class="tiny2">시행일 2026년 12월 21일 (최초 시행 2026년 12월 17일). 내용이 바뀌면 이 화면에 먼저 알립니다.</p>'
     },
     contact: {
       t: "문의 · 오류 신고",
@@ -2464,11 +2466,14 @@
     }
   };
 
+  var INFO_HREF = { about: "about.html", rights: "terms.html#rights", privacy: "privacy.html", contact: "contact.html" };
   function openInfoPage(key){
     var p = INFO_PAGES[key];
     if (!p) return;
+    var href = INFO_HREF[key] || "";
     openModal('<h3>' + p.t + '</h3><div class="infobody">' + p.b + '</div>'
-      + '<div class="mbtns"><button class="btn quiet wide" data-act="closeModal">닫기</button></div>', "lg");
+      + '<div class="mbtns">' + (href ? '<a class="btn ghost wide" href="' + href + '">별도 페이지로 열기</a>' : '')
+      + '<button class="btn quiet wide" data-act="closeModal">닫기</button></div>', "lg");
   }
 
   /* ---------- rendering ---------- */

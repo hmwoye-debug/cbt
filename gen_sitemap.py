@@ -1,17 +1,33 @@
 #!/usr/bin/env python3
-"""exam/index.js를 읽어 sitemap.xml을 생성한다.
+"""exams/index.js 등을 읽어 sitemap.xml을 생성한다.
 
-- 홈(https://manjeomgak.com/)은 항상 포함
-- available: true 인 회차만 ?exam={date} 형식으로 포함
+- 홈(https://manjeomgak.com/)과 정적 안내 페이지(about·terms·privacy·contact)
+- 종목 화면: ?subject={코드} (산업안전산업기사는 기본 종목이라 san)
+- 회차 화면: available: true 인 회차만 ?exam={날짜} (&subject={코드})
+- lastmod 는 모든 URL 공통으로 **실제 수정일(오늘, KST)** — 자체 출제 회차 날짜(2026-12-17~31)처럼
+  미래 날짜를 lastmod 로 쓰지 않는다. 회차 날짜(?exam=) 자체는 그대로 둔다.
 """
 import json
 import os
-from datetime import date
+from datetime import datetime, timezone, timedelta
 
 BASE = "https://manjeomgak.com/"
 HERE = os.path.dirname(os.path.abspath(__file__))
-INDEX_JS = os.path.join(HERE, "exams", "index.js")
+EXAMS_DIR = os.path.join(HERE, "exams")
+INDEX_JS = os.path.join(EXAMS_DIR, "index.js")
 OUT = os.path.join(HERE, "sitemap.xml")
+
+STATIC_PAGES = [
+    ("about.html", "0.6", "monthly"),
+    ("terms.html", "0.4", "monthly"),
+    ("privacy.html", "0.4", "monthly"),
+    ("contact.html", "0.4", "monthly"),
+]
+
+
+def today_kst():
+    """실제 수정일 — 서버 시간대와 무관하게 한국 날짜(UTC+9)로 오늘 날짜를 구한다."""
+    return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
 
 
 def load_exams(path=INDEX_JS):
@@ -21,66 +37,63 @@ def load_exams(path=INDEX_JS):
     return json.loads(src[start:end])
 
 
+def subject_codes():
+    """exams/ 아래 종목 폴더(예: c1, sm, iz…) 목록. 산업안전산업기사는 최상위(exams/index.js)라 코드 ""."""
+    out = []
+    for name in sorted(os.listdir(EXAMS_DIR)):
+        p = os.path.join(EXAMS_DIR, name, "index.js")
+        if os.path.isdir(os.path.join(EXAMS_DIR, name)) and os.path.exists(p):
+            out.append(name)
+    return out
+
+
 def load_other_subjects():
     """다른 종목(컴활 1급·공기업 NCS 등) 회차 목록. 없으면 빈 목록."""
     out = []
-    for subj in ("c1", "c2", "iz", "j3", "sm", "kw", "kr", "kp", "nh", "ex", "np", "lh", "ic", "kh", "kg", "cw", "ka", "hi", "ko"):
-        p = os.path.join(HERE, "exams", subj, "index.js")
-        if not os.path.exists(p):
-            continue
-        for e in load_exams(p):
+    for subj in subject_codes():
+        for e in load_exams(os.path.join(EXAMS_DIR, subj, "index.js")):
             if e.get("available"):
                 e["subj"] = subj
                 out.append(e)
     return out
 
 
-def main():
-    exams = [e for e in load_exams() if e.get("available")]
-    others = load_other_subjects()
-    # 가장 최근 회차 = 마지막 수정 시점으로 사용
-    newest = max(e["date"] for e in exams)
-    lastmod = f"{newest[:4]}-{newest[4:6]}-{newest[6:8]}"
-
-    rows = [
+def url_block(loc, lastmod, changefreq, priority):
+    return [
         "  <url>",
-        f"    <loc>{BASE}</loc>",
+        f"    <loc>{loc}</loc>",
         f"    <lastmod>{lastmod}</lastmod>",
-        "    <changefreq>daily</changefreq>",
-        "    <priority>1.0</priority>",
+        f"    <changefreq>{changefreq}</changefreq>",
+        f"    <priority>{priority}</priority>",
         "  </url>",
     ]
 
+
+def main():
+    lastmod = today_kst()
+    exams = [e for e in load_exams() if e.get("available")]
+    others = load_other_subjects()
+
+    rows = []
+
+    # 1) 홈
+    rows += url_block(BASE, lastmod, "daily", "1.0")
+
+    # 2) 정적 안내 페이지 (독립 URL 정책 페이지)
+    for name, prio, freq in STATIC_PAGES:
+        rows += url_block(BASE + name, lastmod, freq, prio)
+
+    # 3) 종목 화면 (?subject=)
+    rows += url_block(BASE + "?subject=san", lastmod, "weekly", "0.9")
+    for subj in subject_codes():
+        if any(e["subj"] == subj for e in others):
+            rows += url_block(f"{BASE}?subject={subj}", lastmod, "weekly", "0.9")
+
+    # 4) 회차 화면 (?exam=) — 산업안전산업기사(기본 종목)는 subject 없이
     for e in sorted(exams, key=lambda x: x["date"], reverse=True):
-        d = e["date"]
-        rows += [
-            "  <url>",
-            f"    <loc>{BASE}?exam={d}</loc>",
-            f"    <lastmod>{d[:4]}-{d[4:6]}-{d[6:8]}</lastmod>",
-            "    <changefreq>monthly</changefreq>",
-            "    <priority>0.8</priority>",
-            "  </url>",
-        ]
-
-    xml = "\n".join([
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        *rows,
-        "</urlset>",
-        "",
-    ])
-    with open(OUT, "w", encoding="utf-8") as fp:
-        fp.write(xml)
+        rows += url_block(f"{BASE}?exam={e['date']}", lastmod, "monthly", "0.8")
     for e in sorted(others, key=lambda x: x["date"], reverse=True):
-        d = e["date"]
-        rows += [
-            "  <url>",
-            f"    <loc>{BASE}?exam={d}&amp;subject={e['subj']}</loc>",
-            f"    <lastmod>{d[:4]}-{d[4:6]}-{d[6:8]}</lastmod>",
-            "    <changefreq>monthly</changefreq>",
-            "    <priority>0.7</priority>",
-            "  </url>",
-        ]
+        rows += url_block(f"{BASE}?exam={e['date']}&amp;subject={e['subj']}", lastmod, "monthly", "0.7")
 
     xml = "\n".join([
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -91,8 +104,9 @@ def main():
     ])
     with open(OUT, "w", encoding="utf-8") as fp:
         fp.write(xml)
-    print(f"sitemap.xml: {len(exams) + len(others) + 1} URLs (exams available={len(exams)}, "
-          f"other subjects={len(others)}, generated {date.today()})")
+    total = 1 + len(STATIC_PAGES) + 1 + len({e["subj"] for e in others}) + len(exams) + len(others)
+    print(f"sitemap.xml: {total} URLs (exams available={len(exams)}, other subjects={len(others)}, "
+          f"lastmod={lastmod})")
 
 
 if __name__ == "__main__":
