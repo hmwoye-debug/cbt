@@ -615,6 +615,7 @@
   .validchip{display:block;font-size:11.5px;line-height:1.5;margin:0 0 14px;padding:8px 11px;border-radius:9px;text-align:center}
   .validchip.ok{color:var(--pass);background:rgba(27,106,74,.08);border:1px solid rgba(27,106,74,.3)}
   .validchip.no{color:#8a6b1f;background:rgba(255,226,122,.22);border:1px solid rgba(200,145,43,.45)}
+  .hgg-basis{font-size:11.5px;line-height:1.6;color:var(--ink-2);margin:8px 0 0;padding:8px 10px;background:var(--paper-2);border:1px solid var(--line);border-radius:9px}
 
   /* ---------- 학습 도구 (랜덤·통합 오답노트·키워드 검색) ---------- */
   .tools{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 13px}
@@ -3022,11 +3023,15 @@
     if (profC) return profC;
     var p = profLoad();
     var recs = p.attempts.slice().sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
-    var valid = 0, validRounds = 0, answered = 0, invalid = 0, perSum = [0,0,0,0,0,0], perN = 0, byDate = {};
+    var valid = 0, validRounds = 0, validRecs = [], answered = 0, invalid = 0, perSum = [0,0,0,0,0,0], perN = 0, byDate = {};
     recs.forEach(function(a){
       var ans = Math.max(0, parseInt(a.answered, 10) || 0);
       answered += ans;
-      if (a.valid){ valid += ans; validRounds++; } else invalid++;
+      /* 채점을 마쳤더라도 유효 기준(5분 이상·정답률 25% 초과)을 못 채운 기록은
+         성적표 수치(합격증·채점 완료·총 풀이·과목별 평균)에서 뺍니다. 회차별 기록에는 ‘미반영’으로 남습니다. */
+      if (!a.valid){ invalid++; return; }
+      valid += ans; validRounds++;
+      validRecs.push(a);
       var per = Array.isArray(a.per) ? a.per : [0,0,0,0,0];
       for (var s = 1; s <= 5; s++) perSum[s] += Math.max(0, parseInt(per[s-1], 10) || 0);
       perN++;
@@ -3043,7 +3048,7 @@
     var pct = nx ? Math.max(3, Math.min(100, Math.round((valid - tier.min) / (nx.min - tier.min) * 100))) : 100;
     var subj = [];
     for (var s2 = 1; s2 <= 5; s2++) subj[s2] = perN ? Math.round(perSum[s2] / perN * 50) / 10 : 0;
-    profC = { p:p, recs:recs, valid:valid, validRounds:validRounds, answered:answered, invalid:invalid, certs:certs,
+    profC = { p:p, recs:recs, validRecs:validRecs, valid:valid, validRounds:validRounds, answered:answered, invalid:invalid, certs:certs,
               passDates:byDate, tier:tier, next:nx, pct:pct, subj:subj, tried:perN };
     return profC;
   }
@@ -3066,6 +3071,7 @@
       nq: NQ,
       total: parseInt(r.total, 10) || 0,
       per: (r.per || [0,0,0,0,0,0]).slice(1),
+      sn: (function(){ var a = []; for (var s = 1; s <= NSUBJ; s++) a.push(perQOf(s)); return a; })(),
       answered: answered,
       elapsed: Math.round(r.elapsed || 0),
       pass: !!r.pass,
@@ -3142,11 +3148,12 @@
       h += tierGuideHTML(t.name);
       h += '<div class="statrow">'
          + '<div><span>합격증</span><b>' + g.certs.length + '</b></div>'
-         + '<div><span>채점한 횟수</span><b>' + g.recs.length + '</b></div>'
-         + '<div><span>총 풀이</span><b>' + fmtNum(g.answered) + '</b></div>'
+         + '<div><span>채점 완료</span><b>' + g.validRounds + '</b></div>'
+         + '<div><span>총 풀이</span><b>' + fmtNum(g.valid) + '</b></div>'
          + '</div>';
+      h += '<div class="hgg-basis">📌 성적표 수치는 <b>채점 완료 회차(5분 이상 · 정답률 25% 초과)</b>만 집계했어요. 합격증·컬러 등급·과목별 평균 정답률도 같은 기준이에요.</div>';
       if (g.invalid){
-        h += '<div class="validchip no" style="margin:10px 0 0">⏱️ 5분 미만 또는 정답률 25% 이하 기록 ' + g.invalid + '회는 랭킹·등급에 반영되지 않았습니다</div>';
+        h += '<div class="validchip no" style="margin:10px 0 0">⏱️ 5분 미만 또는 정답률 25% 이하 기록 ' + g.invalid + '회는 등급·성적표·랭킹 집계에서 빠졌어요. 아래 회차별 기록에 ‘미반영’으로 남아 있어요.</div>';
       }
 
       h += '<div class="hgg-sec"><h3>🏅 합격증 컬렉션 <span style="font-weight:400;color:var(--ink-3)">' + g.certs.length + '장</span></h3><div class="certs">';
@@ -3167,23 +3174,34 @@
       h += '</div></div>';
 
       var fams = [];
-      g.recs.forEach(function(a){ var k = a.subj || ""; if (fams.indexOf(k) < 0) fams.push(k); });
-      h += '<div class="hgg-sec"><h3>과목별 평균 정답률 <span style="font-weight:400;color:var(--ink-3)">채점 ' + g.tried + '회 기준</span></h3>';
+      g.validRecs.forEach(function(a){ var k = a.subj || ""; if (fams.indexOf(k) < 0) fams.push(k); });
+      h += '<div class="hgg-sec"><h3>과목별 평균 정답률 <span style="font-weight:400;color:var(--ink-3)">채점 완료 ' + g.validRounds + '회 기준</span></h3>';
+      if (!g.validRounds){
+        h += '<div class="card" style="padding:14px;font-size:12.5px;line-height:1.6;color:var(--ink-2)">아직 채점 완료 회차가 없어요. 5분 이상 풀고 정답률 25%를 넘겨 채점하면 여기에 과목별 평균 정답률이 쌓입니다.</div>';
+      }
       fams.forEach(function(fam){
-        var cnt = 0, sum = {};
-        g.recs.forEach(function(a){
+        var cnt = 0, pctSum = {};
+        var cfgf = randomCfg(fam);
+        var nsub = (cfgf && cfgf.subjects && cfgf.subjects.length) ? cfgf.subjects.length - 1 : 5;
+        g.validRecs.forEach(function(a){
           if ((a.subj || "") !== fam) return;
           cnt++;
           var per = Array.isArray(a.per) ? a.per : [];
-          for (var i = 0; i < per.length; i++) sum[i + 1] = (sum[i + 1] || 0) + (Math.max(0, parseInt(per[i], 10) || 0));
+          for (var i = 0; i < per.length; i++){
+            var t = i + 1;
+            /* 회차를 채점할 때 저장해 둔 과목별 문항 수(sn)를 우선 사용 — 없으면 종목 설정값, 그래도 없으면 20문항 */
+            var qn = (Array.isArray(a.sn) && a.sn[i]) ? a.sn[i]
+                    : ((cfgf && cfgf.perSubj) ? (Array.isArray(cfgf.perSubj) ? (cfgf.perSubj[t] || 0) : cfgf.perSubj) : 20);
+            if (!qn) continue;
+            var got = Math.max(0, parseInt(per[i], 10) || 0);
+            pctSum[t] = (pctSum[t] || 0) + (got / qn * 100);
+          }
         });
-        var cfgf = randomCfg(fam);
-        var nsub = (cfgf && cfgf.subjects && cfgf.subjects.length) ? cfgf.subjects.length - 1 : 5;
         h += '<div class="card" style="padding:14px;margin-bottom:10px">'
           + (fams.length > 1 ? '<div class="muted" style="font-size:11.5px;font-weight:800;margin-bottom:8px">' + esc(examTitleOf(fam)) + '</div>' : '')
           + '<div class="subj">';
         for (var s = 1; s <= nsub; s++){
-          var pct = cnt ? Math.round((sum[s] || 0) / cnt / 20 * 100) : 0;
+          var pct = cnt ? Math.max(0, Math.min(100, Math.round((pctSum[s] || 0) / cnt))) : 0;
           h += '<div class="sr"><span class="nm">' + s + '과목 ' + esc(subjName(fam, s)) + '</span>'
              + '<span class="bb"><i style="width:' + Math.max(2, Math.min(100, pct)) + '%"></i></span>'
              + '<span class="pc" style="color:' + (pct < 40 ? 'var(--seal)' : 'var(--ink)') + '">' + pct + '%</span></div>';
