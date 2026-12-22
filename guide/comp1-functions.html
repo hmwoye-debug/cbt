@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>컴활 1급 2과목 스프레드시트 빈출 함수 총정리 | INDEX·MATCH부터 SUMIFS·배열수식까지 | 만점각 시험 가이드</title>
+<meta name="description" content="컴활 1급 필기 2과목에서 반복 출제되는 INDEX·MATCH, OFFSET, CHOOSE, SMALL·LARGE, SUMIFS·배열수식과 채우기 $ 고정 규칙, 계산·텍스트·날짜 함수 함정을 정리했습니다.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="만점각">
+<meta name="theme-color" content="#1d3f68">
+<link rel="canonical" href="https://manjeomgak.com/guide/comp1-functions.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="만점각 🎯">
+<meta property="og:title" content="컴활 1급 2과목 스프레드시트 빈출 함수 총정리 | INDEX·MATCH부터 SUMIFS·배열수식까지 | 만점각 시험 가이드">
+<meta property="og:description" content="컴활 1급 필기 2과목에서 반복 출제되는 INDEX·MATCH, OFFSET, CHOOSE, SMALL·LARGE, SUMIFS·배열수식과 채우기 $ 고정 규칙, 계산·텍스트·날짜 함수 함정을 정리했습니다.">
+<meta property="og:url" content="https://manjeomgak.com/guide/comp1-functions.html">
+<meta property="og:image" content="https://manjeomgak.com/og-image.png">
+<meta property="article:published_time" content="2026-12-22T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-22T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="컴활 1급 2과목 스프레드시트 빈출 함수 총정리 | INDEX·MATCH부터 SUMIFS·배열수식까지 | 만점각 시험 가이드">
+<meta name="twitter:description" content="컴활 1급 필기 2과목에서 반복 출제되는 INDEX·MATCH, OFFSET, CHOOSE, SMALL·LARGE, SUMIFS·배열수식과 채우기 $ 고정 규칙, 계산·텍스트·날짜 함수 함정을 정리했습니다.">
+<!-- Google tag (gtag.js) — GA4 만점각 웹 스트림 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F8QTK51RYM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F8QTK51RYM');
+</script>
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "컴활 1급 2과목 스프레드시트 빈출 함수 총정리 | INDEX·MATCH부터 SUMIFS·배열수식까지", "description": "컴활 1급 필기 2과목에서 반복 출제되는 INDEX·MATCH, OFFSET, CHOOSE, SMALL·LARGE, SUMIFS·배열수식과 채우기 $ 고정 규칙, 계산·텍스트·날짜 함수 함정을 정리했습니다.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "만점각"}, "publisher": {"@type": "Organization", "name": "만점각", "logo": {"@type": "ImageObject", "url": "https://manjeomgak.com/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://manjeomgak.com/guide/comp1-functions.html"}, "image": "https://manjeomgak.com/og-image.png"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><img src="../logo.png" alt="" width="26" height="26"><span>만점각 🎯</span></a>
+  <nav class="topnav" aria-label="사이트 안내">
+    <a href="../">홈</a><a href="./">가이드</a><a href="../about.html">소개</a><a href="../contact.html">문의</a>
+  </nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="위치"><a href="../">홈</a> › <a href="./">시험 가이드</a> › <span>컴퓨터활용능력 1급</span></nav>
+<article class="doc">
+<div class="metaline"><span class="badge cert">자격증</span><span>컴퓨터활용능력 1급</span><span>·</span><span>읽는 시간 7분</span><span>·</span><span>2026-12-22</span></div>
+<h1>컴활 1급 2과목 스프레드시트 빈출 함수 총정리 | INDEX·MATCH부터 SUMIFS·배열수식까지</h1>
+<p>컴퓨터활용능력 1급 필기 2과목은 <strong>스프레드시트 일반(엑셀)</strong> 20문항입니다. 3과목과 함께 60문항 60분에 들어가 있어서 한 문항에 쓸 수 있는 시간은 1분 남짓이고, 시험지에는 수식의 결과를 묻는 문항이 매 회차 5~7개씩 나옵니다. 함수 이름을 아는 것과 <strong>결과값을 정확히 계산하는 것</strong>은 다른 문제라서, 여기서 갈리는 경우가 많아요. 이 글은 최근 기출에서 반복해서 나오는 함수와 계산 함정만 모았습니다.</p>
+<div class="summary">
+<p class="sumh">3줄 요약</p>
+<p>① 2과목 20문항은 <strong>함수·수식 5~7문항</strong>, 피벗/부분합/정렬/필터 4~5문항, 차트·인쇄·화면 6~8문항으로 나뉩니다.</p>
+<p>② 수식 문제는 <strong>INDEX+MATCH, OFFSET, CHOOSE, SMALL/LARGE, SUMIFS·배열수식</strong> 다섯 갈래에서 거의 나옵니다.</p>
+<p>③ 채우기 수식은 <strong>“채우는 방향의 반대쪽을 $로 고정”</strong> 한 줄만 잡으면 절반이 풀립니다.</p>
+</div>
+<h2>1. 위치를 찾아 값을 꺼내는 함수</h2>
+<p>“아래 시트에서 수식의 결과로 옳지 않은 것은?” 유형에 쓰이는 도구들입니다. 함수마다 <strong>무엇을 반환하는지</strong>만 정확히 구분하면 됩니다.</p>
+<div class="tablewrap"><table>
+<tr><th>함수</th><th>반환하는 값</th><th>예</th></tr>
+<tr><td>VLOOKUP(값, 범위, 열번호, 0)</td><td>범위의 <strong>첫 열</strong>에서 값을 찾아 같은 행의 n번째 열</td><td>세로로 늘어선 표</td></tr>
+<tr><td>HLOOKUP(값, 범위, 행번호, 0)</td><td>범위의 <strong>첫 행</strong>에서 찾아 같은 열의 n번째 행</td><td>가로로 늘어선 표</td></tr>
+<tr><td>INDEX(범위, 행, 열)</td><td>범위 안 <strong>그 위치의 값</strong></td><td>좌표로 꺼내기</td></tr>
+<tr><td>MATCH(값, 범위, 0)</td><td>그 값이 범위에서 몇 번째인지(<strong>행·열 번호</strong>)</td><td>INDEX와 짝</td></tr>
+<tr><td>OFFSET(기준, 행, 열, 높이, 너비)</td><td>기준에서 <strong>이동한 위치의 셀·범위</strong></td><td>OFFSET(A1:A6,2,2,1,1) → C3</td></tr>
+<tr><td>CHOOSE(번호, 값1, 값2 …)</td><td>번호 번째 값</td><td>CHOOSE(3,C2,C3,C4) → C4</td></tr>
+<tr><td>CELL("row", 셀)</td><td>그 셀의 <strong>행 번호</strong></td><td>CELL("row",B3) → 3</td></tr>
+<tr><td>TYPE(값)</td><td>숫자 1, 텍스트 2, 논리값 4, 오류값 16, 배열 64</td><td>CHOOSE(TYPE(B4),…)</td></tr>
+<tr><td>ROW(셀) / COLUMN(셀)</td><td>행 번호 / 열 번호</td><td>COLUMN(C3) → 3</td></tr>
+</table></div>
+<p>INDEX와 MATCH의 조합은 <code>INDEX(A2:D6, MATCH(A3,A2:A6,0), 3)</code>처럼 씁니다. MATCH가 <strong>행 번호</strong>를 만들고 INDEX가 그 행의 3번째 열 값을 가져옵니다. VLOOKUP과 달리 <strong>찾는 열의 왼쪽에 있는 값도 꺼낼 수 있다</strong>는 점이 단골 포인트입니다.</p>
+<p>OFFSET은 기준 셀에서 <strong>행·열만큼 이동</strong>한다는 점이 핵심입니다. OFFSET(A1:A6, 2, 2, 1, 1)은 “A1에서 2행 아래·2열 오른쪽인 C3부터 1행 1열 크기”이므로 결과는 C3 하나입니다. 이동량이 0이면 기준 자리 그대로라는 것도 같이 기억해 두세요.</p>
+<h2>2. 순위·크기 함수</h2>
+<p>SMALL(범위, k)는 작은 값부터 k번째, LARGE(범위, k)는 큰 값부터 k번째를 돌려줍니다. RANK(값, 범위, 0)은 큰 값 기준 순위, 세 번째 인수를 1이나 생략하지 않고 0으로 주면 내림차순입니다. 여기서 k 자리에 <strong>숫자를 직접 쓰지 않고 ROW·COLUMN 같은 함수를 넣는 변형</strong>이 자주 나옵니다.</p>
+<ul>
+<li>=LARGE(A1:B3, ROW(A1)) → ROW(A1)=1이라 <strong>가장 큰 값</strong></li>
+<li>=SMALL(B1:B3, COLUMN(C3)) → COLUMN(C3)=3이라 <strong>세 번째로 작은 값</strong></li>
+<li>=LARGE(A1:C3, AVERAGE({1;2;3;4;5})) → AVERAGE가 3이라 <strong>세 번째로 큰 값</strong></li>
+</ul>
+<p>이 유형은 <strong>범위가 다르면 결과가 달라진다</strong>는 것 하나로 정답이 갈립니다. 같은 k값이라도 A1:B3와 A1:C3는 들어 있는 값 자체가 다르니, 수식의 범위를 먼저 형광펜으로 표시하듯 확인하는 습관이 필요합니다.</p>
+<h2>3. 조건 집계와 배열 수식</h2>
+<p>데이터베이스 함수(DSUM·DCOUNT·DAVERAGE)는 <strong>별도의 조건 범위</strong>를 만들어야 해서 문제에 조건 표가 함께 나옵니다. 반면 SUMIFS·COUNTIFS는 인수 안에 조건을 직접 적습니다. 두 개를 섞어 놓고 “옳지 않은 것”을 묻는 게 전형적인 출제 방식입니다.</p>
+<p>배열 수식은 <code>{=SUM((조건1)*(조건2)*합계범위)}</code> 형태입니다. 조건이 참이면 1, 거짓이면 0이 곱해져서 <strong>두 조건을 모두 만족하는 행만 더해집니다</strong>. Ctrl+Shift+Enter로 입력하며, 화면에 중괄호가 보이는지가 확인 포인트입니다.</p>
+<div class="tipbox">
+<p class="tiph">$ 고정 한 줄 규칙</p>
+<p>채우는 방향의 <strong>반대쪽</strong>을 절대참조로 잡습니다. 부서명이 아래로 채워지면 열을 고정한 <strong>$A17</strong>, 직위가 오른쪽으로 채워지면 행을 고정한 <strong>B$16</strong>입니다. 둘 다 고정하는 $A$17은 채우기 문제에서 거의 오답입니다.</p>
+</div>
+<h2>4. 계산·텍스트·날짜 함수에서 틀리는 지점</h2>
+<ul>
+<li><strong>ROUND / ROUNDUP / ROUNDDOWN</strong> : ROUNDUP은 음수에서도 0에서 먼 쪽으로 올립니다. ROUNDUP(-1.1,0) = -2입니다.</li>
+<li><strong>INT / MOD</strong> : INT(-2.5) = -3(작은 쪽 정수), MOD는 나머지의 부호가 나누는 수를 따릅니다.</li>
+<li><strong>MID / LEFT / RIGHT</strong> : 시작 위치는 1부터 셉니다. LEFT(값, 2)는 앞 두 글자입니다.</li>
+<li><strong>날짜 서식</strong> : 2020-01-01은 일련번호 43831입니다. 셀에 “1-1”처럼 입력하면 날짜로 바뀌는 경우가 있어 텍스트로 넣으려면 앞에 작은따옴표를 붙입니다.</li>
+<li><strong>SUBTOTAL</strong> : 부분합·필터로 숨긴 행을 제외하고 계산합니다. 9번(SUM)은 숨긴 행 제외, 109번은 수동으로 숨긴 행까지 제외합니다.</li>
+</ul>
+<h2>5. 함수 말고도 2과목에서 나오는 것</h2>
+<p>수식 7문항을 맞혀도 나머지 13문항에서 밀리면 과락입니다. 최근 회차 기준으로 자주 나오는 순서는 <strong>차트 편집 · 매크로 기록과 보안 · 피벗 테이블 · 시나리오와 목표값 찾기 · 고급 필터 · 부분합 · 조건부 서식</strong>입니다.</p>
+<div class="tablewrap"><table>
+<tr><th>기능</th><th>시험에 나오는 형태</th></tr>
+<tr><td>피벗 테이블</td><td>행·열·값 영역 배치, 원본 데이터 갱신, 정렬과 필터</td></tr>
+<tr><td>매크로</td><td>기록 중 절대참조/상대참조, 보안 수준, 편집과 삭제, 단추 연결</td></tr>
+<tr><td>목표값 찾기</td><td>한 개의 결과값에서 입력값 하나를 역산(여러 개면 해 찾기)</td></tr>
+<tr><td>시나리오</td><td>여러 변수 조합의 결과를 요약 보고서로 비교</td></tr>
+<tr><td>고급 필터</td><td>조건 범위에 열 이름을 그대로 쓰고, 같은 행은 AND·다른 행은 OR</td></tr>
+<tr><td>부분합</td><td>정렬이 먼저, 그룹별 통계 함수 지정, 윤곽 기호로 접기</td></tr>
+<tr><td>조건부 서식</td><td>수식으로 조건 지정 시 왼쪽 위 셀 기준으로 상대·절대참조 구분</td></tr>
+</table></div>
+<h2>6. 2과목 공부 순서</h2>
+<p>엑셀을 실무에서 써 본 경험이 있다면 <strong>함수 → 피벗·부분합 → 차트·인쇄</strong> 순서가 빠릅니다. 반대로 엑셀이 처음이라면 화면·인쇄·셀 선택 같은 기본 조작을 먼저 정리해야 수식 문제도 읽힙니다. 어느 쪽이든 <strong>기출 회차를 시간 재고 60문항씩</strong> 풀어 보는 게 가장 확실합니다. 같은 유형이 회차만 바뀌어 다시 나오기 때문에, 5회차만 풀어도 반복 패턴이 눈에 들어옵니다.</p>
+<p>만점각에서는 컴퓨터활용능력 1급 기출을 <strong>3과목 60문항·60분</strong> 실제 시험 형태로 풀 수 있습니다. 문항마다 정답 포인트와 오답 함정 해설이 붙어 있어서, 틀린 문항의 수식을 그 자리에서 다시 계산해 볼 수 있습니다.</p>
+<div class="cta"><p>컴퓨터활용능력 1급 필기 기출 · 3과목 60문항 · 60분</p><a class="btn" href="https://manjeomgak.com/?subject=c1" target="_blank" rel="noopener">🎯 컴활 1급 모의고사 바로 풀기</a><p class="sub">만점각에서 실제 시험 기준으로 기출 모의고사를 무료로 풀어 보세요 · 회원가입 없음</p></div>
+<nav class="related" aria-label="관련 가이드"><h2>함께 보면 좋은 가이드</h2><ul><li><a href="comp1-basic.html"><b>컴활 1급 필기 시험 정보·과목별 공부 순서</b><span>3과목 60문항·60분, 과목당 40점 하한선. 스프레드시트 → 데이터베이스 → 컴퓨터 일반 순서.</span></a></li><li><a href="comp1-database.html"><b>컴활 1급 3과목 데이터베이스 핵심 정리 | 키 5종·정규화·SQL GROUP BY 한 번에</b><span>키 5종·정규화·SQL 집계와 GROUP BY·조인·뷰, 자주 나오는 함정.</span></a></li><li><a href="wrong-note-routine.html"><b>자격증 CBT 오답노트 활용법 &amp; 실전 모의고사 루틴</b><span>틀린 이유 네 가지 분류, 기출 3회독, 시험 2주 전 마무리 루틴.</span></a></li></ul></nav>
+</article>
+<p class="disclaimer">※ 이 글은 시험 정보와 학습법을 정리한 안내 글로, 실제 시험 일정·기준·응시료는 시행기관의 최신 공고를 확인하세요. 만점각은 개인이 운영하는 무료 학습 사이트입니다.</p>
+</main>
+<footer>
+  <div class="links"><a href="../">홈</a><a href="./">시험 가이드</a><a href="../about.html">사이트 소개</a><a href="../terms.html">이용약관</a><a href="../terms.html#rights">저작권 및 삭제 요청</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의 · 오류 신고</a></div>
+  <div>© 2026 만점각 🎯 · 무료 자격증 기출 · NCS 실전 모의고사</div>
+  <div>문의: <a href="mailto:hmwoye@gmail.com">hmwoye@gmail.com</a></div>
+</footer>
+</body>
+</html>

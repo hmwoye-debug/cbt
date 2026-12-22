@@ -18,6 +18,7 @@ BASE = "https://manjeomgak.com/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXAMS_DIR = os.path.join(HERE, "exams")
 INDEX_JS = os.path.join(EXAMS_DIR, "index.js")
+GUIDE_DIR = os.path.join(HERE, "guide")
 OUT = os.path.join(HERE, "sitemap.xml")
 
 STATIC_PAGES = [
@@ -86,6 +87,14 @@ def main():
     for name, prio, freq in STATIC_PAGES:
         rows += url_block(BASE + name, lastmod, freq, prio)
 
+    # 2-1) 시험 가이드 (/guide/) — 목록 + 개별 글
+    rows += url_block(BASE + "guide/", lastmod, "weekly", "0.8")
+    guide_pages = []
+    if os.path.isdir(GUIDE_DIR):
+        guide_pages = sorted(f for f in os.listdir(GUIDE_DIR) if f.endswith(".html") and f != "index.html")
+    for name in guide_pages:
+        rows += url_block(BASE + "guide/" + name, lastmod, "monthly", "0.7")
+
     # 3) 종목 화면 (?subject=)
     rows += url_block(BASE + "?subject=san", lastmod, "weekly", "0.9")
     for subj in subject_codes():
@@ -107,9 +116,9 @@ def main():
     ])
     with open(OUT, "w", encoding="utf-8") as fp:
         fp.write(xml)
-    total = 1 + len(STATIC_PAGES) + 1 + len({e["subj"] for e in others}) + len(exams) + len(others)
+    total = 1 + len(STATIC_PAGES) + 1 + len(guide_pages) + 1 + len({e["subj"] for e in others}) + len(exams) + len(others)
     print(f"sitemap.xml: {total} URLs (exams available={len(exams)}, other subjects={len(others)}, "
-          f"lastmod={lastmod})")
+          f"guide={1 + len(guide_pages)}, lastmod={lastmod})")
 
     # 문제 키워드 검색 인덱스도 이어서 갱신한다 (04:10 자동 구축이 이 스크립트를 실행하므로 새 회차까지 자동 반영).
     # 인덱스만 다시 만들 때는 python3 gen_search_index.py 를 따로 실행하면 된다.
