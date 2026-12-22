@@ -1787,6 +1787,45 @@
   function haveVarPer(){ for (var s = 2; s <= NSUBJ; s++){ if (perQOf(s) !== perQOf(1)) return true; } return false; }
   function imgBase(q){ return (q && q._ib) || IMGBASE; }
   function srcLabel(q){ var pre = META.selfMade ? "자체 출제" : "기출 "; if (META.selfMade) return pre; return (q && q._src) ? (pre + fmtDate(q._src)) : (pre + (META.dateShort || "")); }
+
+  /* ---------- GA4 주요 이벤트 계측 (전송 전용·개인정보 없음, gtag 차단 시에도 조용히 무시) ---------- */
+  function trackEvent(name, params){
+    try{
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    }catch(e){}
+  }
+  function gaExamBase(){
+    var subj = examSubjOf(META);
+    var mode = META.random ? ("random-" + (META.mode || "std")) : (META.selfMade ? "selfmade" : "past");
+    return {
+      subject: subjUrlCode(subj),
+      exam_id: META.random ? "random" : (META.date || "custom"),
+      mode: mode,
+      question_count: NQ
+    };
+  }
+  function trackExamStartOnce(){
+    if (get("ga_started", "") === "1") return;
+    set("ga_started", "1");
+    trackEvent("exam_start", gaExamBase());
+  }
+  /* 가이드(/guide/) → 본체 이동 계측: 가이드 페이지가 남긴 클릭 기록을 본체 첫 화면에서 1회 전송 */
+  function trackGuideEntry(){
+    try{
+      var raw = localStorage.getItem("mg:guide_cbt");
+      if (!raw) return;
+      localStorage.removeItem("mg:guide_cbt");
+      var d = JSON.parse(raw);
+      if (!d || !d.slug) return;
+      if (Date.now() - (d.ts || 0) > 60000) return;
+      var cur = (location.pathname === "/index.html" ? "/" : location.pathname) + location.search;
+      var want = String(d.href || "/");
+      if (want === "/index.html") want = "/";
+      if (cur !== want) return;
+      trackEvent("guide_to_cbt", { guide_slug: String(d.slug).slice(0, 60), target_href: want.slice(0, 100) });
+    }catch(e){}
+  }
+
   var app = document.getElementById("app");
   var modal = document.getElementById("modal");
   var mcard = document.getElementById("mcard");
@@ -2715,6 +2754,7 @@
   function doSubmit(){
     closeModal();
     pauseTimer();
+    var firstSubmit = !S.res;
     S.res = score();
     var answered = answeredCount();
     var valid = (S.res.elapsed >= VALID_MIN_SEC) && (NQ > 0) && ((S.res.correct / NQ) > VALID_RATE);
@@ -2725,6 +2765,14 @@
     if (!META.random){
       profRecord(S.res, answered, valid);
       rankAutoSync();
+    }
+    if (firstSubmit){
+      var ep = gaExamBase();
+      ep.score = S.res.total;
+      ep.correct_count = S.res.correct;
+      ep.elapsed_sec = S.res.elapsed;
+      ep.passed = S.res.pass ? 1 : 0;
+      trackEvent("exam_submit", ep);
     }
     closeSheets();
     S.view = "result";
@@ -2746,6 +2794,7 @@
       if (alsoStars){ del("s"+i); delete S.star[i]; }
     }
     del("result"); S.res = null;
+    del("ga_started");
     S.timer = { elapsed:0, running:false, at:0 }; saveTimer();
     stopTick();
     S.idx = 0; sset("idx","0");
@@ -4135,6 +4184,12 @@
     var map = nbScanKeys();
     var keys = Object.keys(map).sort(function(a, b){ return String(map[b].date).localeCompare(String(map[a].date)); });
     NB.items = []; NB.filter = "all"; NB.hide = false;
+    (function(){
+      var seen = {}, sj = [];
+      keys.forEach(function(k){ var c = subjUrlCode(map[k].subj || ""); if (!seen[c]){ seen[c] = 1; sj.push(c); } });
+      sj.sort();
+      trackEvent("wrong_note_open", { subject: sj.length ? sj.join(",") : "none", round_count: keys.length });
+    })();
     if (!keys.length){
       body.innerHTML = '<div class="nbempty">아직 저장된 답안이 없어요.<br>회차를 하나 풀고 채점하면 틀린 문항과 별표 문항이 여기에 자동으로 모입니다.'
         + '<div class="stack" style="margin-top:16px;max-width:280px;margin-left:auto;margin-right:auto"><button class="btn primary wide" data-hggact="goPortal">회차 풀러 가기</button></div></div>';
@@ -4821,9 +4876,9 @@
       case "doSubmit": doSubmit(); break;
       case "closeModal": closeModal(); break;
       case "startNew":
-        if (answeredCount() > 0){ askReset(); } else { S.view = "quiz"; S.idx = 0; startTimer(); render(); }
+        if (answeredCount() > 0){ askReset(); } else { S.view = "quiz"; S.idx = 0; startTimer(); render(); trackExamStartOnce(); }
         break;
-      case "resume": S.view = "quiz"; if (!S.timer.running) startTimer(); render(); break;
+      case "resume": S.view = "quiz"; if (!S.timer.running) startTimer(); render(); trackExamStartOnce(); break;
       case "toggleTimer":
         if (S.res) break;
         if (S.timer.running){ pauseTimer(); } else { startTimer(); }
@@ -6063,6 +6118,7 @@
     if (!m){
       showPortal();
       if (sm || /[?&]subject=/.test(location.search)) pfApplyUrl();   /* ?subject=sm 딥링크 → 그 종목 화면 */
+      trackGuideEntry();   /* 가이드 글에서 넘어온 클릭이면 guide_to_cbt 1회 전송 */
       return;
     }
     var date = m[1];
