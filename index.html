@@ -178,7 +178,8 @@
   .lvpill.lv2{color:#8a6b1f;border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.35)}
   .lvpill.lv3{color:var(--seal);border-color:rgba(176,52,42,.5);background:rgba(176,52,42,.09)}
   .lvpill.legacy{color:#8a6b1f;border-color:rgba(200,145,43,.6);background:rgba(255,226,122,.35)}
-  .mast h1{font-family:Hahmlet,"Pretendard",serif;font-weight:700;font-size:27px;line-height:1.25;margin:5px 0 3px;letter-spacing:-.01em}
+  .mast h1{font-family:Hahmlet,"Pretendard",serif;font-weight:700;font-size:27px;line-height:1.25;margin:5px 0 3px;letter-spacing:-.01em;word-break:keep-all}
+  .pf-nw{white-space:nowrap}
   .mast .sub{font-size:12.5px;color:var(--ink-2)}
   .mast .sub b{color:var(--ink);font-weight:600}
 
@@ -446,7 +447,7 @@
   .pf-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
   .pf-rndwrap{flex:1 1 100%;display:flex}
   .pf-rndwrap[hidden]{display:none}
-  .pf-rnd{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;cursor:pointer;letter-spacing:-.01em;box-shadow:var(--shadow);transition:transform .1s,opacity .12s}
+  .pf-rnd{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;cursor:pointer;letter-spacing:-.01em;word-break:keep-all;box-shadow:var(--shadow);transition:transform .1s,opacity .12s}
   .pf-rnd:hover{opacity:.93}
   .pf-rnd:active{transform:scale(.99)}
   .pf-years{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
@@ -472,7 +473,7 @@
   .pf-date{font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:21px;font-weight:600;letter-spacing:.01em}
   .pf-round{font-size:12px;font-weight:700;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
   .pf-card-m{display:flex;gap:5px;flex-wrap:wrap;min-height:20px}
-  .pf-chip{font-size:11px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .pf-chip{font-size:11px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:keep-all}
   .pf-chip.exp{color:var(--pass);border-color:rgba(27,106,74,.4);background:rgba(27,106,74,.07)}
   .pf-chip.res{color:var(--seal);border-color:rgba(176,52,42,.4);background:rgba(176,52,42,.07)}
   .pf-chip.noexp{color:var(--ink-3)}
@@ -576,7 +577,7 @@
   .cert:before{content:"";position:absolute;inset:4px;border:1px solid #e2d5ae;border-radius:4px;pointer-events:none}
   .cert .ck{font-size:8px;letter-spacing:.3em;color:#8d6f3c;text-align:center;font-weight:800;font-family:"Barlow Condensed",sans-serif}
   .cert .ct{font-family:Hahmlet,serif;font-size:15px;text-align:center;margin:2px 0 5px;letter-spacing:.06em}
-  .cert .cc{font-size:9px;color:#7a6440;text-align:center;margin-bottom:5px;line-height:1.4}
+  .cert .cc{font-size:9px;color:#7a6440;text-align:center;margin-bottom:5px;line-height:1.4;word-break:keep-all}
   .cert .cs{font-family:"Barlow Condensed",sans-serif;font-size:27px;line-height:1;text-align:center;font-weight:600}
   .cert .cs small{font-size:11px;font-family:Pretendard,sans-serif;margin-left:2px;color:#7a6440}
   .cert .cd{font-size:8.5px;color:#7a6440;text-align:center;margin-top:4px}
@@ -833,8 +834,10 @@
   .pf-catdrop[hidden]{display:none}
   .pf-catdrop-t{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--ink-3);padding:6px 9px 4px}
   .pf-catgroup[hidden]{display:none}
-  .pf-catitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:none;border:0;border-radius:9px;padding:9px 10px;line-height:1.3;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .pf-catitem .pf-catitem-n{margin-left:auto;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11px;font-weight:700;color:var(--ink-3);padding-left:6px}
+  .pf-catitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:none;border:0;border-radius:9px;padding:9px 10px;line-height:1.3;white-space:normal;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pf-catitem .pf-catitem-t{word-break:keep-all}
+  .pf-catitem .pf-catitem-sub{display:inline-block;white-space:nowrap}
+  .pf-catitem .pf-catitem-n{margin-left:auto;flex:0 0 auto;white-space:nowrap;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11px;font-weight:700;color:var(--ink-3);padding-left:6px}
   .pf-catitem:hover{background:var(--sel)}
   .pf-catitem.on{background:var(--sel);color:var(--accent);font-weight:900}
   .pf-catitem.on .pf-catitem-n{color:var(--accent)}
@@ -1433,7 +1436,7 @@
       minExams: 4
     },
     j1: {                       /* 프로그래밍기능사(구 정보처리기능사, 2026년 개편 전 구과목) : 4과목 60문항 60분 (전자계산기 20·패키지 활용 10·PC 운영체제 20·정보통신 10), 과목별 과락 없음 · 100점 만점에 60점 이상 */
-      label: "프로그래밍기능사",
+      label: "프로그래밍기능사 (구. 정보처리기능사)",
       short: "프로그래밍기능사",
       subjects: SUBJ_J1,
       perSubj: [null, 20, 10, 20, 10],
@@ -1845,6 +1848,12 @@
   function starCount(){ return Object.keys(S.star).length; }
   function qByNo(n){ return Q[n-1]; }
   function esc(t){ return String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  /* 종목명 끝의 괄호 병기(예: "프로그래밍기능사 (구. 정보처리기능사)")를 한 덩어리로 묶어 좁은 화면에서도 괄호 안이 끊기지 않게 */
+  function subjNameHtml(nm, cls){
+    var s = String(nm == null ? "" : nm);
+    var m = /^([\s\S]+?)\s+(\([^()]+\))$/.exec(s);
+    return m ? esc(m[1]) + ' <span class="' + esc(cls) + '">' + esc(m[2]) + '</span>' : esc(s);
+  }
   function niceNote(t){
     var x = String(t || "").trim();
     x = x.replace(/^\[\s*\uad00\ub9ac\uc790\s*\uc785\ub2c8\ub2e4\.?\s*/, "");
@@ -1875,13 +1884,14 @@
 
   function masthead(){
     var nm = META.name || META.headTitle || "산업안전산업기사";
+    var nmHtml = subjNameHtml(nm, "pf-nw");
     var kick = META.kick || (META.selfMade ? ("만점각 · 자체 실전 모의고사") : ("만점각 · " + esc(META.dateNice || "") + " 필기 기출"));
     return '<div class="mast">'
       + '<div class="mast-top">' + brandHome()
       + '<a class="backlink" href="./?subject=' + encodeURIComponent(subjUrlCode(examSubjOf(META))) + '">↩ 전체 회차 목록</a>'
       + '</div>'
       + '<div class="kick">' + kick + (META.level ? ' <span class="lvpill ' + (META.legacy ? 'legacy' : levelCls(META.level)) + '">' + esc(META.level) + '</span>' : '') + '</div>'
-      + '<h1>' + esc(nm) + '</h1>'
+      + '<h1>' + nmHtml + '</h1>'
       + '<div class="sub">' + NSUBJ + '과목 ' + NQ + '문항 · ' + Math.round(TOTAL/60) + '분 · ' + esc(META.modeLabel || "실전 모의고사")
       + (META.restored ? ' · <b>복원중</b>' : '') + '</div>'
       + '</div>';
@@ -5194,7 +5204,7 @@
     if (sj === null || !randomReady(sj)){ el.hidden = true; el.innerHTML = ""; return; }
     var cfg = randomCfg(sj);
     el.hidden = false;
-    el.innerHTML = '<button type="button" class="pf-rnd" data-tool="random" data-subj="' + esc(sj) + '">🎲 ' + esc(cfg.label) + ' 랜덤 모의고사</button>';
+    el.innerHTML = '<button type="button" class="pf-rnd" data-tool="random" data-subj="' + esc(sj) + '"><span>🎲 ' + subjNameHtml(cfg.label, "pf-nw") + ' <span class="pf-nw">랜덤 모의고사</span></span></button>';
   }
 
   function examYear(e){ return parseInt(e.date.slice(0, 4), 10); }
@@ -5293,7 +5303,7 @@
                   var n = pfExamRoundCount(nm);
                   return '<button type="button" class="pf-catitem' + (on ? " on" : "") + '"'
                     + ' data-pf-catitem="' + esc(nm) + '" aria-current="' + (on ? "true" : "false") + '">'
-                    + '<span class="pf-catitem-t">' + esc(nm) + '</span>'
+                    + '<span class="pf-catitem-t">' + subjNameHtml(nm, "pf-catitem-sub") + '</span>'
                     + (n ? '<span class="pf-catitem-n">' + n + '회</span>' : '') + '</button>';
                 }).join("")
               + '</div>';
