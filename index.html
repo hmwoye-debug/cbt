@@ -5338,6 +5338,16 @@
     if (t) t.textContent = label + " 종목";
     drop.hidden = false;
     PF.catOpen = key;
+    /* 한 번에 한 대분류만 흰 바탕(열림)이 되도록, 다른 대분류 버튼에 남아 있는 열림 표시를 먼저 내립니다.
+       (예전에는 새 버튼만 aria-expanded=true로 바꾸고 이전 버튼은 그대로 두어, 마우스를
+       다른 대분류로 옮기면 이전 버튼도 흰색+위 화살표로 남는 버그가 있었습니다) */
+    var catsRow = document.getElementById("pfExamChips");
+    if (catsRow && catsRow.querySelectorAll){
+      var cbs = catsRow.querySelectorAll("[data-pf-cat]");
+      for (var ci = 0; ci < cbs.length; ci++){
+        cbs[ci].setAttribute("aria-expanded", cbs[ci].getAttribute("data-pf-cat") === key ? "true" : "false");
+      }
+    }
     /* 화면 밖으로 넘치지 않도록 대분류 버튼 아래에 붙입니다 */
     var btn = document.getElementById("pfCatBtn-" + key);
     var wrap = document.getElementById("pfCatWrap");
@@ -5354,8 +5364,6 @@
       if (left < 12) left = 12;
       drop.style.left = left + "px";
     }
-    var b2 = document.getElementById("pfCatBtn-" + key);
-    if (b2 && b2.setAttribute) b2.setAttribute("aria-expanded", "true");
   }
 
   function pfCatClose(){
@@ -5369,9 +5377,11 @@
     }
   }
 
-  function pfCatToggle(key){
+  function pfCatToggle(key, viaKey){
     if (!key) return;
-    if (PF.catOpen === key){ if (!PF_HOVER) pfCatClose(); return; }
+    /* 호버 환경(PF_HOVER)에서도 키보드(Enter/Space)로 누른 것이면 한 번 더 눌러 닫을 수 있게 합니다.
+       마우스 클릭은 호버로 이미 열린 상태이므로 그대로 열어 둡니다. */
+    if (PF.catOpen === key){ if (!PF_HOVER || viaKey) pfCatClose(); return; }
     pfCatOpen(key);
   }
 
@@ -5981,7 +5991,7 @@
   document.addEventListener("click", function(e){
     var t = e.target.closest ? e.target.closest("[data-pf-cat]") : null;
     if (!t) return;
-    pfCatToggle(t.getAttribute("data-pf-cat") || "");
+    pfCatToggle(t.getAttribute("data-pf-cat") || "", e.detail === 0);
   });
 
   /* 바깥 영역을 탭하거나 클릭하면 드롭다운을 닫습니다 */
