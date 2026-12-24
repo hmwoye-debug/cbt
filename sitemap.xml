@@ -157,6 +157,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?subject=ei</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?subject=el</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -1795,6 +1801,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20200822&amp;subject=ei</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20200822&amp;subject=el</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -1898,6 +1910,12 @@
   </url>
   <url>
     <loc>https://manjeomgak.com/?exam=20200613&amp;subject=j9k</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20200606&amp;subject=ei</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2011,6 +2029,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20190804&amp;subject=ei</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20190804&amp;subject=el</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -2089,6 +2113,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20190427&amp;subject=ei</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20190427&amp;subject=el</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -2126,6 +2156,12 @@
   </url>
   <url>
     <loc>https://manjeomgak.com/?exam=20190406&amp;subject=g9k</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20190303&amp;subject=ei</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2239,6 +2275,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20180819&amp;subject=ei</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20180819&amp;subject=el</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -2299,6 +2341,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20180428&amp;subject=ei</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20180428&amp;subject=el</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -2342,6 +2390,12 @@
   </url>
   <url>
     <loc>https://manjeomgak.com/?exam=20180407&amp;subject=g9k</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20180304&amp;subject=ei</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2461,6 +2515,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://manjeomgak.com/?exam=20170826&amp;subject=ei</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://manjeomgak.com/?exam=20170826&amp;subject=el</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -2540,6 +2600,12 @@
   </url>
   <url>
     <loc>https://manjeomgak.com/?exam=20170520&amp;subject=lb2</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manjeomgak.com/?exam=20170507&amp;subject=ei</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
