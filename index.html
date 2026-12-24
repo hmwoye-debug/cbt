@@ -6185,9 +6185,16 @@
       + (e.legacy ? '<span class="pf-chip legacy">구과목</span>' : '')
       + (e.selfMade ? '<span class="pf-chip">자체 출제</span>' : '')
       + (profPass(e.date) ? '<span class="pf-chip pass">🏅 합격</span>' : '');
-    /* 카드 제목: 회차가 있으면 '제N회'를 크게, 날짜는 아래 작은 글씨로 (2026-12-24 의광님 지시) */
+    /* 카드 제목: 회차가 있으면 회차를 크게, 날짜는 작은 글씨로 (2026-12-24 의광님 지시)
+       - 연도별 회차 자격증(국가기술자격): '2017년 3회' (시행처 표기)
+       - 통산 회차(사회복지사·공인중개사): '제24회' 그대로
+       - 회차 없는 시험(9급)·NCS 자체 출제: 날짜·name 그대로 */
     var rl = String(e.round || "").trim();
-    if (rl && !/^제/.test(rl)) rl = (/^\d+회$/.test(rl) ? '제' : '') + rl;
+    if (rl && !/^제/.test(rl)) {
+      rl = rl.replace(/^1,\s*2회/, '1·2회');
+      var yr = String(e.date || "").slice(0, 4);
+      if (yr) rl = yr + '년 ' + rl;
+    }
     var inner = (e.name
         ? '<div class="pf-card-h"><span class="pf-date">' + esc(e.name) + '</span></div>'
         : '<div class="pf-card-h"><span class="pf-date">' + (rl ? esc(rl) : fmtDate(e.date)) + '</span>'
