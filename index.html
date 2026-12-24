@@ -475,6 +475,7 @@
   .pf-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .pf-date{font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:21px;font-weight:600;letter-spacing:.01em}
   .pf-round{font-size:12px;font-weight:700;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .pf-datesub{font-size:12.5px;font-weight:600;color:var(--ink-2);font-family:"Barlow Condensed","Pretendard",sans-serif;letter-spacing:.01em;white-space:nowrap}
   .pf-card-m{display:flex;gap:5px;flex-wrap:wrap;min-height:20px}
   .pf-chip{font-size:11px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:keep-all}
   .pf-chip.exp{color:var(--pass);border-color:rgba(27,106,74,.4);background:rgba(27,106,74,.07)}
@@ -6184,10 +6185,13 @@
       + (e.legacy ? '<span class="pf-chip legacy">구과목</span>' : '')
       + (e.selfMade ? '<span class="pf-chip">자체 출제</span>' : '')
       + (profPass(e.date) ? '<span class="pf-chip pass">🏅 합격</span>' : '');
+    /* 카드 제목: 회차가 있으면 '제N회'를 크게, 날짜는 아래 작은 글씨로 (2026-12-24 의광님 지시) */
+    var rl = String(e.round || "").trim();
+    if (rl && !/^제/.test(rl)) rl = (/^\d+회$/.test(rl) ? '제' : '') + rl;
     var inner = (e.name
         ? '<div class="pf-card-h"><span class="pf-date">' + esc(e.name) + '</span></div>'
-        : '<div class="pf-card-h"><span class="pf-date">' + fmtDate(e.date) + '</span>'
-          + '<span class="pf-round">' + esc(e.round || "") + '</span></div>')
+        : '<div class="pf-card-h"><span class="pf-date">' + (rl ? esc(rl) : fmtDate(e.date)) + '</span>'
+          + (rl ? '<span class="pf-datesub">' + fmtDate(e.date) + '</span>' : '') + '</div>')
       + '<div class="pf-card-m">' + badges + '</div>'
       + (avail && meta.text ? '<div class="pf-card-info"><span class="pf-ci">' + esc(meta.text) + '</span></div>' : '')
       + '<div class="pf-card-b">'
