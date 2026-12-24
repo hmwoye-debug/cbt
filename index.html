@@ -6169,6 +6169,18 @@
     return { text: parts.join(" · "), nsubj: nsubj, min: min };
   }
 
+  /* 회차 표기 — 시행처 표기 그대로
+     - 국가기술자격(큐넷·상공회의소): '2020년 제2회' (연도별 회차)
+     - 국가전문자격(사회복지사·공인중개사): '제24회' (통산 회차)
+     - 9급 국가직·지방직: '2026년' (회차 없음) */
+  function roundTitle(e){
+    var rl = String(e.round || "").trim();
+    var yr = String(e.date || "").slice(0, 4);
+    if (rl) return /^제/.test(rl) ? rl : (yr + '년 제' + rl.replace(/^1,\s*2회/, '1·2회'));
+    if (!e.name && yr) return yr + '년';
+    return "";
+  }
+
   function examCardHTML(e){
     var avail = e.available !== false;
     var multi = examNames().length > 1;
@@ -6189,12 +6201,7 @@
        - 연도별 회차 자격증(국가기술자격): '2017년 3회' (시행처 표기)
        - 통산 회차(사회복지사·공인중개사): '제24회' 그대로
        - 회차 없는 시험(9급)·NCS 자체 출제: 날짜·name 그대로 */
-    var rl = String(e.round || "").trim();
-    if (rl && !/^제/.test(rl)) {
-      rl = rl.replace(/^1,\s*2회/, '1·2회');
-      var yr = String(e.date || "").slice(0, 4);
-      if (yr) rl = yr + '년 ' + rl;
-    }
+    var rl = roundTitle(e);
     var inner = (e.name
         ? '<div class="pf-card-h"><span class="pf-date">' + esc(e.name) + '</span></div>'
         : '<div class="pf-card-h"><span class="pf-date">' + (rl ? esc(rl) : fmtDate(e.date)) + '</span>'
@@ -6225,11 +6232,11 @@
           var rn = mm ? ("제" + mm[1] + "회" + (newest.level ? "(" + newest.level + ")" : "")) : (newest.label || "");
           txt = '<b>자체 출제 모의고사</b> · 실제 기출이 공개되지 않아 만점각이 실제 공고 기준으로 직접 출제했어요 · 최신 회차 ' + esc(rn) + ' · ' + list.length + '회차';
         } else {
-          var latest = '<b>' + esc(fmtDate(newest.date)) + (newest.round ? ' (' + esc(newest.round) + ')' : '') + '</b>';
+          var latest = '<b>' + esc(roundTitle(newest) || fmtDate(newest.date)) + ' (' + esc(fmtDate(newest.date)) + ')</b>';
           var gone = allExams().filter(function(e){ return examNameOf(e) === PF.exam && !(e.available !== false && (e.count || 0) > 0); });
           var extra = "";
           if (gone.length){
-            extra = ' · ' + gone.map(function(e){ return esc(fmtDate(e.date)) + (e.round ? ' (' + esc(e.round) + ')' : ''); }).join(', ') + ' 회차는 원본이 아직 복원되지 않아 제외했어요';
+            extra = ' · ' + gone.map(function(e){ return esc(roundTitle(e) || fmtDate(e.date)) + ' (' + esc(fmtDate(e.date)) + ')'; }).join(', ') + ' 회차는 원본이 아직 복원되지 않아 제외했어요';
           }
           txt = '최신 수록 회차 ' + latest + ' · 이후 회차는 아직 수록되지 않았어요' + extra;
         }
