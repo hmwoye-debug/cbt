@@ -1,0 +1,1 @@
+window.EXAMS_SW1=[{"date":"20260117","label":"2026년 01월 17일","round":"제24회","title":"사회복지사 1급 필기 기출문제 및 CBT 2026년 01월 17일(제24회)","count":200,"explain":true,"restored":false,"available":true,"subj":"sw1"}];
