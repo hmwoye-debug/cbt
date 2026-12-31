@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""exams/index.js 등을 읽어 sitemap.xml을 생성한다.
+"""정적 콘텐츠 페이지 중심으로 sitemap.xml을 생성한다.
 
-- 홈(https://manjeomgak.com/)과 정적 안내 페이지(about·terms·privacy·contact)
-- 종목 화면: ?subject={코드} (산업안전산업기사는 기본 종목이라 san)
-- 회차 화면: available: true 인 회차만 ?exam={날짜} (&subject={코드})
-- lastmod 는 모든 URL 공통으로 **실제 수정일(오늘, KST)** — 자체 출제 회차 날짜(2026-12-17~31)처럼
-  미래 날짜를 lastmod 로 쓰지 않는다. 회차 날짜(?exam=) 자체는 그대로 둔다.
+- 홈(https://manjeomgak.com/) — 최우선순위(1.0)
+- 정적 안내 페이지(about·contact·privacy·terms) — 0.8~0.9
+- 시험 가이드(/guide/) 목록과 개별 가이드 글 전체 — 0.8~0.9
+- 종목별 허브(?subject={코드}, 산업안전산업기사는 san) — 0.8
+- 개별 회차 화면(?exam=)은 본문이 JS로만 그려지는 얇은 URL이라 sitemap에서 제외한다.
+  (회차 페이지 파일과 주소 자체는 그대로 두고, 홈·종목 허브에서 연결된다.)
+- lastmod 는 모든 URL 공통으로 실제 수정일(오늘, KST).
 """
 import json
 import os
@@ -21,11 +23,12 @@ INDEX_JS = os.path.join(EXAMS_DIR, "index.js")
 GUIDE_DIR = os.path.join(HERE, "guide")
 OUT = os.path.join(HERE, "sitemap.xml")
 
+# 정적 콘텐츠 페이지: (파일명, 우선순위, 변경 빈도)
 STATIC_PAGES = [
-    ("about.html", "0.6", "monthly"),
-    ("terms.html", "0.4", "monthly"),
-    ("privacy.html", "0.4", "monthly"),
-    ("contact.html", "0.4", "monthly"),
+    ("about.html", "0.9", "monthly"),
+    ("contact.html", "0.8", "monthly"),
+    ("privacy.html", "0.8", "monthly"),
+    ("terms.html", "0.8", "monthly"),
 ]
 
 
@@ -42,23 +45,12 @@ def load_exams(path=INDEX_JS):
 
 
 def subject_codes():
-    """exams/ 아래 종목 폴더(예: c1, sm, iz…) 목록. 산업안전산업기사는 최상위(exams/index.js)라 코드 ""."""
+    """exams/ 아래 종목 폴더(예: c1, sm, iz…) 목록. 산업안전산업기사는 최상위(exams/index.js)라 코드 "san"."""
     out = []
     for name in sorted(os.listdir(EXAMS_DIR)):
         p = os.path.join(EXAMS_DIR, name, "index.js")
         if os.path.isdir(os.path.join(EXAMS_DIR, name)) and os.path.exists(p):
             out.append(name)
-    return out
-
-
-def load_other_subjects():
-    """다른 종목(컴활 1급·공기업 NCS 등) 회차 목록. 없으면 빈 목록."""
-    out = []
-    for subj in subject_codes():
-        for e in load_exams(os.path.join(EXAMS_DIR, subj, "index.js")):
-            if e.get("available"):
-                e["subj"] = subj
-                out.append(e)
     return out
 
 
@@ -76,7 +68,6 @@ def url_block(loc, lastmod, changefreq, priority):
 def main():
     lastmod = today_kst()
     exams = [e for e in load_exams() if e.get("available")]
-    others = load_other_subjects()
 
     rows = []
 
@@ -87,26 +78,26 @@ def main():
     for name, prio, freq in STATIC_PAGES:
         rows += url_block(BASE + name, lastmod, freq, prio)
 
-    # 2-1) 시험 가이드 (/guide/) — 목록 + 개별 글
-    rows += url_block(BASE + "guide/", lastmod, "weekly", "0.8")
+    # 3) 시험 가이드 (/guide/) — 목록 + 개별 글 전체
+    rows += url_block(BASE + "guide/", lastmod, "weekly", "0.9")
     guide_pages = []
     if os.path.isdir(GUIDE_DIR):
         guide_pages = sorted(f for f in os.listdir(GUIDE_DIR) if f.endswith(".html") and f != "index.html")
     for name in guide_pages:
-        rows += url_block(BASE + "guide/" + name, lastmod, "monthly", "0.7")
+        rows += url_block(BASE + "guide/" + name, lastmod, "monthly", "0.8")
 
-    # 3) 종목 화면 (?subject=)
-    rows += url_block(BASE + "?subject=san", lastmod, "weekly", "0.9")
+    # 4) 종목 허브(?subject=) — 산업안전산업기사(기본 종목)는 san
+    hubs = 0
+    if exams:
+        rows += url_block(BASE + "?subject=san", lastmod, "weekly", "0.8")
+        hubs += 1
     for subj in subject_codes():
-        if any(e["subj"] == subj for e in others):
-            rows += url_block(f"{BASE}?subject={subj}", lastmod, "weekly", "0.9")
+        year_exams = [e for e in load_exams(os.path.join(EXAMS_DIR, subj, "index.js")) if e.get("available")]
+        if year_exams:
+            rows += url_block(f"{BASE}?subject={subj}", lastmod, "weekly", "0.8")
+            hubs += 1
 
-    # 4) 회차 화면 (?exam=) — 산업안전산업기사(기본 종목)는 subject 없이
-    for e in sorted(exams, key=lambda x: x["date"], reverse=True):
-        rows += url_block(f"{BASE}?exam={e['date']}", lastmod, "monthly", "0.8")
-    for e in sorted(others, key=lambda x: x["date"], reverse=True):
-        rows += url_block(f"{BASE}?exam={e['date']}&amp;subject={e['subj']}", lastmod, "monthly", "0.7")
-
+    # 5) 개별 회차(?exam=)는 얇은 JS 전용 URL이라 sitemap에서 제외한다.
     xml = "\n".join([
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -116,17 +107,18 @@ def main():
     ])
     with open(OUT, "w", encoding="utf-8") as fp:
         fp.write(xml)
-    total = 1 + len(STATIC_PAGES) + 1 + len(guide_pages) + 1 + len({e["subj"] for e in others}) + len(exams) + len(others)
-    print(f"sitemap.xml: {total} URLs (exams available={len(exams)}, other subjects={len(others)}, "
-          f"guide={1 + len(guide_pages)}, lastmod={lastmod})")
+    total = 1 + len(STATIC_PAGES) + 1 + len(guide_pages) + hubs
+    print(f"sitemap.xml: {total} URLs (home=1, static={len(STATIC_PAGES)}, guide={1 + len(guide_pages)}, "
+          f"subject hubs={hubs}; individual exam URLs omitted, lastmod={lastmod})")
 
     # 문제 키워드 검색 인덱스도 이어서 갱신한다 (04:10 자동 구축이 이 스크립트를 실행하므로 새 회차까지 자동 반영).
     # 인덱스만 다시 만들 때는 python3 gen_search_index.py 를 따로 실행하면 된다.
-    try:
-        import gen_search_index
-        gen_search_index.build()
-    except Exception as e:
-        raise SystemExit(f"search-index.json 생성 실패: {e}")
+    if "--skip-search-index" not in sys.argv:
+        try:
+            import gen_search_index
+            gen_search_index.build()
+        except Exception as e:
+            raise SystemExit(f"search-index.json 생성 실패: {e}")
 
 
 if __name__ == "__main__":

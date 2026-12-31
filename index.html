@@ -939,12 +939,91 @@
   .modal .infobody .tiny2{font-size:11.5px;color:var(--ink-3);line-height:1.65}
   .sk{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--paper-2) 25%,var(--line) 37%,var(--paper-2) 63%);background-size:400% 100%;animation:skp 1.1s ease infinite}
   @keyframes skp{0%{background-position:100% 0}100%{background-position:0 0}}
+
+  /* ---------- 초기 정적 소개 본문 (JS가 앱을 그리면 숨김) ---------- */
+  #seoStatic[hidden]{display:none}
+  .ss{background:var(--paper);color:var(--ink);min-height:100vh;padding-bottom:6px}
+  .ss-top{background:var(--card);border-bottom:1px solid var(--line)}
+  .ss-top-in{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .ss-brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:Hahmlet,"Pretendard",serif;font-weight:700;font-size:18px}
+  .ss-brand img{display:block}
+  .ss-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+  .ss-nav a{color:var(--ink-2);font-weight:700;text-decoration:none}
+  .ss-nav a:hover{text-decoration:underline}
+  .ss-wrap{max-width:900px;margin:0 auto;padding:22px 18px 8px}
+  .ss-hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 16px;box-shadow:var(--shadow);margin:0 0 18px}
+  .ss-hero h1{font-family:Hahmlet,"Pretendard",serif;font-size:27px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em;word-break:keep-all}
+  .ss-hero p{font-size:15px;line-height:1.82;color:var(--ink-2);margin:0 0 10px}
+  .ss-hero strong{color:var(--ink);font-weight:800}
+  .ss h2{font-family:Hahmlet,"Pretendard",serif;font-size:21px;line-height:1.4;margin:30px 0 12px;padding:2px 0 2px 12px;border-left:5px solid var(--accent);letter-spacing:-.01em}
+  .ss h3{font-size:16px;font-weight:800;line-height:1.5;margin:18px 0 8px;color:var(--accent)}
+  .ss p,.ss li{font-size:14.5px;line-height:1.8}
+  .ss p{margin:0 0 10px}
+  .ss a{color:var(--accent)}
+  .ss ul.ss-list{list-style:disc;padding-left:20px;margin:6px 0 12px}
+  .ss ul.ss-list li{margin:4px 0}
+  .ss-cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;margin:0 0 12px;box-shadow:var(--shadow)}
+  .ss-cat h3{margin:0 0 8px}
+  .ss-cat p{font-size:13.5px;color:var(--ink-2);margin:0 0 8px}
+  .ss-links{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+  .ss-links li{font-size:13px;margin:0;line-height:1.4}
+  .ss-links a{display:inline-block;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;background:var(--paper)}
+  .ss-links a:hover{border-color:var(--accent)}
+  .ss-links .n{color:var(--ink-3);font-weight:600;font-size:11.5px;margin-left:4px}
+  .ss-guides{display:grid;grid-template-columns:1fr;gap:0 18px;list-style:none;padding:0;margin:0}
+  @media(min-width:720px){.ss-guides{grid-template-columns:1fr 1fr}}
+  .ss-guides li{margin:0;padding:7px 0;border-bottom:1px dashed var(--line);line-height:1.6}
+  .ss-guides a{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;line-height:1.55}
+  .ss-guides a:hover{text-decoration:underline}
+  .ss-faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 12px;box-shadow:var(--shadow)}
+  .ss-faq h3{color:var(--ink);margin:14px 0 4px;font-size:15.5px}
+  .ss-faq p{margin:0 0 6px;color:var(--ink-2)}
+  .ss-foot{max-width:900px;margin:16px auto 0;padding:16px 18px 26px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);text-align:center;line-height:1.9}
+  .ss-foot a{color:var(--ink-2);font-weight:700;text-decoration:none;margin:0 5px}
+  @media(max-width:420px){.ss-hero h1{font-size:22px}.ss h2{font-size:18px}.ss-wrap{padding:16px 14px 8px}.ss-hero{padding:18px 16px 12px}}
 </style>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5459852720419332"
      crossorigin="anonymous"></script>
 </head>
 <body>
+<section class="ss" id="seoStatic" aria-label="만점각 소개">
+  <header class="ss-top"><div class="ss-top-in">
+    <a class="ss-brand" href="./"><img src="logo.png" alt="" width="26" height="26"><span>만점각 🎯</span></a>
+    <nav class="ss-nav" aria-label="사이트 안내"><a href="guide/">시험 가이드</a><a href="about.html">사이트 소개</a><a href="contact.html">문의</a><a href="terms.html">이용약관</a></nav>
+  </div></header>
+  <div class="ss-wrap">
+    <div class="ss-hero">
+      <h1>만점각 🎯 — 무료 자격증 기출 · 공기업 NCS 실전 모의고사</h1>
+      <p>만점각은 자격증 필기 기출문제와 공기업 NCS 모의고사를 <strong>회원가입·결제 없이 무료로</strong> 실제 시험처럼 풀어 볼 수 있는 온라인 CBT 사이트입니다. 자격증 43종목과 공기업 NCS 15개 기관, 모두 <strong>58종목 · 1,427회차</strong>의 기출·모의고사를 문항·정답·그림 그대로 옮겨 회차별 실전 모의고사로 제공합니다.</p>
+      <p>시험을 고르고 회차를 누르면 실제 시험 기준에 맞춘 타이머와 OMR 답안지가 열리고, 제출하면 <strong>자동 채점 · 과목별 과락 판정 · 3단 해설</strong>이 이어집니다. 틀린 문항은 통합 오답노트에 모아 다시 풀 수 있고, 내 성적표와 랭킹, 기출 키워드 검색, 공학용 계산기, 랜덤 모의고사까지 한 화면에서 쓸 수 있습니다.</p>
+    </div>
+    <h2>만점각에서 할 수 있는 것</h2>
+    <ul class="ss-list">
+      <li><strong>실전 모의고사</strong> — 실제 기출을 문항·정답·그림까지 그대로 옮겨 종목별 문항 수와 시험 시간에 맞춰 풉니다. 제출하면 자동 채점과 과목별 과락 판정 결과가 나옵니다.</li>
+      <li><strong>3단 해설 복습</strong> — 정답 포인트, 핵심 개념·풀이, 오답 함정의 세 단계로 정리한 해설을 오답·별표·과목별로 골라 읽습니다.</li>
+      <li><strong>통합 오답노트</strong> — 여러 회차에서 틀린 문항과 별표 문항을 한곳에 모아 다시 풉니다.</li>
+      <li><strong>문제 키워드 검색</strong> — ‘가설통로’, ‘스크류’ 같은 개념이 들어간 문항을 전 회차에서 찾아 봅니다.</li>
+      <li><strong>내 성적표 · 랭킹</strong> — 누적 점수와 컬러 등급, 합격증을 모으고 다른 응시자와 순위를 견줘 봅니다.</li>
+      <li><strong>랜덤 모의고사</strong> — 종목별 실제 시험 기준(과목 수·문항 수·시간)에 맞춰 전 회차 기출에서 무작위로 뽑아 새 문제지를 만듭니다. 산업안전산업기사는 2027년 개편 4과목 80문항·120분 대비 모드도 있습니다.</li>
+      <li><strong>공학용 계산기</strong> — 계산이 필요한 종목에서 화면 위 계산기(삼각함수·로그·루트·제곱 등)를 바로 엽니다.</li>
+    </ul>
+    <h2>주요 카테고리와 58종목 안내</h2>
+    <p>만점각이 다루는 58종목을 6개 분류로 나눴습니다. 종목 이름을 누르면 그 종목의 회차 목록으로 바로 이동합니다. (회차 수는 이 페이지를 만들 때 기준입니다.)</p>
+    <div class="ss-cat"><h3>IT·컴퓨터 <span class="n" style="font-weight:600;font-size:12px;color:var(--ink-3)">7종목</span></h3><ul class="ss-links"><li><a href="?subject=c1">컴퓨터활용능력 1급<span class="n">58회차</span></a></li><li><a href="?subject=c2">컴퓨터활용능력 2급<span class="n">63회차</span></a></li><li><a href="?subject=iz">정보처리기사<span class="n">66회차</span></a></li><li><a href="?subject=j3">정보처리산업기사<span class="n">68회차</span></a></li><li><a href="?subject=j1">프로그래밍기능사(구. 정보처리기능사)<span class="n">43회차</span></a></li><li><a href="?subject=w1">워드프로세서<span class="n">63회차</span></a></li><li><a href="?subject=oa1">사무자동화산업기사<span class="n">58회차</span></a></li></ul></div><div class="ss-cat"><h3>안전·전기·소방·건설 <span class="n" style="font-weight:600;font-size:12px;color:var(--ink-3)">10종목</span></h3><ul class="ss-links"><li><a href="?subject=san">산업안전산업기사<span class="n">55회차</span></a></li><li><a href="?subject=sa">산업안전기사<span class="n">60회차</span></a></li><li><a href="?subject=cs">건설안전기사<span class="n">59회차</span></a></li><li><a href="?subject=ar">건축기사<span class="n">58회차</span></a></li><li><a href="?subject=el">전기기사<span class="n">59회차</span></a></li><li><a href="?subject=ei">전기산업기사<span class="n">56회차</span></a></li><li><a href="?subject=fe1">소방설비기사(전기분야)<span class="n">12회차</span></a></li><li><a href="?subject=fm1">소방설비기사(기계분야)<span class="n">15회차</span></a></li><li><a href="?subject=wi1">위험물산업기사<span class="n">57회차</span></a></li><li><a href="?subject=hr1">공조냉동기계기사<span class="n">17회차</span></a></li></ul></div><div class="ss-cat"><h3>기능사·조리·운전 <span class="n" style="font-weight:600;font-size:12px;color:var(--ink-3)">6종목</span></h3><ul class="ss-links"><li><a href="?subject=fk1">지게차운전기능사<span class="n">32회차</span></a></li><li><a href="?subject=ek1">굴착기운전기능사<span class="n">13회차</span></a></li><li><a href="?subject=ck1">한식조리기능사<span class="n">47회차</span></a></li><li><a href="?subject=bk1">제빵기능사<span class="n">40회차</span></a></li><li><a href="?subject=pk1">제과기능사<span class="n">40회차</span></a></li><li><a href="?subject=wf1">위험물기능사<span class="n">60회차</span></a></li></ul></div><div class="ss-cat"><h3>부동산·복지·전문직 <span class="n" style="font-weight:600;font-size:12px;color:var(--ink-3)">14종목</span></h3><ul class="ss-links"><li><a href="?subject=re1">공인중개사 1차<span class="n">13회차</span></a></li><li><a href="?subject=re2">공인중개사 2차<span class="n">13회차</span></a></li><li><a href="?subject=sw1">사회복지사 1급<span class="n">12회차</span></a></li><li><a href="?subject=hm1">주택관리사보 1차<span class="n">12회차</span></a></li><li><a href="?subject=ad1">행정사<span class="n">11회차</span></a></li><li><a href="?subject=tx1">세무사 1차<span class="n">13회차</span></a></li><li><a href="?subject=lb1">공인노무사 1차(경영학개론)<span class="n">8회차</span></a></li><li><a href="?subject=lb2">공인노무사 1차(경제학원론)<span class="n">8회차</span></a></li><li><a href="?subject=lm1">물류관리사<span class="n">13회차</span></a></li><li><a href="?subject=yc1">청소년상담사 1급<span class="n">12회차</span></a></li><li><a href="?subject=yc2">청소년상담사 2급<span class="n">12회차</span></a></li><li><a href="?subject=yc3">청소년상담사 3급<span class="n">12회차</span></a></li><li><a href="?subject=yj2">청소년지도사 2급<span class="n">12회차</span></a></li><li><a href="?subject=yj3">청소년지도사 3급<span class="n">12회차</span></a></li></ul></div><div class="ss-cat"><h3>9급 공무원 <span class="n" style="font-weight:600;font-size:12px;color:var(--ink-3)">6종목</span></h3><ul class="ss-links"><li><a href="?subject=g9k">9급 국가직 국어<span class="n">20회차</span></a></li><li><a href="?subject=g9e">9급 국가직 영어<span class="n">20회차</span></a></li><li><a href="?subject=g9h">9급 국가직 한국사<span class="n">20회차</span></a></li><li><a href="?subject=j9k">지방직 9급 국어<span class="n">20회차</span></a></li><li><a href="?subject=j9e">지방직 9급 영어<span class="n">20회차</span></a></li><li><a href="?subject=j9h">지방직 9급 한국사<span class="n">20회차</span></a></li></ul></div><div class="ss-cat"><h3>공기업 NCS <span class="n" style="font-weight:600;font-size:12px;color:var(--ink-3)">15종목</span></h3><ul class="ss-links"><li><a href="?subject=sm">서울교통공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=kw">한국수자원공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=kr">코레일 NCS<span class="n">3회차</span></a></li><li><a href="?subject=kp">한국전력공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=nh">국민건강보험공단 NCS<span class="n">3회차</span></a></li><li><a href="?subject=ex">한국도로공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=np">국민연금공단 NCS<span class="n">3회차</span></a></li><li><a href="?subject=lh">LH 한국토지주택공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=ic">인천국제공항공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=kh">한국수력원자력 NCS<span class="n">3회차</span></a></li><li><a href="?subject=kg">한국가스공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=cw">근로복지공단 NCS<span class="n">3회차</span></a></li><li><a href="?subject=ka">한국공항공사 NCS<span class="n">3회차</span></a></li><li><a href="?subject=hi">건강보험심사평가원 NCS<span class="n">3회차</span></a></li><li><a href="?subject=ko">한국조폐공사 NCS<span class="n">3회차</span></a></li></ul></div>
+    <h2>시험 가이드 38편</h2>
+    <p>시험 구조와 과락 기준, 과목별 공부 순서, 기출 활용법을 정리한 무료 가이드입니다. <a href="guide/">시험 가이드 전체 목록 보기 →</a></p>
+    <ul class="ss-guides"><li><a href="guide/comp1-basic.html">컴활 1급 필기 시험 정보·과목별 공부 순서</a></li><li><a href="guide/comp1-functions.html">컴활 1급 2과목 스프레드시트 빈출 함수 총정리 | INDEX·MATCH부터 SUMIFS·배열수식까지</a></li><li><a href="guide/comp1-database.html">컴활 1급 3과목 데이터베이스 핵심 정리 | 키 5종·정규화·SQL GROUP BY 한 번에</a></li><li><a href="guide/comp2-basic.html">컴활 2급 필기 시험 정보·단기 합격 공부법 | 40문항·40분 과락 기준</a></li><li><a href="guide/jeongcheogi-basic.html">정보처리기사 필기 핵심 과목별 정리·합격 전략</a></li><li><a href="guide/jeongcheogsan-basic.html">정보처리산업기사 필기 시험 정보·정보처리기사와 차이점</a></li><li><a href="guide/programming-craftsman.html">프로그래밍기능사(구. 정보처리기능사) 필기 준비 가이드</a></li><li><a href="guide/oa1-basic.html">사무자동화산업기사 필기 핵심 정리 | 4과목 80문항 공부법</a></li><li><a href="guide/san-basic.html">산업안전산업기사 필기 시험 정보·과락 피하는 공부 순서</a></li><li><a href="guide/san-formulas-1-2.html">산업안전산업기사 1·2과목 필수 공식 총정리 (도수율·강도율·하인리히·FTA)</a></li><li><a href="guide/san-numbers-3-4-5.html">산업안전산업기사 3·4·5과목 빈출 수치 총정리 (안전계수·접지·방폭·비계)</a></li><li><a href="guide/san-cbt-tips.html">산업안전산업기사 CBT 시험장 꿀팁 | 화면 조작·시간 배분·컴활 병행</a></li><li><a href="guide/el-basic.html">전기기사 필기 시험 정보·5과목 공부 순서와 합격 전략</a></li><li><a href="guide/el-formulas.html">전기기사 필기 핵심 공식 총정리 | 전기자기학·회로이론·전력공학·전기기기</a></li><li><a href="guide/ei-vs-el.html">전기산업기사 vs 전기기사 차이점과 준비 전략 | 과목·응시자격·공부 순서</a></li><li><a href="guide/sa-vs-san.html">산업안전기사 vs 산업안전산업기사 차이와 2027 개편 대비 전략</a></li><li><a href="guide/cs-basic.html">건설안전기사 필기 핵심 정리 | 6과목 120문항 공부 순서</a></li><li><a href="guide/ar-basic.html">건축기사 필기 과목별 공부 순서와 핵심 정리</a></li><li><a href="guide/fe1-basic.html">소방설비기사(전기분야) 필기 공략 | 4과목 80문항 핵심 정리</a></li><li><a href="guide/fm1-basic.html">소방설비기사(기계분야) 필기 공략 | 4과목 80문항 핵심 정리</a></li><li><a href="guide/hazard-basic.html">위험물산업기사·위험물기능사 필기 정리 | 화학식·지정수량·소화방법</a></li><li><a href="guide/hr1-basic.html">공조냉동기계기사 필기 핵심 정리 | 4과목 80문항 공부법</a></li><li><a href="guide/fk1-basic.html">지게차운전기능사 필기 단기 합격 정리 | 60문항·60분 핵심 요약</a></li><li><a href="guide/ck1-basic.html">한식조리기능사 필기 빈출 포인트와 과목별 공부법</a></li><li><a href="guide/bakery-basic.html">제빵기능사·제과기능사 필기 차이점과 암기 팁</a></li><li><a href="guide/ek1-basic.html">굴착기운전기능사 필기 핵심 요약과 단기 합격 전략</a></li><li><a href="guide/re-basic.html">공인중개사 1차·2차 시험 정보와 학습 로드맵 | 과목·과락·공부 순서</a></li><li><a href="guide/sw1-basic.html">사회복지사 1급 필기 8과목 과락 방지 전략과 공부 순서</a></li><li><a href="guide/hm1-basic.html">주택관리사보 1차 회계원리·공동주택시설개론·민법 공부법</a></li><li><a href="guide/pro-1st-basic.html">행정사·세무사·공인노무사 1차 입문 전략 | 과목 구조와 기출 활용법</a></li><li><a href="guide/lm1-basic.html">물류관리사 필기 시험 정보와 5과목 공부 전략</a></li><li><a href="guide/g9-korean.html">9급 공무원 국어 공부법 | 국가직·지방직 기출 활용과 영역별 전략</a></li><li><a href="guide/g9-english.html">9급 공무원 영어 공부법 | 국가직·지방직 기출 활용과 독해·문법 전략</a></li><li><a href="guide/g9-history.html">9급 공무원 한국사 공부법 | 국가직·지방직 기출 활용과 시대별 정리</a></li><li><a href="guide/ncs-module-vs-psat.html">공기업 NCS 모듈형 vs PSAT형 완벽 비교 및 시간 배분 전략</a></li><li><a href="guide/ncs-tips.html">공기업 NCS 의사소통·수리·문제해결 영역별 풀이 팁</a></li><li><a href="guide/ncs-companies.html">서울교통공사·코레일·한전·건보 NCS 출제 경향 비교</a></li><li><a href="guide/wrong-note-routine.html">자격증 CBT 오답노트 활용법 &amp; 실전 모의고사 루틴</a></li></ul>
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <div class="ss-faq">
+      <h3>회원가입이나 결제 없이 정말 무료인가요?</h3><p>네. 만점각은 회원가입·로그인·유료 결제 없이 모든 기출문제와 제공되는 해설을 무료로 풀 수 있습니다. 별도 앱 설치 없이 웹브라우저에서 바로 이용합니다.</p><h3>기출문제는 어떤 기준으로 실려 있나요?</h3><p>자격증 필기 기출문제를 실제 시험처럼 문항·정답·그림 그대로 옮겨 회차별로 실었습니다. 종목마다 실제 시험 기준(과목 수·문항 수·시험 시간)에 맞춰 풀 수 있고, 2020년 개편 전 구과목이나 2027년 개편 대비 모드처럼 시험 체계가 바뀐 종목은 별도 표시로 구분합니다.</p><h3>공기업 NCS는 기출이 공개되지 않는데 어떻게 구성했나요?</h3><p>공기업 NCS는 실제 기출이 공개되지 않아, 각 기관의 공개 공고와 응시 후기에서 확인되는 영역·문항 수·시험 시간을 기준으로 만점각이 직접 출제했습니다. 1회 기본, 2회 실전, 3회 심화 난이도 체계로 이어 가며, 해설은 3단으로 정리했습니다.</p><h3>과락 판정과 합격 기준은 어떻게 계산되나요?</h3><p>종목별 실제 기준을 따릅니다. 예를 들어 5과목 100문항 시험은 과목당 20문항 중 8문항(40점) 미만이면 과락이고, 전 과목 평균 60점(60문항) 이상이어야 합격입니다. 채점 후 과목별 정답 수와 과락 여부를 자동으로 보여 줍니다.</p><h3>3단 해설은 무엇인가요?</h3><p>해설이 있는 문항은 정답 포인트, 핵심 개념·풀이, 오답 함정의 세 단계로 정리되어 있습니다. 해설집이 없는 회차는 정답만 확인할 수 있고, 법령이 바뀐 문항에는 개정 안내를 함께 표시합니다.</p><h3>오답노트·성적표·랭킹은 어디에 저장되나요?</h3><p>회원가입이 없으므로 오답노트, 내 성적표, 닉네임은 이용 중인 브라우저(기기)에 저장됩니다. 다른 기기나 브라우저로 옮기면 기록이 이어지지 않을 수 있습니다.</p><h3>랜덤 모의고사는 회차별 기출과 무엇이 다른가요?</h3><p>종목을 고르면 회차 목록 위에 랜덤 모의고사 버튼이 나타납니다. 그 종목의 실제 시험 기준(과목 수·문항 수·시간)에 맞춰 전 회차 기출에서 무작위로 뽑아 새 문제지를 만들어 줍니다. 산업안전산업기사는 2027년 개편(4과목 80문항·120분) 대비 모드도 있습니다.</p><h3>스마트폰이나 태블릿에서도 이용할 수 있나요?</h3><p>네. 스마트폰·태블릿·PC의 최신 웹브라우저에서 모두 이용할 수 있으며, 모바일 화면에 맞춘 OMR 답안지와 타이머, 공학용 계산기 버튼을 제공합니다.</p>
+    </div>
+  </div>
+  <footer class="ss-foot">
+    <div><a href="./">홈</a><a href="guide/">시험 가이드</a><a href="about.html">사이트 소개</a><a href="terms.html">이용약관</a><a href="terms.html#rights">저작권 및 삭제 요청</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의 · 오류 신고</a></div>
+    <div>© 2026 만점각 🎯 · 무료 자격증 기출 · NCS 실전 모의고사 · 문의: <a href="mailto:hmwoye@gmail.com">hmwoye@gmail.com</a></div>
+  </footer>
+</section>
 <div class="app" id="app"></div>
 
 <div class="sheet" id="omrSheet">
@@ -1234,6 +1313,11 @@
 <script>
 (function(){
   "use strict";
+  /* 초기 정적 소개 본문(#seoStatic)은 앱 화면(포털·회차)을 그릴 때 숨긴다 */
+  function hideSeoStatic(){
+    var ss = document.getElementById("seoStatic");
+    if (ss && !ss.hidden){ ss.hidden = true; ss.setAttribute("aria-hidden", "true"); }
+  }
   var Q = [];
   var META = {};
   var PKEY = "";
@@ -5570,6 +5654,7 @@
       }
       kill.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
     }catch(e){}
+    hideSeoStatic();
     document.getElementById("portal").hidden = true;
     document.getElementById("loading").hidden = true;
     document.getElementById("app").style.display = "";
@@ -6630,6 +6715,7 @@
   }
   /* 회차 화면에서 pushState로 포털에 돌아온 뒤 뒤로가기를 누르면, 메모리에 남은 문항·상태로 회차 화면을 다시 그립니다 */
   function restoreExamFromHistory(){
+    hideSeoStatic();
     var portal = document.getElementById("portal");
     if (portal) portal.hidden = true;
     var ld = document.getElementById("loading"); if (ld) ld.hidden = true;
@@ -7414,6 +7500,7 @@
   }
 
   function showPortal(msg){
+    hideSeoStatic();
     var portal = document.getElementById("portal");
     portal.hidden = false;
     document.getElementById("loading").hidden = true;
@@ -7577,6 +7664,7 @@
       showPortal(date + " 회차는 아직 준비 중입니다");
       return;
     }
+    hideSeoStatic();
     document.getElementById("portal").hidden = true;
     document.getElementById("app").style.display = "none";
     document.getElementById("loading").hidden = false;
